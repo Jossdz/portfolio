@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joss</title>
+<style>
+  /* ✏️ Change the name in the <h1> below and the colors here */
+  :root {
+    --paper: #F2ECDF;
+    --ink: #D8381C;
+    --wght: 100;
+    --scale: 1;
+    --track: 0.02em;
+    --flood: 0vmax;
+    --hint: 1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Intro: the scroll-driven name ---------- */
+  .intro { height: 420vh; position: relative; }
+  .stage {
+    position: sticky; top: 0;
+    height: 100vh; width: 100%;
+    overflow: hidden;
+    display: grid; place-items: center;
+    background: var(--paper);
+  }
+  .name {
+    font-size: clamp(3.5rem, 13vw, 12rem);
+    line-height: 1;
+    font-weight: var(--wght);
+    font-variation-settings: "wght" var(--wght);
+    letter-spacing: var(--track);
+    transform: scale(var(--scale));
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    will-change: transform;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .flood {
+    position: absolute; inset: 0;
+    background: var(--ink);
+    clip-path: circle(var(--flood) at 50% 50%);
+    pointer-events: none;
+  }
+  .meta {
+    position: absolute; left: 0; right: 0;
+    display: flex; justify-content: space-between;
+    padding: 0 28px;
+    font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .14em; text-transform: uppercase;
+    opacity: var(--hint);
+  }
+  .meta.top { top: 28px; }
+  .meta.bottom { bottom: 60px; }
+  .hint-line {
+    display: inline-block; width: 1px; height: 28px; background: var(--ink);
+    vertical-align: middle; margin-left: 10px;
+    animation: drip 1.6s ease-in-out infinite; transform-origin: top;
+  }
+  @keyframes drip { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+  /* ---------- Content that lands on top of the flood ---------- */
+  .content {
+    position: relative; z-index: 2;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12vh 8vw 120px;
+    margin-top: -100vh; /* slide over the flooded stage */
+  }
+  .content section { max-width: 1100px; margin: 0 auto 18vh; }
+  .eyebrow {
+    font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .18em; text-transform: uppercase; opacity: .7;
+    margin-bottom: 28px; display: block;
+  }
+  .lede {
+    font-size: clamp(2rem, 5.2vw, 4.6rem);
+    font-weight: 300; line-height: 1.04; letter-spacing: -0.03em;
+  }
+  .lede b { font-weight: 850; }
+  .work { list-style: none; border-top: 1px solid rgba(242,236,223,.35); }
+  .work li {
+    display: grid; grid-template-columns: 70px minmax(0,1fr) auto;
+    align-items: baseline; gap: 20px;
+    padding: 26px 0; border-bottom: 1px solid rgba(242,236,223,.35);
+    transition: padding .35s ease;
+  }
+  .work li:hover { padding-left: 14px; }
+  .work .n { font: 500 13px ui-monospace, Menlo, monospace; opacity: .6; }
+  .work h3 {
+    font-size: clamp(1.6rem, 3.6vw, 3rem); letter-spacing: -0.02em;
+    font-weight: 200; transition: font-weight .35s ease;
+  }
+  .work li:hover h3 { font-weight: 900; }
+  .work .yr { font: 500 13px ui-monospace, Menlo, monospace; opacity: .7; }
+  .contact a {
+    color: var(--paper); text-decoration: none;
+    font-size: clamp(2.4rem, 8vw, 7.5rem); font-weight: 900; letter-spacing: -0.04em;
+    border-bottom: .06em solid currentColor; line-height: 1.1;
+    transition: font-weight .5s cubic-bezier(.2,.7,.2,1), letter-spacing .5s cubic-bezier(.2,.7,.2,1);
+  }
+  /* Hover the whole section, not the link, so the changing text width can't flicker the hover state */
+  .contact:hover a { font-weight: 200; letter-spacing: -0.02em; }
+  footer {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between;
+    font: 500 12px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .7;
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hint-line { animation: none; }
+  }
+
+  @media print {
+    .intro { height: auto; }
+    .stage { position: static; height: 100vh; }
+    .content { margin-top: 0; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="stage">
+    <div class="meta top"><span>Portfolio</span><span>Mexico City</span></div>
+    <h1 class="name" id="name">Joss</h1>
+    <div class="flood"></div>
+    <div class="meta bottom"><span>Scroll<span class="hint-line"></span></span><span id="pct">000</span></div>
+  </div>
+</div>
+
+<main class="content">
+  <section class="reveal">
+    <span class="eyebrow">01 — About</span>
+    <p class="lede">Designer &amp; developer making <b>interfaces that move</b> with intent. Type, motion, and a little bit of mischief.</p>
+  </section>
+
+  <section class="reveal">
+    <span class="eyebrow">02 — Selected work</span>
+    <ul class="work">
+      <li><span class="n">01</span><h3>Project One</h3><span class="yr">2026</span></li>
+      <li><span class="n">02</span><h3>Project Two</h3><span class="yr">2025</span></li>
+      <li><span class="n">03</span><h3>Project Three</h3><span class="yr">2025</span></li>
+      <li><span class="n">04</span><h3>Project Four</h3><span class="yr">2024</span></li>
+    </ul>
+  </section>
+
+  <section class="reveal contact">
+    <span class="eyebrow">03 — Say hello</span>
+    <a href="mailto:hello@example.com">hello@example.com</a>
+  </section>
+
+  <footer><span>© 2026</span><span>Built with variable type</span></footer>
+</main>
+
+<script>
+  const root  = document.documentElement;
+  const intro = document.getElementById('intro');
+  const name  = document.getElementById('name');
+  const pct   = document.getElementById('pct');
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIn  = t => t * t * t;
+
+  // Zoom into the middle of the first letter so the ink swallows the screen
+  function setOrigin() {
+    const w = name.offsetWidth;
+    const firstChar = name.textContent.trim().length || 1;
+    root.style.setProperty('--ox', (w / firstChar) * 0.62 + 'px');
+    root.style.setProperty('--oy', '55%');
+  }
+
+  function update() {
+    const total = intro.offsetHeight - innerHeight;
+    const p = clamp(-intro.getBoundingClientRect().top / total);
+
+    // Phase 1: thin → heavy, gently grows (like the pen's --font-weight variable)
+    const a = easeOut(clamp(p / 0.4));
+    const wght = 100 + 800 * a;
+
+    // Phase 2: exponential zoom into the letter
+    const b = easeIn(clamp((p - 0.3) / 0.55));
+    const scale = (1 + 0.5 * a) * Math.pow(90, b);
+
+    // Phase 3: ink floods from the center to guarantee full coverage
+    const f = easeOut(clamp((p - 0.62) / 0.3));
+
+    root.style.setProperty('--wght', wght.toFixed(0));
+    root.style.setProperty('--track', (0.02 - 0.06 * a).toFixed(3) + 'em');
+    root.style.setProperty('--scale', scale.toFixed(3));
+    root.style.setProperty('--flood', (f * 80).toFixed(2) + 'vmax');
+    root.style.setProperty('--hint', clamp(1 - p * 4).toFixed(2));
+    pct.textContent = String(Math.round(p * 100)).padStart(3, '0');
+  }
+
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+  }, { passive: true });
+  addEventListener('resize', () => { setOrigin(); update(); });
+  setOrigin(); update();
+
+  // Content reveals as it lands on top of the color
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

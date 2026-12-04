@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jossdz — Home · halftone hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:'Synonym';src:url(/_blob/2adbda3f9d3f848d14fe614f5724c829) format('woff2');font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Chillax';src:url(/_blob/eb674e67c93cdfe8ad4ae417e5768ae7) format('woff2');font-weight:200 700;font-style:normal;font-display:swap}
+h1,h2,h3,.ttl,.pn-t{font-family:'Chillax','Inter Tight',ui-sans-serif,system-ui,sans-serif}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.meta{font:500 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.rule{border-top:1px solid rgb(var(--lr) / .16)}
+.nav{text-decoration:none;padding:14px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav:hover{border-bottom-color:currentColor}
+.btn{transition:background .3s,color .3s}
+.row-btn:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn:hover{background:var(--paper);color:var(--ink) !important}
+.ph{position:relative;background:var(--ph);overflow:hidden;transition:background .4s}
+.ph::before,.ph::after{content:"";position:absolute;width:18px;height:18px;border-color:rgb(var(--lr) / .45);border-style:solid}
+.ph::before{left:12px;top:12px;border-width:1px 0 0 1px}
+.ph::after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+.ph .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.wslot{display:inline-grid;justify-items:center;cursor:default}
+.wslot > span{grid-area:1 / 1}
+.flip{font-variation-settings:'wght' var(--w1)}
+.card{display:block;text-decoration:none}
+.card .lift{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card .ttl{transition:font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .lift,.card:focus-visible .lift{transform:translateY(-16px)}
+.card:hover .ph{background:var(--phh)}
+.card:hover .ttl{font-variation-settings:'wght' 800}
+.fan-slot:hover{z-index:40 !important}
+.fan-face{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.fan-slot:hover .fan-face,.fan-slot:focus-within .fan-face{transform:translateY(-44px)}
+.tlink{transition:color .3s}
+.tlink:hover{color:var(--paper) !important}
+.exp{transition:color .3s,padding .35s}
+.dot .pip{transition:transform .3s}
+.dot:hover .pip,.dot:focus-visible .pip{transform:scale(1.8)}
+.hint{display:inline-block;width:1px;height:24px;background:currentColor;vertical-align:middle;margin-left:10px;animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.cell{position:relative;display:block;text-decoration:none;overflow:hidden}
+.cell .img{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.cell:hover .img,.cell:focus-visible .img{opacity:1}
+.cell .t{transition:font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
+.cell:hover .t,.cell:focus-visible .t{font-variation-settings:'wght' 700}
+.cell .go{transition:transform .4s}
+.cell:hover .go{transform:translateX(6px)}
+.void{position:relative}
+.void::before,.void::after{content:"";position:absolute;width:10px;height:10px;border-color:rgb(var(--lr) / .22);border-style:solid}
+.void::before{left:8px;top:8px;border-width:1px 0 0 1px}
+.void::after{right:8px;bottom:8px;border-width:0 1px 1px 0}
+@media (prefers-reduced-motion: reduce){.hint{animation:none}.card .lift,.fan-face{transition-duration:.01s}}
+@media (max-width: 760px){
+  .g12{grid-template-columns:minmax(0,1fr) !important;row-gap:20px !important}
+  .g12 > *{grid-column:1 / -1 !important}
+  .hide-sm{display:none !important}
+  .deck{grid-template-columns:minmax(0,1fr) !important}
+  .deck > *{margin-top:0 !important}
+  .fan{transform:scale(.5);transform-origin:50% 100%;height:300px !important;margin-top:-240px}
+  .bigyear{font-size:72px !important}
+  .split{flex-direction:column !important}
+  .sched{grid-template-columns:76px minmax(0,1fr) 28px !important}
+  .sched > :nth-child(3){display:none}
+  .agrid{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important}
+  .agrid > *{grid-column:1 / -1 !important;grid-row:auto !important}
+  .agrid > .cell{min-height:240px}
+  .agrid > .void{display:none}
+}
+.cell:hover,.cell:focus-visible{border-color:var(--accent) !important}
+.cell:hover .t,.cell:focus-visible .t,.cell:hover .go,.cell:focus-visible .go{color:var(--accent)}
+.wslot:hover .flip{color:var(--accent) !important}
+.nav:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.btn:hover{background:var(--paper) !important;color:var(--ink) !important;border-color:var(--paper) !important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent) !important}
+::selection{background:var(--accent);color:var(--ink)}
+.wslot .flip{transition:color .45s ease}
+/* mobile-nav */
+.mnav{display:none}
+.mnav > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;position:relative;z-index:2}
+.mnav > summary::-webkit-details-marker{display:none}
+.mnav .ml-close,.mnav[open] .ml-open{display:none}
+.mnav[open] .ml-close{display:inline}
+.burger{position:relative;display:inline-block;width:22px;height:10px}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .35s ease,top .35s ease}
+.burger i:first-child{top:0}.burger i:last-child{top:8px}
+.mnav[open] .burger i:first-child{top:4px;transform:rotate(45deg)}
+.mnav[open] .burger i:last-child{top:4px;transform:rotate(-45deg)}
+.mnav-panel{position:fixed;inset:0;z-index:1;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:96px 6vw 40px;overflow-y:auto;animation:mnavIn .35s ease}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mnav-panel nav{display:flex;flex-direction:column}
+.mlink{font-family:'Chillax','Inter Tight',sans-serif;font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.1;letter-spacing:-.04em;font-weight:300;font-variation-settings:'wght' 300;text-transform:none;text-decoration:none;padding:10px 0;border-bottom:1px solid rgb(var(--lr) / .16);transition:font-variation-settings .35s,color .3s}
+.mlink:hover,.mlink:focus-visible{font-variation-settings:'wght' 600}
+.mlink[aria-current="page"]{color:var(--accent);font-variation-settings:'wght' 600}
+.mnav-foot{display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--muted, inherit)}
+html:has(.mnav[open]){overflow:hidden}
+@media (max-width: 760px){
+  .site-head nav[aria-label="Primary"]{display:none !important}
+  .mnav{display:block}
+  .site-head{clip-path:none !important;box-shadow:none !important;margin-inline:-4vw;padding-inline:4vw !important}
+  @media (prefers-reduced-motion: reduce){.mnav-panel{animation:none}.burger i{transition:none}}
+}
+/* tilt-hint */
+@media (hover: none) and (pointer: coarse){
+  [data-tilt="ask"]{cursor:pointer}
+  [data-tilt="ask"]::after{content:'Tap to tilt \21BB';display:block;margin-top:16px;font:500 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-variation-settings:normal;color:var(--muted,#9A978F)}
+}
+/* prefs */
+.site-head::before{content:'';position:absolute;inset:0 -100vmax;background:var(--ink);z-index:-1;transition:background-color .4s}
+.prefs{position:relative}
+.prefs > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);transition:color .3s}
+.prefs > summary::-webkit-details-marker{display:none}
+.prefs > summary:hover,.prefs[open] > summary{color:var(--paper)}
+.prefs .chev{display:inline-block;font-size:10px;transition:transform .3s}
+.prefs[open] .chev{transform:rotate(180deg)}
+.prefs-panel{position:absolute;right:0;top:calc(100% + 4px);min-width:200px;background:var(--ink);border:1px solid rgb(var(--lr) / .22);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:prefsIn .22s ease}
+.prefs-panel.up{top:auto;bottom:calc(100% + 4px)}
+.prefs-panel.left{right:auto;left:0}
+@keyframes prefsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.prefs-h{padding:8px 10px 4px;color:var(--muted);font-size:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 10px;min-height:36px;color:var(--paper);text-transform:none;letter-spacing:0;font:400 15px/1.2 'Synonym','Inter Tight',sans-serif;transition:background .2s,color .2s}
+.opt:hover{background:rgb(var(--lr) / .07)}
+.opt[aria-pressed="true"]{color:var(--accent)}
+.opt[aria-pressed="true"]::after{content:'\2022';font-size:18px;line-height:1}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.prefs-sep{height:1px;background:rgb(var(--lr) / .14);margin:4px 2px}
+.mprefs{display:flex;flex-wrap:wrap;gap:12px 20px;padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid rgb(var(--lr) / .16)}
+.seg{display:inline-flex;border:1px solid rgb(var(--lr) / .25)}
+.seg .opt{font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;min-height:40px;justify-content:center}
+.seg .opt[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.seg .opt[aria-pressed="true"]::after{content:none}
+@media (max-width: 760px){.head-prefs{display:none !important}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="--wght: 200; --scale: 1; --track: 0em; --flood: 0px; --hint: 1; --ox: 50%; --oy: 56%; --paper: {{paper}}; --ink: {{ink}}; --accent: {{accent}}; --muted: {{muted}}; --lr: {{lr}}; --ph: {{ph}}; --phh: {{phh}}; --w0: {{w0}}; --w1: {{w1}}; --w2: {{w2}}; overflow-x: clip; transition: background-color .4s, color .4s; background: {{ink}}; color: {{paper}}; font-family: 'Synonym', 'Inter Tight', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+  <div ref="{{ setIntro }}" style="height: 2600px; position: relative">
+    <div ref="{{ setStage }}" style="position: sticky; top: 0; height: min(100vh, 900px); overflow: hidden; display: grid; place-items: center; background-color: #6381c3; background-image: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(146, 165, 202, 0.45), rgba(146, 165, 202, 0) 70%); color: #0b1530">
+      <canvas ref="{{ setGl }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 600ms ease"></canvas>
+      <div class="hero-vignette" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(196, 209, 235, 0.6) 0px, rgba(196, 209, 235, 0) 170px, rgba(196, 209, 235, 0) calc(100% - 170px), rgba(196, 209, 235, 0.6) 100%), radial-gradient(ellipse 80% 75% at 50% 50%, rgba(196, 209, 235, 0) 40%, rgba(196, 209, 235, 0.35) 100%)"></div>
+      <div class="meta" style="position: absolute; left: 0; right: 0; top: 40px; display: flex; justify-content: space-between; gap: 24px; padding: 0 5%; color: #0E0E0D; opacity: var(--hint)">
+        <span>Jose Carlos Correa</span>
+        <span class="hide-sm">Senior Frontend Engineer</span>
+        <span>Mexico City</span>
+      </div>
+      <h1 ref="{{ setName }}" aria-label="Jossdz — Jose Carlos Correa" style="margin: 0; position: relative; z-index: 1; pointer-events: none; color: {{ink}}; font-size: clamp(4rem, 15vw, 15rem); line-height: 1; font-weight: var(--wght); font-variation-settings: 'wght' var(--wght); letter-spacing: var(--track); transform: scale(var(--scale)); transform-origin: var(--ox) var(--oy); will-change: transform; white-space: nowrap; user-select: none">Jossdz</h1>
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; background: {{ink}}; clip-path: circle(var(--flood) at 50% 52%); pointer-events: none"></div>
+      <div class="meta" aria-hidden="true" style="position: absolute; z-index: 3; pointer-events: none; left: 0; right: 0; bottom: 48px; display: flex; justify-content: space-between; padding: 0 5%; color: #0E0E0D; opacity: var(--hint)">
+        <span>Scroll<span class="hint"></span></span>
+        <span>{{ pctText }}</span>
+      </div>
+    </div>
+  </div>
+  <main style="position: relative; z-index: 2; margin-top: calc(-1 * min(100vh, 900px)); background: {{ink}}; padding: 0 4% 40px">
+    <div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 200px">
+      <header class="meta rule site-head" style="position: sticky; top: 0; z-index: 50; background: {{ink}};  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 6px 0; border-top: 0; border-bottom: 1px solid rgb(var(--lr) / 0.16)">
+        <a href="CineHomeGold.dc.html" style="text-decoration: none; font: 700 18px/1 'Chillax', 'Inter Tight', sans-serif; letter-spacing: -0.01em; text-transform: none; padding: 13px 0">Jossdz</a>
+        <div style="display: flex; align-items: center; gap: 32px"><nav aria-label="Primary" style="display: flex; gap: 32px; flex-wrap: wrap">
+          <a class="nav" href="CineHomeGold.dc.html" aria-current="page" style="border-bottom-color: {{accent}}; color: {{accent}}">{{ t.home }}</a>
+          <a class="nav" href="CineExperience.dc.html">{{ t.experience }}</a>
+          <a class="nav" href="CineProjects.dc.html">{{ t.projects }}</a>
+          <a class="nav" href="CineTalks.dc.html">{{ t.talks }}</a>
+          <a class="nav" href="#contact">{{ t.contact }}</a>
+        </nav>
+        <details class="prefs head-prefs"><summary class="meta" aria-label="{{ prefsLabel }}"><span>{{ langCode }}</span><span aria-hidden="true" style="opacity: .5">/</span><span aria-hidden="true">{{ themeGlyph }}</span><span class="chev" aria-hidden="true">▾</span></summary><div class="prefs-panel meta"><span class="prefs-h">{{ t.language }}</span><button type="button" class="opt" aria-pressed="{{ isEn }}" onClick="{{ setEn }}">English</button><button type="button" class="opt" aria-pressed="{{ isEs }}" onClick="{{ setEs }}">Español</button><span class="prefs-sep"></span><span class="prefs-h">{{ t.theme }}</span><button type="button" class="opt" aria-pressed="{{ isAuto }}" onClick="{{ setAuto }}">{{ t.auto }}</button><button type="button" class="opt" aria-pressed="{{ isDark }}" onClick="{{ setDark }}">{{ t.dark }}</button><button type="button" class="opt" aria-pressed="{{ isLight }}" onClick="{{ setLight }}">{{ t.light }}</button></div></details></div>
+        <details class="mnav">
+          <summary class="meta" aria-label="Menu"><span class="ml-open">{{ t.menu }}</span><span class="ml-close">{{ t.close }}</span><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="mnav-panel">
+            <nav aria-label="Mobile">
+              <a class="mlink" href="CineHomeGold.dc.html" aria-current="page" onClick="{{ closeMenu }}">{{ t.home }}</a>
+              <a class="mlink" href="CineExperience.dc.html" onClick="{{ closeMenu }}">{{ t.experience }}</a>
+              <a class="mlink" href="CineProjects.dc.html" onClick="{{ closeMenu }}">{{ t.projects }}</a>
+              <a class="mlink" href="CineTalks.dc.html" onClick="{{ closeMenu }}">{{ t.talks }}</a>
+              <a class="mlink" href="#contact" onClick="{{ closeMenu }}">{{ t.contact }}</a>
+            </nav>
+            <div class="meta mprefs"><div class="seg" role="group" aria-label="{{ t.language }}"><button type="button" class="opt" aria-pressed="{{ isEn }}" onClick="{{ setEn }}">EN</button><button type="button" class="opt" aria-pressed="{{ isEs }}" onClick="{{ setEs }}">ES</button></div><div class="seg" role="group" aria-label="{{ t.theme }}"><button type="button" class="opt" aria-pressed="{{ isAuto }}" onClick="{{ setAuto }}">{{ t.auto }}</button><button type="button" class="opt" aria-pressed="{{ isDark }}" onClick="{{ setDark }}">{{ t.dark }}</button><button type="button" class="opt" aria-pressed="{{ isLight }}" onClick="{{ setLight }}">{{ t.light }}</button></div></div>
+            <div class="meta mnav-foot">
+              <a class="nav" href="mailto:carloscorrea.dev@gmail.com?subject=Let%27s%20Work%20Together">Email ↗</a>
+              <a class="nav" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="nav" href="https://github.com/jossdz" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </details>
+      </header>
+      <!-- Index + statement over a wide image -->
+      <section style="padding-top: 96px; margin-top: -200px">
+        <div class="meta g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 6px; color: {{muted}}; margin-bottom: 20px">
+          <span style="grid-column: 1 / 4; color: {{accent}}">I — Index</span>
+          <span style="grid-column: 4 / 7">Jose Carlos Correa<br>Senior Frontend Engineer</span>
+          <span style="grid-column: 7 / 10">React &amp; TypeScript<br>Educator</span>
+          <span style="grid-column: 10 / 13; text-align: right">8 years<br>230+ devs mentored</span>
+        </div>
+        <div class="ph" style="aspect-ratio: 21 / 9"><span class="meta lbl" style="color: {{muted}}">[ Hero image · 21:9 · monochrome ]</span></div>
+        <sc-if value="{{ langEn }}" hint-placeholder-val="{{ true }}"><h2 ref="{{ waveRef }}" data-rest="13" aria-label="Building web systems for millions." style="position: relative; z-index: 2; margin: -0.95em 0 0 -0.04em; font-size: clamp(3.2rem, 10.4vw, 11.4rem); line-height: 1.02; letter-spacing: -0.055em; "><span aria-hidden="true"><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">B</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">u</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">l</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">d</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">n</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">g</span></span></span><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">w</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">b</span></span><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">y</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 700; font-weight: 700">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">t</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">m</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">s</span></span></span><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">f</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">r</span></span><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">m</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">l</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">l</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">n</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">.</span></span></span></span></h2></sc-if><sc-if value="{{ langEs }}" hint-placeholder-val="{{ false }}"><h2 ref="{{ waveRef }}" data-rest="13" aria-label="Construyendo sistemas web para millones." style="position: relative; z-index: 2; margin: -0.95em 0 0 -0.04em; font-size: clamp(3.2rem, 10.4vw, 11.4rem); line-height: 1.02; letter-spacing: -0.055em; "><span aria-hidden="true"><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">C</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">n</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">t</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">r</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">u</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">y</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">n</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">d</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">o</span></span></span><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 700; font-weight: 700">t</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">m</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">a</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">s</span></span><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">w</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">b</span></span></span><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">p</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">a</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">r</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">a</span></span><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">m</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">i</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">l</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">l</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">n</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">s</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 200; font-weight: 200">.</span></span></span></span></h2></sc-if>
+      </section>
+
+      <!-- Hey there -->
+      <section class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px">
+        <span class="meta" style="grid-column: 1 / 4; color: {{muted}}">II — Hey there</span>
+        <div style="grid-column: 7 / 12; display: flex; flex-direction: column; gap: 28px">
+          <p style="margin: 0; font-size: 24px; line-height: 1.45; font-weight: 300">I’m a senior frontend engineer with 8 years of experience building web systems that reach millions of users — robust, production-ready code in React, TypeScript and Node.js, built for the long run.</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{muted}}">I take ownership of complex problems, raise team standards and set shared best practices. As a mentor I’ve guided 230+ developers through fullstack JavaScript and TypeScript, and I design curriculum for industry professionals.</p>
+        </div>
+      </section>
+
+      <!-- Tech stack, hover to swap weight -->
+      <section style="display: flex; flex-direction: column; gap: 40px">
+        <div class="meta rule" style="display: flex; justify-content: space-between; gap: 24px; color: {{muted}}; padding-top: 14px"><span>III — Tech stack</span><span>Hover a word</span></div>
+        <p aria-label="TypeScript, React, Remix, Next.js, SASS, Tailwind CSS, Node.js, Express, GraphQL, Docker" style="margin: 0; font-size: clamp(2.2rem, 6vw, 5.8rem); line-height: 1.04; letter-spacing: -0.04em">
+          <sc-for list="{{ stack }}" as="s" hint-placeholder-count="10">
+            <span class="wslot" aria-hidden="true"><span style="visibility: hidden; font-variation-settings: 'wght' {{s.wmax}}">{{ s.t }}</span><span class="flip" style="--w1: {{s.w}}; --w2: {{s.w2}}; color: {{s.c}}">{{ s.t }}</span></span><span aria-hidden="true" style="color: {{muted}}; font-weight: 200"> / </span>
+          </sc-for>
+        </p>
+      </section>
+
+      <!-- Enter: asymmetric grid with deliberate voids (A5) -->
+      <section style="display: flex; flex-direction: column; gap: 40px">
+        <div class="meta rule" style="display: flex; justify-content: space-between; gap: 24px; color: {{muted}}; padding-top: 14px"><span>IV — Enter</span><span>Four doors</span></div>
+        <nav aria-label="Sections" class="agrid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(4, 150px); gap: 16px">
+          <a class="cell" href="CineExperience.dc.html" style="grid-column: 1 / 6; grid-row: 1 / 4; border: 1px solid rgb(var(--lr) / 0.16); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0"><div class="ph img" aria-hidden="true"><span class="meta lbl" style="color: {{muted}}">[ Experience · 5×3 ]</span></div><div class="meta" style="position: relative; display: flex; justify-content: space-between; color: {{muted}}"><span>2017 → 2026</span><span class="go">→</span></div><div style="position: relative; display: flex; flex-direction: column; gap: 8px"><span class="t" style="font-family: 'Chillax', sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: 'wght' 300">Experience</span><span style="font-size: 15px; color: {{muted}}">Team Liquid, Ironhack, Platzi and more — a career in orbit.</span></div></a>
+          <div class="void" aria-hidden="true" style="grid-column: 6 / 8; grid-row: 1 / 2"></div>
+          <a class="cell" href="CineProjects.dc.html" style="grid-column: 8 / 11; grid-row: 1 / 3; border: 1px solid rgb(var(--lr) / 0.16); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0"><div class="ph img" aria-hidden="true"><span class="meta lbl" style="color: {{muted}}">[ Projects · 3×2 ]</span></div><div class="meta" style="position: relative; display: flex; justify-content: space-between; color: {{muted}}"><span>Freelance</span><span class="go">→</span></div><div style="position: relative; display: flex; flex-direction: column; gap: 8px"><span class="t" style="font-family: 'Chillax', sans-serif; font-size: 44px; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: 'wght' 300">Projects</span><span style="font-size: 15px; color: {{muted}}">Client builds, starting with Furniture Banks.</span></div></a>
+          <div class="void" aria-hidden="true" style="grid-column: 11 / 13; grid-row: 1 / 3"></div>
+          <div class="void" aria-hidden="true" style="grid-column: 6 / 8; grid-row: 2 / 4"></div>
+          <a class="cell" href="CineTalks.dc.html" style="grid-column: 8 / 13; grid-row: 3 / 5; border: 1px solid rgb(var(--lr) / 0.16); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0"><div class="ph img" aria-hidden="true"><span class="meta lbl" style="color: {{muted}}">[ Talks · 5×2 ]</span></div><div class="meta" style="position: relative; display: flex; justify-content: space-between; color: {{muted}}"><span>13 talks</span><span class="go">→</span></div><div style="position: relative; display: flex; flex-direction: column; gap: 8px"><span class="t" style="font-family: 'Chillax', sans-serif; font-size: 44px; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: 'wght' 300">Talks</span><span style="font-size: 15px; color: {{muted}}">React, Remix, GraphQL and learning to code — since 2018.</span></div></a>
+          <div class="void" aria-hidden="true" style="grid-column: 1 / 3; grid-row: 4 / 5"></div>
+          <a class="cell" href="#contact" style="grid-column: 3 / 6; grid-row: 4 / 5; border: 1px solid rgb(var(--lr) / 0.16); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0"><div class="ph img" aria-hidden="true"><span class="meta lbl" style="color: {{muted}}">[ Contact · 3×1 ]</span></div><div class="meta" style="position: relative; display: flex; justify-content: space-between; color: {{muted}}"><span>Say hello</span><span class="go">→</span></div><div style="position: relative; display: flex; flex-direction: column; gap: 8px"><span class="t" style="font-family: 'Chillax', sans-serif; font-size: 44px; line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: 'wght' 300">Contact</span><span style="font-size: 15px; color: {{muted}}">carloscorrea.dev@gmail.com</span></div></a>
+          <div class="void" aria-hidden="true" style="grid-column: 6 / 8; grid-row: 4 / 5"></div>
+        </nav>
+      </section>
+
+      <!-- Contact: statement reel (D2) -->
+      <section id="contact" style="display: flex; flex-direction: column; gap: 40px">
+        <div class="meta rule" style="display: flex; justify-content: space-between; gap: 24px; color: {{muted}}; padding-top: 14px"><span>V — Contact</span><span>Open to senior frontend roles</span></div>
+        <button type="button" class="row-btn" onClick="{{ drawNext }}" aria-label="Show the next statement" style="all: unset; box-sizing: border-box; cursor: pointer; display: block; text-align: left">
+          <span aria-live="polite" style="display: block; font-family: 'Chillax', 'Inter Tight', sans-serif; font-size: clamp(4rem, 11vw, 11rem); line-height: 0.86; letter-spacing: -0.06em; font-weight: 200">{{ lineA }} <span style="font-weight: 700; color: {{accent}}">{{ lineB }}</span></span>
+        </button>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; border-top: 1px solid rgb(var(--lr) / 0.16); padding-top: 24px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span class="meta" style="color: {{muted}}">{{ drawNo }} / {{ drawTotal }} · Click the line for the next one</span>
+            <a href="mailto:carloscorrea.dev@gmail.com?subject=Let%27s%20Work%20Together" style="text-decoration: none; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: -0.02em; border-bottom: 1px solid currentColor; overflow-wrap: anywhere">carloscorrea.dev@gmail.com</a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="btn meta" href="mailto:carloscorrea.dev@gmail.com?subject=Let%27s%20Work%20Together" style="background: {{accent}}; color: {{ink}}; border: 1px solid {{accent}}; padding: 15px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none">{{ t.touch }}</a>
+            <a class="btn meta" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener" style="border: 1px solid rgb(var(--lr) / 0.35); padding: 15px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none">Connect on LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+      <footer class="meta rule" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding-top: 8px; color: {{muted}}">
+        <span style="padding: 14px 0">© 2026 Jose Carlos Correa</span>
+        <div style="display: flex; gap: 28px; flex-wrap: wrap">
+          <a class="nav" href="https://github.com/jossdz" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="nav" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="nav" href="https://x.com/jossdz" target="_blank" rel="noopener">X ↗</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ink":{"editor":"color","default":"#0E0E0D"},"paper":{"editor":"color","default":"#E9E6DF"},"hero":{"editor":"color","default":"#E9E6DF","options":["#E9E6DF","#C9C2B3","#8E8A80","#B8452A"]},"muted":{"editor":"color","default":"#9A978F"},"accent":{"editor":"color","default":"#6381c3"},"$preview":{"width":1440,"height":5600}}'>
+// ── Halftone hero: tune these ────────────────────────────────
+const HALF_DOT = 9;            // dot cell size in CSS px (multiplied by devicePixelRatio)
+const HALF_SPEED = 0.015;      // flow speed (lower = slower)
+const HALF_SCALE = 2.2;        // noise scale (higher = smaller, busier shapes)
+const HALF_MOUSE_PULL = 0.6;   // how strongly the blob gathers around the cursor (0 = off)
+const HALF_GRAIN = 0.03;       // tiny film grain
+const HALF_RENDER_SCALE = 0.75; // canvas renders at 75% and CSS scales it up
+const HALF_SLOW_FRAME_MS = 20;  // if frames average slower than this for 2s, drop an octave
+// ─────────────────────────────────────────────────────────────
+const GOLD_VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+const GOLD_FRAG = `
+__PRECISION__
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+uniform float uScale; uniform float uDot; uniform float uPull; uniform float uGrain; uniform float uOct;
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+const mat2 R = mat2(0.8, 0.6, -0.6, 0.8);
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ if (float(i) >= uOct) break; v += a * noise(p); p = R * p * 2.02 + vec2(1.7, 9.2); a *= 0.5; } return v; }
+
+const vec3 BG   = vec3(0.388, 0.506, 0.765); // #6381c3 mid blue
+const vec3 MAIN = vec3(0.149, 0.282, 0.659); // #2648a8 deep blue
+const vec3 SEC  = vec3(0.573, 0.647, 0.792); // #92a5ca soft blue-grey
+const vec3 HI   = vec3(0.957, 0.957, 0.961); // #f4f4f5 off-white
+
+// flowing field sampled at a point (uv in 0..1): returns blended colour in rgb, blob density in a
+vec4 field(vec2 uv){
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * asp, uv.y) * uScale;
+  vec2 m = vec2(uMouse.x * asp, uMouse.y) * uScale;
+  float t = uTime;
+  // domain warping: noise feeding into noise
+  vec2 q = vec2(fbm(p + vec2(0.0, t * 0.6)), fbm(p + vec2(5.2, 1.3) - t * 0.4));
+  vec2 dm = p - m; float md = exp(-dot(dm, dm) * 0.9);
+  vec2 r = vec2(fbm(p + 3.5 * q + vec2(1.7, 9.2) + t * 0.35), fbm(p + 3.5 * q + vec2(8.3, 2.8) - t * 0.3));
+  vec2 w = p + 3.0 * r + dm * md * 0.35 * uPull;
+  float h = fbm(w);
+  // flat colour: main ↔ secondary by noise, a touch of highlight where the warp is strongest
+  vec3 col = mix(MAIN, SEC, smoothstep(0.45, 0.85, q.x + 0.25 * (h - 0.5)) * 0.85); // leans to #2648a8 so dots read against #6381c3
+  col = mix(col, HI, smoothstep(0.62, 0.85, h) * 0.3);
+  // soft blob mask: the warped field, gathered toward the eased cursor
+  vec2 gd = (uv - uMouse) * vec2(asp, 1.0);
+  float pull = exp(-dot(gd, gd) * 6.0) * uPull;
+  float blob = clamp(smoothstep(0.38, 0.72, h) * 0.9 + pull, 0.0, 1.0);
+  return vec4(col, blob);
+}
+
+void main(){
+  // halftone grid in screen pixels, rotated 45°
+  const float C = 0.70710678;
+  mat2 rot = mat2(C, -C, C, C);
+  mat2 inv = mat2(C, C, -C, C);
+  vec2 rp = rot * gl_FragCoord.xy;
+  vec2 cell = floor(rp / uDot);
+  vec2 local = fract(rp / uDot) - 0.5;            // position inside the cell, -0.5..0.5
+  vec2 centre = inv * ((cell + 0.5) * uDot);       // cell centre back in screen pixels
+  vec4 f = field(clamp(centre / uRes, 0.0, 1.0));  // one sample per dot
+  float radius = 0.62 * sqrt(f.a);
+  float dotMask = 1.0 - smoothstep(radius - 0.06, radius + 0.06, length(local));
+  vec3 col = mix(BG, f.rgb, dotMask);
+  col += (hash(gl_FragCoord.xy + fract(uTime * 13.0) * 100.0) - 0.5) * uGrain;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+// ── Tech stack hover: spring animation ───────────────────────
+const STACK_STIFFNESS = 90;   // higher = snappier
+const STACK_DAMPING = 13;     // higher = less bounce (13 ≈ one soft overshoot)
+// ─────────────────────────────────────────────────────────────
+
+// ── Theme + language ─────────────────────────────────────────
+const THEMES = {
+  dark:  { ink: '#0E0E0D', paper: '#E9E6DF', muted: '#9A978F', accent: '#6381c3', lr: '233 230 223', ph: '#1E1E1C', phh: '#2C2C2A', w0: '69 101 184', w1: '99 129 195', w2: '146 165 202' },
+  light: { ink: '#F2EFE8', paper: '#141412', muted: '#66635B', accent: '#2648a8', lr: '20 20 18', ph: '#E6E2D8', phh: '#DBD6CA', w0: '85 116 189', w1: '38 72 168', w2: '27 55 135' }
+};
+const STRINGS = {
+  en: { home: 'Home', experience: 'Experience', projects: 'Projects', talks: 'Talks', contact: 'Contact', menu: 'Menu', close: 'Close', touch: 'Get in touch', language: 'Language', theme: 'Theme', auto: 'Auto', dark: 'Dark', light: 'Light', langName: 'English' },
+  es: { home: 'Inicio', experience: 'Experiencia', projects: 'Proyectos', talks: 'Charlas', contact: 'Contacto', menu: 'Menú', close: 'Cerrar', touch: 'Escríbeme', language: 'Idioma', theme: 'Tema', auto: 'Auto', dark: 'Oscuro', light: 'Claro', langName: 'Español' }
+};
+const readPref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const writePref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+class Component extends DCLogic {
+  attachWave(el) {
+    if (!el || el.__wave) return;
+    el.__wave = true;
+    const base = 200, peak = 700;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const letters = () => Array.from(el.querySelectorAll('.lv'));
+    const restIdx = +(el.getAttribute('data-rest') || 0);
+    const st = { cur: null, target: null, raf: 0 };
+    const centerOf = (n, b) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }; };
+    const restPt = () => { const L = letters(); const n = L[Math.min(restIdx, L.length - 1)]; return n ? { x: centerOf(n, el.getBoundingClientRect()).x, y: 0 } : { x: 0, y: 0 }; };
+    const apply = () => {
+      const b = el.getBoundingClientRect();
+      const R = (parseFloat(getComputedStyle(el).fontSize) || 100) * 1.1;
+      const cs = getComputedStyle(el); const W = ['--w0', '--w1', '--w2'].map((v, j) => { const p = (cs.getPropertyValue(v) || '').trim().split(/[ ,]+/).map(Number); return p.length === 3 && !p.some(isNaN) ? p : [[69, 101, 184], [99, 129, 195], [146, 165, 202]][j]; });
+      letters().forEach((n) => {
+        const c = centerOf(n, b);
+        const dx = c.x - st.cur.x, dy = 0;
+        const g = Math.exp(-(dx * dx + dy * dy) / (R * R)); const w = (base + (peak - base) * g).toFixed(0);
+        const k = g < 0.5 ? g * 2 : (g - 0.5) * 2; const A = g < 0.5 ? W[0] : W[1], B = g < 0.5 ? W[1] : W[2];
+        n.style.color = 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * k) + ',' + Math.round(A[1] + (B[1] - A[1]) * k) + ',' + Math.round(A[2] + (B[2] - A[2]) * k) + ')'; // deep blue #4565b8 → #6381c3 → #92a5ca at the boldest letters
+        n.style.fontVariationSettings = "'wght' " + w;
+        n.style.fontWeight = w;
+      });
+    };
+    const k = reduce ? 1 : 0.16;
+    const tick = () => {
+      st.cur.x += (st.target.x - st.cur.x) * k;
+      st.cur.y += (st.target.y - st.cur.y) * k;
+      apply();
+      st.raf = Math.abs(st.target.x - st.cur.x) + Math.abs(st.target.y - st.cur.y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { if (!st.raf) st.raf = requestAnimationFrame(tick); };
+    const reset = () => { st.target = restPt(); if (!st.cur) { st.cur = { x: st.target.x, y: st.target.y }; apply(); } else go(); };
+    window.addEventListener('mousemove', (e) => { const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return; const L = letters(); if (!L.length) return; let lo = Infinity, hi = -Infinity; L.forEach((n) => { const r = n.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); }); const f = Math.min(1, Math.max(0, e.clientX / Math.max(1, window.innerWidth))); st.target = { x: lo - b.left + f * (hi - lo), y: 0 }; if (!st.cur) st.cur = { x: st.target.x, y: 0 }; go(); }, { passive: true });
+    // ── touch + tilt: on phones the wave follows a finger or the phone's tilt ──
+    const aim = (f) => {
+      const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
+      const L = letters(); if (!L.length) return;
+      let lo = Infinity, hi = -Infinity; L.forEach((n) => { const r = n.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); });
+      st.target = { x: lo - b.left + Math.min(1, Math.max(0, f)) * (hi - lo), y: 0 }; if (!st.cur) st.cur = { x: st.target.x, y: 0 }; go();
+    };
+    const T = window.__jzTilt || (window.__jzTilt = { on: false, subs: new Set(), dragUntil: 0 });
+    const onTouch = (e) => { const t = e.touches && e.touches[0]; if (!t) return; T.dragUntil = Date.now() + 1200; aim(t.clientX / Math.max(1, window.innerWidth)); };
+    el.addEventListener('touchstart', onTouch, { passive: true });
+    el.addEventListener('touchmove', onTouch, { passive: true });
+    const coarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (coarse && !reduce && typeof DeviceOrientationEvent !== 'undefined') {
+      const TILT_RANGE = 25; // degrees of left/right tilt that sweep the whole title
+      T.subs.add((deg) => { if (Date.now() < T.dragUntil) return; aim((deg + TILT_RANGE) / (2 * TILT_RANGE)); });
+      const start = () => {
+        if (T.on) return; T.on = true;
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.gamma == null) return;
+          const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+          const deg = a === 90 ? e.beta : (a === -90 || a === 270) ? -e.beta : a === 180 ? -e.gamma : e.gamma;
+          T.subs.forEach((fn) => fn(deg));
+        }, { passive: true });
+        document.querySelectorAll('[data-tilt]').forEach((n) => { n.dataset.tilt = 'on'; });
+      };
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        // iPhone: motion data needs a tap and the user's OK
+        el.dataset.tilt = T.on ? 'on' : 'ask';
+        el.addEventListener('click', () => {
+          if (T.on) return;
+          DeviceOrientationEvent.requestPermission().then((r) => { if (r === 'granted') start(); else document.querySelectorAll('[data-tilt="ask"]').forEach((n) => { n.dataset.tilt = 'off'; }); }).catch(() => {});
+        });
+      } else { el.dataset.tilt = 'on'; start(); }
+    }
+    document.documentElement.addEventListener('mouseleave', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('resize', () => { st.cur = null; reset(); });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(reset);
+  }
+  constructor(props) {
+    super(props);
+    this.state = { pct: 0, draw: 0, theme: readPref('jz-theme', 'auto'), lang: readPref('jz-lang', 'en') };
+    const pick = (key, val) => () => {
+      this.setState({ [key]: val }); writePref(key === 'theme' ? 'jz-theme' : 'jz-lang', val);
+      if (key === 'lang') document.documentElement.lang = val;
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); // repaint the headline wave in the new colours / words
+    };
+    this.setEn = pick('lang', 'en'); this.setEs = pick('lang', 'es');
+    this.setAuto = pick('theme', 'auto'); this.setDark = pick('theme', 'dark'); this.setLight = pick('theme', 'light');
+    if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (this.state.theme === 'auto') { this.setState({}); requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); } });
+    // close an open settings dropdown on outside click or Escape
+    document.addEventListener('click', (e) => { document.querySelectorAll('details.prefs[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.prefs[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus(); }); });
+    this.setRoot = (el) => { this.rootEl = el; };
+    this.setIntro = (el) => { this.introEl = el; };
+    this.setStage = (el) => { this.stageEl = el; };
+    this.setName = (el) => { this.nameEl = el; };
+    this.setGl = (el) => { this.glCanvas = el; };
+    this.drawNext = () => this.setState({ draw: this.state.draw + 1 });
+  }
+  componentDidMount() {
+    this.onScroll = () => {
+      if (this.ticking) return;
+      this.ticking = true;
+      requestAnimationFrame(() => { this.ticking = false; this.update(); });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this.onScroll);
+    this.update();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.update());
+    this.scheduleGold();
+    this.attachStack();
+  }
+  scheduleGold() {
+    const kick = () => {
+      this.goldLoadPending = false;
+      const run = () => { this.goldIdle = 0; this.initGold(); };
+      if (window.requestIdleCallback) this.goldIdle = window.requestIdleCallback(run, { timeout: 2500 });
+      else this.goldTimer = setTimeout(run, 200);
+    };
+    if (document.readyState === 'complete') kick();
+    else { this.goldLoadPending = true; this.onGoldLoad = kick; window.addEventListener('load', kick, { once: true }); }
+  }
+  componentWillUnmount() {
+    this.detachStack();
+    this.destroyGold();
+    window.removeEventListener('scroll', this.onScroll, { capture: true });
+    window.removeEventListener('resize', this.onScroll);
+  }
+  initGold() {
+    const cv = this.glCanvas, stage = this.stageEl;
+    if (!cv || !stage || this.gold) return;
+    const nav = window.navigator || {};
+    const mobile = !!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Mobi|Android|iPhone|iPad/i.test(nav.userAgent || ''));
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // when not to run: keep the CSS fallback
+    if ((nav.connection && nav.connection.saveData) || (mobile && (nav.hardwareConcurrency || 0) > 0 && nav.hardwareConcurrency <= 4)) return;
+    let gl = null;
+    try { gl = cv.getContext('webgl', { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+    if (!gl) return;
+    const st = this.gold = { gl, cv, stage, mobile, reduce, raf: 0, ready: false, lost: false, visible: true, hidden: document.hidden,
+      oct: mobile ? 3 : 4, minOct: 3, mx: 0.5, my: 0.5, tx: 0.5, ty: 0.5, px: null, py: null, t0: performance.now(),
+      slowSince: 0, avg: 16.7, last: 0, shown: false, u: null, dpr: 1 };
+
+    const resize = () => {
+      if (st.lost || !st.ready) return;
+      st.dpr = Math.min(window.devicePixelRatio || 1, st.mobile ? 1.0 : 1.5);
+      const k = st.dpr * HALF_RENDER_SCALE;
+      const w = Math.max(1, Math.round(stage.clientWidth * k)), h = Math.max(1, Math.round(stage.clientHeight * k));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform1f(st.u.dot, HALF_DOT * k);
+      if (st.reduce) this.drawGold(18.0);
+    };
+    st.resize = resize;
+    st.onMove = (e) => { st.px = e.clientX; st.py = e.clientY; }; // just store; read once per frame
+    st.onVis = () => { st.hidden = document.hidden; this.wakeGold(); };
+    st.onLost = (e) => { e.preventDefault(); st.lost = true; st.ready = false; cancelAnimationFrame(st.raf); st.raf = 0; };
+    st.onRestored = () => { st.lost = false; this.setupGoldProgram(); };
+    if (!reduce) window.addEventListener('pointermove', st.onMove, { passive: true });
+    document.addEventListener('visibilitychange', st.onVis);
+    cv.addEventListener('webglcontextlost', st.onLost);
+    cv.addEventListener('webglcontextrestored', st.onRestored);
+    if (window.ResizeObserver) { st.ro = new ResizeObserver(resize); st.ro.observe(stage); } else { st.onResize = resize; window.addEventListener('resize', resize); }
+    if (window.IntersectionObserver && !reduce) {
+      st.io = new IntersectionObserver((entries) => { st.visible = entries[0].isIntersecting; this.wakeGold(); });
+      st.io.observe(stage);
+    }
+    this.setupGoldProgram();
+  }
+  setupGoldProgram() {
+    const st = this.gold; if (!st) return;
+    const gl = st.gl;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const precision = st.mobile ? 'precision mediump float;' : '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif';
+    const vs = sh(gl.VERTEX_SHADER, GOLD_VERT), fs = sh(gl.FRAGMENT_SHADER, GOLD_FRAG.replace('__PRECISION__', precision));
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); // compiled + linked once
+    const par = gl.getExtension('KHR_parallel_shader_compile');
+    const finish = () => {
+      if (!this.gold || st.lost) return;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { st.cv.style.display = 'none'; return; } // CSS fallback stays
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one full-screen triangle
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (n) => gl.getUniformLocation(prog, n);
+      st.u = { res: U('uRes'), time: U('uTime'), mouse: U('uMouse'), scale: U('uScale'), dot: U('uDot'), pull: U('uPull'), grain: U('uGrain'), oct: U('uOct') };
+      gl.uniform1f(st.u.scale, HALF_SCALE); gl.uniform1f(st.u.pull, HALF_MOUSE_PULL); gl.uniform1f(st.u.grain, HALF_GRAIN); gl.uniform1f(st.u.oct, st.oct);
+      st.ready = true;
+      st.resize();
+      if (st.reduce) { this.drawGold(18.0); this.showGold(); } else this.wakeGold();
+    };
+    if (par) {
+      const poll = () => { st.raf = 0; if (!this.gold || st.lost) return; if (gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) finish(); else st.raf = requestAnimationFrame(poll); };
+      st.raf = requestAnimationFrame(poll);
+    } else finish();
+  }
+  drawGold(secs) {
+    const st = this.gold; if (!st || !st.ready || st.lost) return;
+    const gl = st.gl;
+    gl.uniform2f(st.u.res, st.cv.width, st.cv.height);
+    gl.uniform1f(st.u.time, secs * HALF_SPEED * 10.0);
+    gl.uniform2f(st.u.mouse, st.mx, st.my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  showGold() {
+    const st = this.gold; if (!st || st.shown) return;
+    st.shown = true;
+    requestAnimationFrame(() => { if (this.gold) st.cv.style.opacity = '1'; }); // fade in after the first frame is on screen
+  }
+  wakeGold() {
+    const st = this.gold;
+    if (!st || !st.ready || st.lost || st.reduce || st.raf) return;
+    if (!st.visible || st.hidden) return;
+    st.last = 0;
+    st.raf = requestAnimationFrame((t) => this.goldFrame(t));
+  }
+  goldFrame(now) {
+    const st = this.gold; if (!st) return;
+    st.raf = 0;
+    if (!st.visible || st.hidden || st.lost || !st.ready) return; // paused; wakeGold restarts
+    if (st.px !== null) { // pointer, at most once per frame
+      const b = st.stage.getBoundingClientRect();
+      st.tx = (st.px - b.left) / Math.max(1, b.width); st.ty = 1 - (st.py - b.top) / Math.max(1, b.height);
+      st.px = null;
+    }
+    st.mx += (st.tx - st.mx) * 0.045; st.my += (st.ty - st.my) * 0.045;
+    this.drawGold((now - st.t0) / 1000);
+    this.showGold();
+    // adaptive quality: average frame time > threshold for 2s → one octave fewer
+    if (st.last) {
+      const dt = Math.min(100, now - st.last);
+      st.avg += (dt - st.avg) * 0.1;
+      if (st.avg > HALF_SLOW_FRAME_MS && st.oct > st.minOct) {
+        if (!st.slowSince) st.slowSince = now;
+        else if (now - st.slowSince > 2000) { st.oct -= 1; st.gl.uniform1f(st.u.oct, st.oct); st.slowSince = 0; }
+      } else st.slowSince = 0;
+    }
+    st.last = now;
+    st.raf = requestAnimationFrame((t) => this.goldFrame(t));
+  }
+  destroyGold() {
+    if (this.goldLoadPending && this.onGoldLoad) window.removeEventListener('load', this.onGoldLoad);
+    if (this.goldIdle && window.cancelIdleCallback) window.cancelIdleCallback(this.goldIdle);
+    if (this.goldTimer) clearTimeout(this.goldTimer);
+    const st = this.gold;
+    if (!st) return;
+    cancelAnimationFrame(st.raf);
+    window.removeEventListener('pointermove', st.onMove);
+    document.removeEventListener('visibilitychange', st.onVis);
+    if (st.onResize) window.removeEventListener('resize', st.onResize);
+    if (st.ro) st.ro.disconnect();
+    if (st.io) st.io.disconnect();
+    st.cv.removeEventListener('webglcontextlost', st.onLost);
+    st.cv.removeEventListener('webglcontextrestored', st.onRestored);
+    const ext = st.gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
+    this.gold = null;
+  }
+  attachStack() {
+    const root = this.rootEl;
+    if (!root || this.stack) return;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const st = this.stack = { items: [], raf: 0, last: 0 };
+    const step = (now) => {
+      st.raf = 0;
+      const dt = Math.min(0.05, st.last ? (now - st.last) / 1000 : 1 / 60);
+      st.last = now;
+      let moving = false;
+      st.items.forEach((it) => {
+        if (reduce) { it.w = it.target; it.v = 0; }
+        else { const acc = STACK_STIFFNESS * (it.target - it.w) - STACK_DAMPING * it.v; it.v += acc * dt; it.w += it.v * dt; }
+        if (Math.abs(it.target - it.w) < 0.4 && Math.abs(it.v) < 0.4) { it.w = it.target; it.v = 0; } else moving = true;
+        it.el.style.fontVariationSettings = "'wght' " + it.w.toFixed(1);
+      });
+      if (moving) st.raf = requestAnimationFrame(step); else st.last = 0;
+    };
+    const kick = () => { if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(step); } };
+    root.querySelectorAll('.wslot').forEach((slot) => {
+      const el = slot.querySelector('.flip');
+      if (!el) return;
+      const w1 = parseFloat(el.style.getPropertyValue('--w1')) || 400, w2 = parseFloat(el.style.getPropertyValue('--w2')) || 400;
+      const it = { slot, el, w1, w2, w: w1, v: 0, target: w1 };
+      it.enter = () => { it.target = it.w2; kick(); };
+      it.leave = () => { it.target = it.w1; kick(); };
+      slot.addEventListener('pointerenter', it.enter);
+      slot.addEventListener('pointerleave', it.leave);
+      st.items.push(it);
+    });
+  }
+  detachStack() {
+    const st = this.stack;
+    if (!st) return;
+    cancelAnimationFrame(st.raf);
+    st.items.forEach((it) => { it.slot.removeEventListener('pointerenter', it.enter); it.slot.removeEventListener('pointerleave', it.leave); });
+    this.stack = null;
+  }
+  update() {
+    const root = this.rootEl, intro = this.introEl, stage = this.stageEl, name = this.nameEl;
+    if (!root || !intro || !stage) return;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeIn = (t) => t * t * t;
+    const total = Math.max(1, intro.offsetHeight - stage.offsetHeight);
+    const p = clamp(-intro.getBoundingClientRect().top / total);
+    const a = easeOut(clamp(p / 0.4));
+    const b = easeIn(clamp((p - 0.3) / 0.55));
+    const f = easeOut(clamp((p - 0.62) / 0.3));
+    const s = root.style;
+    s.setProperty('--wght', (200 + 500 * a).toFixed(0));
+    s.setProperty('--track', (0.02 - 0.06 * a).toFixed(3) + 'em');
+    s.setProperty('--scale', ((1 + 0.5 * a) * Math.pow(90, b)).toFixed(3));
+    s.setProperty('--flood', (f * Math.hypot(stage.offsetWidth, stage.offsetHeight) * 0.56).toFixed(1) + 'px');
+    s.setProperty('--hint', clamp(1 - p * 4).toFixed(2));
+    if (name) {
+      const n = name.textContent.trim().length || 1;
+      s.setProperty('--ox', ((name.offsetWidth / n) * 0.62).toFixed(1) + 'px');
+    }
+    const pct = Math.round(p * 100);
+    if (pct !== this.state.pct) this.setState({ pct });
+  }
+  renderVals() { const v = this.renderVals0(); if (!this.closeMenu) this.closeMenu = (e) => { const d = e.currentTarget.closest('details'); if (d) d.open = false; }; return { ...v, closeMenu: this.closeMenu }; }
+  renderVals0() {
+    if (!this.waveRef) this.waveRef = (el) => this.attachWave(el);
+    const mode = this.state.theme === 'auto' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : this.state.theme;
+    const TH = THEMES[mode], t = STRINGS[this.state.lang] || STRINGS.en;
+    const ink = TH.ink, paper = TH.paper, muted = TH.muted;
+    const weights = [200, 700, 300, 600, 200, 700, 250, 550, 400, 650];
+    const stack = ['TypeScript', 'React', 'Remix', 'Next.js', 'SASS', 'Tailwind CSS', 'Node.js', 'Express', 'GraphQL', 'Docker'].map((t, i) => ({
+      t, w: weights[i],
+      w2: Math.min(700, Math.max(200, 900 - weights[i])),
+      wmax: Math.min(700, Math.max(weights[i], 900 - weights[i]) + 40),
+      c: i % 3 === 1 ? paper : muted
+    }));
+    const deck = [
+      { n: '01', count: '2017 → 2026', title: 'Experience', text: 'Team Liquid, Ironhack, Platzi and more — a career in orbit.', href: 'CineExperience.dc.html', ratio: '4 / 5', ratioLabel: '4:5', mt: '0px' },
+      { n: '02', count: 'Freelance', title: 'Projects', text: 'Client builds, starting with Furniture Banks.', href: 'CineProjects.dc.html', ratio: '1 / 1', ratioLabel: '1:1', mt: '160px' },
+      { n: '03', count: '13 talks', title: 'Talks', text: 'React, Remix, GraphQL and learning to code — since 2018.', href: 'CineTalks.dc.html', ratio: '3 / 4', ratioLabel: '3:4', mt: '64px' }
+    ];
+    // Statement reel — edit these lines (first part light, second part bold)
+    const statements = [['Own the', 'frontend.'], ['Elevate the', 'team.'], ['Built to', 'last.']];
+    return {
+      ink, paper, muted, stack, deck, waveRef: this.waveRef, hero: this.props.hero ?? '#E9E6DF', accent: TH.accent,
+      lr: TH.lr, ph: TH.ph, phh: TH.phh, w0: TH.w0, w1: TH.w1, w2: TH.w2, t,
+      isEn: this.state.lang === 'en' ? 'true' : 'false', isEs: this.state.lang === 'es' ? 'true' : 'false', langEn: this.state.lang === 'en', langEs: this.state.lang === 'es',
+      isAuto: this.state.theme === 'auto' ? 'true' : 'false', isDark: this.state.theme === 'dark' ? 'true' : 'false', isLight: this.state.theme === 'light' ? 'true' : 'false',
+      langCode: this.state.lang.toUpperCase(), prefsLabel: t.language + ' / ' + t.theme, themeName: t[this.state.theme], themeGlyph: mode === 'light' ? '○' : '●',
+      setEn: this.setEn, setEs: this.setEs, setAuto: this.setAuto, setDark: this.setDark, setLight: this.setLight,
+      lineA: statements[this.state.draw % statements.length][0], lineB: statements[this.state.draw % statements.length][1], drawNo: (this.state.draw % statements.length) + 1, drawTotal: statements.length, drawNext: this.drawNext,
+      pctText: String(this.state.pct).padStart(3, '0'),
+      setRoot: this.setRoot, setIntro: this.setIntro, setStage: this.setStage, setName: this.setName, setGl: this.setGl
+    };
+  }
+}
+</script>
+</body>
+</html>

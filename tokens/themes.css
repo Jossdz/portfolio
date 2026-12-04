@@ -1,0 +1,65 @@
+/* Jossdz portfolio — design tokens, taken from the design canvas.
+   Dark is the default; [data-theme="light"] (or the OS setting when "Auto") switches. */
+
+@font-face {
+  font-family: 'Chillax';
+  src: url('../fonts/chillax/Chillax-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('../fonts/synonym/Synonym-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+/* IBM Plex Mono (small labels) comes from Google Fonts — not bundled here. */
+
+:root,
+[data-theme="dark"] {
+  --ink: #0E0E0D;            /* page background */
+  --paper: #E9E6DF;          /* main text */
+  --muted: #9A978F;          /* secondary text */
+  --accent: #6381c3;         /* nav, buttons, open states — 5.0:1 on --ink */
+  --lr: 233 230 223;         /* lines & tints: rgb(var(--lr) / .16) */
+  --ph: #1E1E1C;             /* image placeholders */
+  --phh: #2C2C2A;            /* placeholder hover */
+  --w0: 69 101 184;          /* headline wave: lightest letters */
+  --w1: 99 129 195;          /*                middle          */
+  --w2: 146 165 202;         /*                boldest letters */
+}
+
+[data-theme="light"] {
+  --ink: #F2EFE8;
+  --paper: #141412;
+  --muted: #66635B;
+  --accent: #2648a8;         /* 7:1+ on --ink */
+  --lr: 20 20 18;
+  --ph: #E6E2D8;
+  --phh: #DBD6CA;
+  --w0: 85 116 189;
+  --w1: 38 72 168;
+  --w2: 27 55 135;           /* light theme: boldest letters get darker */
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] {
+    --ink: #F2EFE8; --paper: #141412; --muted: #66635B; --accent: #2648a8;
+    --lr: 20 20 18; --ph: #E6E2D8; --phh: #DBD6CA;
+    --w0: 85 116 189; --w1: 38 72 168; --w2: 27 55 135;
+  }
+}
+
+/* Hero (both themes): animated halftone on mid blue */
+:root {
+  --hero-bg: #6381c3;        /* also the CSS fallback before WebGL loads */
+  --hero-main: #2648a8;
+  --hero-secondary: #92a5ca;
+  --hero-highlight: #f4f4f5;
+  --hero-vignette: 196 209 235;  /* pale blue haze: .6 top/bottom, .35 sides */
+  --hero-label: #0E0E0D;     /* small hero labels stay dark in both themes */
+
+  --font-display: 'Chillax', 'Inter Tight', sans-serif;
+  --font-body: 'Synonym', 'Inter Tight', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

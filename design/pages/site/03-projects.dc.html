@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jossdz — Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:'Synonym';src:url(/_blob/2adbda3f9d3f848d14fe614f5724c829) format('woff2');font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Chillax';src:url(/_blob/eb674e67c93cdfe8ad4ae417e5768ae7) format('woff2');font-weight:200 700;font-style:normal;font-display:swap}
+h1,h2,h3,.ttl,.pn-t{font-family:'Chillax','Inter Tight',ui-sans-serif,system-ui,sans-serif}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.meta{font:500 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.rule{border-top:1px solid rgb(var(--lr) / .16)}
+.nav{text-decoration:none;padding:14px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav:hover{border-bottom-color:currentColor}
+.btn{transition:background .3s,color .3s}
+.row-btn:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn:hover{background:var(--paper);color:var(--ink) !important}
+.ph{position:relative;background:var(--ph);overflow:hidden;transition:background .4s}
+.ph::before,.ph::after{content:"";position:absolute;width:18px;height:18px;border-color:rgb(var(--lr) / .45);border-style:solid}
+.ph::before{left:12px;top:12px;border-width:1px 0 0 1px}
+.ph::after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+.ph .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.wslot{display:inline-grid;justify-items:center;cursor:default}
+.wslot > span{grid-area:1 / 1}
+.flip{font-variation-settings:'wght' var(--w1);transition:font-variation-settings .7s cubic-bezier(.34,1.8,.45,1)}
+.wslot:hover .flip{font-variation-settings:'wght' var(--w2)}
+.card{display:block;text-decoration:none}
+.card .lift{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card .ttl{transition:font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .lift,.card:focus-visible .lift{transform:translateY(-16px)}
+.card:hover .ph{background:var(--phh)}
+.card:hover .ttl{font-variation-settings:'wght' 800}
+.fan-slot:hover{z-index:40 !important}
+.fan-face{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.fan-slot:hover .fan-face,.fan-slot:focus-within .fan-face{transform:translateY(-44px)}
+.tlink{transition:color .3s}
+.tlink:hover{color:var(--paper) !important}
+.exp{transition:color .3s,padding .35s}
+.dot .pip{transition:transform .3s}
+.dot:hover .pip,.dot:focus-visible .pip{transform:scale(1.8)}
+.hint{display:inline-block;width:1px;height:24px;background:currentColor;vertical-align:middle;margin-left:10px;animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.cell{position:relative;display:block;text-decoration:none;overflow:hidden}
+.cell .img{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.cell:hover .img,.cell:focus-visible .img{opacity:1}
+.cell .t{transition:font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
+.cell:hover .t,.cell:focus-visible .t{font-variation-settings:'wght' 700}
+.cell .go{transition:transform .4s}
+.cell:hover .go{transform:translateX(6px)}
+.void{position:relative}
+.void::before,.void::after{content:"";position:absolute;width:10px;height:10px;border-color:rgb(var(--lr) / .22);border-style:solid}
+.void::before{left:8px;top:8px;border-width:1px 0 0 1px}
+.void::after{right:8px;bottom:8px;border-width:0 1px 1px 0}
+@media (prefers-reduced-motion: reduce){.hint{animation:none}.flip,.card .lift,.fan-face{transition-duration:.01s}}
+@media (max-width: 760px){
+  .g12{grid-template-columns:minmax(0,1fr) !important;row-gap:20px !important}
+  .g12 > *{grid-column:1 / -1 !important}
+  .hide-sm{display:none !important}
+  .deck{grid-template-columns:minmax(0,1fr) !important}
+  .deck > *{margin-top:0 !important}
+  .fan{transform:scale(.5);transform-origin:50% 100%;height:300px !important;margin-top:-240px}
+  .bigyear{font-size:72px !important}
+  .split{flex-direction:column !important}
+  .sched{grid-template-columns:76px minmax(0,1fr) 28px !important}
+  .sched > :nth-child(3){display:none}
+  .agrid{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important}
+  .agrid > *{grid-column:1 / -1 !important;grid-row:auto !important}
+  .agrid > .cell{min-height:240px}
+  .agrid > .void{display:none}
+}
+/* accent:applied */
+.nav:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.btn:hover{background:var(--paper) !important;color:var(--ink) !important;border-color:var(--paper) !important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent) !important}
+::selection{background:var(--accent);color:var(--ink)}
+button.btn:hover{background:var(--accent) !important;color:var(--ink) !important;border-color:var(--accent) !important}
+.counter-n{color:var(--accent)}
+/* mobile-nav */
+.mnav{display:none}
+.mnav > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;position:relative;z-index:2}
+.mnav > summary::-webkit-details-marker{display:none}
+.mnav .ml-close,.mnav[open] .ml-open{display:none}
+.mnav[open] .ml-close{display:inline}
+.burger{position:relative;display:inline-block;width:22px;height:10px}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .35s ease,top .35s ease}
+.burger i:first-child{top:0}.burger i:last-child{top:8px}
+.mnav[open] .burger i:first-child{top:4px;transform:rotate(45deg)}
+.mnav[open] .burger i:last-child{top:4px;transform:rotate(-45deg)}
+.mnav-panel{position:fixed;inset:0;z-index:1;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:96px 6vw 40px;overflow-y:auto;animation:mnavIn .35s ease}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mnav-panel nav{display:flex;flex-direction:column}
+.mlink{font-family:'Chillax','Inter Tight',sans-serif;font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.1;letter-spacing:-.04em;font-weight:300;font-variation-settings:'wght' 300;text-transform:none;text-decoration:none;padding:10px 0;border-bottom:1px solid rgb(var(--lr) / .16);transition:font-variation-settings .35s,color .3s}
+.mlink:hover,.mlink:focus-visible{font-variation-settings:'wght' 600}
+.mlink[aria-current="page"]{color:var(--accent);font-variation-settings:'wght' 600}
+.mnav-foot{display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--muted, inherit)}
+html:has(.mnav[open]){overflow:hidden}
+@media (max-width: 760px){
+  .site-head nav[aria-label="Primary"]{display:none !important}
+  .mnav{display:block}
+  .site-head{clip-path:none !important;box-shadow:none !important;margin-inline:-4vw;padding-inline:4vw !important}
+  @media (prefers-reduced-motion: reduce){.mnav-panel{animation:none}.burger i{transition:none}}
+}
+/* tilt-hint */
+@media (hover: none) and (pointer: coarse){
+  [data-tilt="ask"]{cursor:pointer}
+  [data-tilt="ask"]::after{content:'Tap to tilt \21BB';display:block;margin-top:16px;font:500 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-variation-settings:normal;color:var(--muted,#9A978F)}
+}
+/* prefs */
+.site-head::before{content:'';position:absolute;inset:0 -100vmax;background:var(--ink);z-index:-1;transition:background-color .4s}
+.prefs{position:relative}
+.prefs > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);transition:color .3s}
+.prefs > summary::-webkit-details-marker{display:none}
+.prefs > summary:hover,.prefs[open] > summary{color:var(--paper)}
+.prefs .chev{display:inline-block;font-size:10px;transition:transform .3s}
+.prefs[open] .chev{transform:rotate(180deg)}
+.prefs-panel{position:absolute;right:0;top:calc(100% + 4px);min-width:200px;background:var(--ink);border:1px solid rgb(var(--lr) / .22);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:prefsIn .22s ease}
+.prefs-panel.up{top:auto;bottom:calc(100% + 4px)}
+.prefs-panel.left{right:auto;left:0}
+@keyframes prefsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.prefs-h{padding:8px 10px 4px;color:var(--muted);font-size:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 10px;min-height:36px;color:var(--paper);text-transform:none;letter-spacing:0;font:400 15px/1.2 'Synonym','Inter Tight',sans-serif;transition:background .2s,color .2s}
+.opt:hover{background:rgb(var(--lr) / .07)}
+.opt[aria-pressed="true"]{color:var(--accent)}
+.opt[aria-pressed="true"]::after{content:'\2022';font-size:18px;line-height:1}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.prefs-sep{height:1px;background:rgb(var(--lr) / .14);margin:4px 2px}
+.mprefs{display:flex;flex-wrap:wrap;gap:12px 20px;padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid rgb(var(--lr) / .16)}
+.seg{display:inline-flex;border:1px solid rgb(var(--lr) / .25)}
+.seg .opt{font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;min-height:40px;justify-content:center}
+.seg .opt[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.seg .opt[aria-pressed="true"]::after{content:none}
+@media (max-width: 760px){.head-prefs{display:none !important}}
+</style>
+</helmet>
+<div style="--paper: {{paper}}; --ink: {{ink}}; --accent: {{accent}}; --muted: {{muted}}; --lr: {{lr}}; --ph: {{ph}}; --phh: {{phh}}; --w0: {{w0}}; --w1: {{w1}}; --w2: {{w2}}; overflow-x: clip; transition: background-color .4s, color .4s; background: {{ink}}; color: {{paper}}; font-family: 'Synonym', 'Inter Tight', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+  <main style="padding: 0 4% 40px">
+    <div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 200px">
+      <header class="meta rule site-head" style="position: sticky; top: 0; z-index: 50; background: {{ink}};  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 6px 0; border-top: 0; border-bottom: 1px solid rgb(var(--lr) / 0.16)">
+        <a href="CineHomeGold.dc.html" style="text-decoration: none; font: 700 18px/1 'Chillax', 'Inter Tight', sans-serif; letter-spacing: -0.01em; text-transform: none; padding: 13px 0">Jossdz</a>
+        <div style="display: flex; align-items: center; gap: 32px"><nav aria-label="Primary" style="display: flex; gap: 32px; flex-wrap: wrap">
+          <a class="nav" href="CineHomeGold.dc.html">{{ t.home }}</a>
+          <a class="nav" href="CineExperience.dc.html">{{ t.experience }}</a>
+          <a class="nav" href="CineProjects.dc.html" aria-current="page" style="border-bottom-color: {{accent}}; color: {{accent}}">{{ t.projects }}</a>
+          <a class="nav" href="CineTalks.dc.html">{{ t.talks }}</a>
+          <a class="nav" href="#contact">{{ t.contact }}</a>
+        </nav>
+        <details class="prefs head-prefs"><summary class="meta" aria-label="{{ prefsLabel }}"><span>{{ langCode }}</span><span aria-hidden="true" style="opacity: .5">/</span><span aria-hidden="true">{{ themeGlyph }}</span><span class="chev" aria-hidden="true">▾</span></summary><div class="prefs-panel meta"><span class="prefs-h">{{ t.language }}</span><button type="button" class="opt" aria-pressed="{{ isEn }}" onClick="{{ setEn }}">English</button><button type="button" class="opt" aria-pressed="{{ isEs }}" onClick="{{ setEs }}">Español</button><span class="prefs-sep"></span><span class="prefs-h">{{ t.theme }}</span><button type="button" class="opt" aria-pressed="{{ isAuto }}" onClick="{{ setAuto }}">{{ t.auto }}</button><button type="button" class="opt" aria-pressed="{{ isDark }}" onClick="{{ setDark }}">{{ t.dark }}</button><button type="button" class="opt" aria-pressed="{{ isLight }}" onClick="{{ setLight }}">{{ t.light }}</button></div></details></div>
+        <details class="mnav">
+          <summary class="meta" aria-label="Menu"><span class="ml-open">{{ t.menu }}</span><span class="ml-close">{{ t.close }}</span><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="mnav-panel">
+            <nav aria-label="Mobile">
+              <a class="mlink" href="CineHomeGold.dc.html" onClick="{{ closeMenu }}">{{ t.home }}</a>
+              <a class="mlink" href="CineExperience.dc.html" onClick="{{ closeMenu }}">{{ t.experience }}</a>
+              <a class="mlink" href="CineProjects.dc.html" aria-current="page" onClick="{{ closeMenu }}">{{ t.projects }}</a>
+              <a class="mlink" href="CineTalks.dc.html" onClick="{{ closeMenu }}">{{ t.talks }}</a>
+              <a class="mlink" href="#contact" onClick="{{ closeMenu }}">{{ t.contact }}</a>
+            </nav>
+            <div class="meta mprefs"><div class="seg" role="group" aria-label="{{ t.language }}"><button type="button" class="opt" aria-pressed="{{ isEn }}" onClick="{{ setEn }}">EN</button><button type="button" class="opt" aria-pressed="{{ isEs }}" onClick="{{ setEs }}">ES</button></div><div class="seg" role="group" aria-label="{{ t.theme }}"><button type="button" class="opt" aria-pressed="{{ isAuto }}" onClick="{{ setAuto }}">{{ t.auto }}</button><button type="button" class="opt" aria-pressed="{{ isDark }}" onClick="{{ setDark }}">{{ t.dark }}</button><button type="button" class="opt" aria-pressed="{{ isLight }}" onClick="{{ setLight }}">{{ t.light }}</button></div></div>
+            <div class="meta mnav-foot">
+              <a class="nav" href="mailto:carloscorrea.dev@gmail.com?subject=Let%27s%20Work%20Together">Email ↗</a>
+              <a class="nav" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="nav" href="https://github.com/jossdz" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </details>
+      </header>
+      <section style="padding-top: 96px; margin-top: -120px">
+        <div class="meta g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; color: {{muted}}; margin-bottom: 20px">
+          <span style="grid-column: 1 / 5">Chapter 02 · Projects</span>
+          <span style="grid-column: 5 / 9">Freelance work</span>
+          <span style="grid-column: 9 / 13; text-align: right">2017 → now</span>
+        </div>
+        <div class="ph" style="aspect-ratio: 21 / 9"><span class="meta lbl" style="color: {{muted}}">[ Studio or product still · 21:9 · monochrome ]</span></div>
+        <sc-if value="{{ langEn }}" hint-placeholder-val="{{ true }}"><h1 ref="{{ waveRef }}" data-rest="5" aria-label="Projects" style="position: relative; z-index: 2; margin: -0.6em 0 0 -0.04em; font-size: clamp(3.4rem, 12vw, 13rem); line-height: 0.84; letter-spacing: -0.055em; "><span aria-hidden="true"><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">P</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">r</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">j</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 700; font-weight: 700">c</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">t</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">s</span></span></span></span></h1></sc-if><sc-if value="{{ langEs }}" hint-placeholder-val="{{ false }}"><h1 ref="{{ waveRef }}" data-rest="5" aria-label="Proyectos" style="position: relative; z-index: 2; margin: -0.6em 0 0 -0.04em; font-size: clamp(3.4rem, 12vw, 13rem); line-height: 0.84; letter-spacing: -0.055em; "><span aria-hidden="true"><span style="display: block; white-space: nowrap"><span style="display: inline-block; margin-right: 0.22em"><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 206; font-weight: 206">P</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 231; font-weight: 231">r</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">y</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">e</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 700; font-weight: 700">c</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 620; font-weight: 620">t</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 449; font-weight: 449">o</span><span class="lv" style="color: rgb(var(--w0)); font-variation-settings: 'wght' 304; font-weight: 304">s</span></span></span></span></h1></sc-if>
+      </section>
+
+      <!-- Single-frame viewer (B3) -->
+      <section aria-roledescription="carousel" aria-label="Projects" style="display: flex; flex-direction: column; gap: 20px">
+        <div class="meta rule" style="display: flex; justify-content: space-between; gap: 24px; color: {{muted}}; padding-top: 14px"><span>Selected projects</span><span>Step through</span></div>
+        <div class="ph" style="aspect-ratio: 21 / 9"><span class="meta lbl" style="color: {{muted}}">[ {{ cur.title }} · 21:9 ]</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <h2 aria-live="polite" style="margin: 0; font-size: clamp(3rem, 8vw, 8rem); line-height: 0.88; letter-spacing: -0.05em; font-weight: 300">{{ cur.title }}</h2>
+            <span class="meta" style="color: {{muted}}">{{ cur.year }} · {{ cur.role }} · {{ cur.discipline }} · {{ cur.client }}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px">
+            <button type="button" class="btn meta" onClick="{{ prev }}" aria-label="Previous project" style="all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid rgb(var(--lr) / 0.35); width: 56px; height: 56px; display: grid; place-items: center">←</button>
+            <span class="meta" style="min-width: 72px; text-align: center"><span class="counter-n">{{ cur.n }}</span> / {{ total }}</span>
+            <button type="button" class="btn meta" onClick="{{ next }}" aria-label="Next project" style="all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid rgb(var(--lr) / 0.35); width: 56px; height: 56px; display: grid; place-items: center">→</button>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat({{ total }}, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+            <button type="button" class="row-btn" aria-label="{{ b.label }}" aria-current="{{ b.current }}" onClick="{{ b.pick }}" style="all: unset; box-sizing: border-box; cursor: pointer; padding: 12px 0"><span style="display: block; height: 2px; background: {{b.c}}"></span></button>
+          </sc-for>
+        </div>
+        <div class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; margin-top: 40px">
+          <p style="grid-column: 7 / 12; margin: 0; font-size: 22px; line-height: 1.5; font-weight: 300">{{ cur.text }}</p>
+          <sc-if value="{{ cur.hasPage }}" hint-placeholder-val="{{ true }}">
+            <a class="btn meta" href="{{ cur.href }}" style="grid-column: 7 / 12; justify-self: start; background: {{accent}}; color: {{ink}}; border: 1px solid {{accent}}; padding: 15px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none">View project →</a>
+          </sc-if>
+          <sc-if value="{{ cur.hasFeatures }}" hint-placeholder-val="{{ true }}">
+            <ol class="meta" style="grid-column: 7 / 12; list-style: none; margin: 0; padding: 0">
+              <sc-for list="{{ cur.features }}" as="f" hint-placeholder-count="3">
+                <li class="rule" style="display: flex; justify-content: space-between; padding: 12px 0"><span style="color: {{muted}}">{{ f.n }}</span><span>{{ f.t }}</span></li>
+              </sc-for>
+            </ol>
+          </sc-if>
+        </div>
+      </section>
+
+      <section class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px">
+        <span class="meta" style="grid-column: 1 / 4; color: {{muted}}">Freelance toolkit</span>
+        <p style="grid-column: 4 / 13; margin: 0; font-size: clamp(1.8rem, 4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 200">React <span style="color: {{muted}}">/</span> Next.js <span style="color: {{muted}}">/</span> Remix <span style="color: {{muted}}">/</span> TypeScript <span style="color: {{muted}}">/</span> MongoDB <span style="color: {{muted}}">/</span> JavaScript</p>
+      </section>
+      <section id="contact" style="display: flex; flex-direction: column; gap: 40px">
+        <div class="meta rule" style="display: flex; justify-content: space-between; gap: 24px; color: {{muted}}; padding-top: 14px"><span>Contact</span><span>Open to senior frontend roles</span></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+          <p style="margin: 0; max-width: 820px; font-size: clamp(2rem, 4.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 200">Have something to <span style="font-weight: 800">build</span>?</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="btn meta" href="mailto:carloscorrea.dev@gmail.com?subject=Let%27s%20Work%20Together" style="background: {{accent}}; color: {{ink}}; border: 1px solid {{accent}}; padding: 15px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none">{{ t.touch }}</a>
+            <a class="btn meta" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener" style="border: 1px solid rgb(var(--lr) / 0.35); padding: 15px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none">Connect on LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+      <footer class="meta rule" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding-top: 8px; color: {{muted}}">
+        <span style="padding: 14px 0">© 2026 Jose Carlos Correa</span>
+        <div style="display: flex; gap: 28px; flex-wrap: wrap">
+          <a class="nav" href="https://github.com/jossdz" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="nav" href="https://linkedin.com/in/jossdz" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="nav" href="https://x.com/jossdz" target="_blank" rel="noopener">X ↗</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ink":{"editor":"color","default":"#0E0E0D"},"paper":{"editor":"color","default":"#E9E6DF"},"muted":{"editor":"color","default":"#9A978F"},"accent":{"editor":"color","default":"#6381c3"},"$preview":{"width":1440,"height":4300}}'>
+
+// ── Theme + language ─────────────────────────────────────────
+const THEMES = {
+  dark:  { ink: '#0E0E0D', paper: '#E9E6DF', muted: '#9A978F', accent: '#6381c3', lr: '233 230 223', ph: 'var(--ph)', phh: 'var(--phh)', w0: '69 101 184', w1: '99 129 195', w2: '146 165 202' },
+  light: { ink: '#F2EFE8', paper: '#141412', muted: '#66635B', accent: '#2648a8', lr: '20 20 18', ph: '#E6E2D8', phh: '#DBD6CA', w0: '85 116 189', w1: '38 72 168', w2: '27 55 135' }
+};
+const STRINGS = {
+  en: { home: 'Home', experience: 'Experience', projects: 'Projects', talks: 'Talks', contact: 'Contact', menu: 'Menu', close: 'Close', touch: 'Get in touch', language: 'Language', theme: 'Theme', auto: 'Auto', dark: 'Dark', light: 'Light', langName: 'English' },
+  es: { home: 'Inicio', experience: 'Experiencia', projects: 'Proyectos', talks: 'Charlas', contact: 'Contacto', menu: 'Menú', close: 'Cerrar', touch: 'Escríbeme', language: 'Idioma', theme: 'Tema', auto: 'Auto', dark: 'Oscuro', light: 'Claro', langName: 'Español' }
+};
+const readPref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const writePref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+class Component extends DCLogic {
+  attachWave(el) {
+    if (!el || el.__wave) return;
+    el.__wave = true;
+    const base = 200, peak = 700;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const letters = () => Array.from(el.querySelectorAll('.lv'));
+    const restIdx = +(el.getAttribute('data-rest') || 0);
+    const st = { cur: null, target: null, raf: 0 };
+    const centerOf = (n, b) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }; };
+    const restPt = () => { const L = letters(); const n = L[Math.min(restIdx, L.length - 1)]; return n ? { x: centerOf(n, el.getBoundingClientRect()).x, y: 0 } : { x: 0, y: 0 }; };
+    const apply = () => {
+      const b = el.getBoundingClientRect();
+      const R = (parseFloat(getComputedStyle(el).fontSize) || 100) * 1.1;
+      const cs = getComputedStyle(el); const W = ['--w0', '--w1', '--w2'].map((v, j) => { const p = (cs.getPropertyValue(v) || '').trim().split(/[ ,]+/).map(Number); return p.length === 3 && !p.some(isNaN) ? p : [[69, 101, 184], [99, 129, 195], [146, 165, 202]][j]; });
+      letters().forEach((n) => {
+        const c = centerOf(n, b);
+        const dx = c.x - st.cur.x, dy = 0;
+        const g = Math.exp(-(dx * dx + dy * dy) / (R * R)); const w = (base + (peak - base) * g).toFixed(0);
+        const k = g < 0.5 ? g * 2 : (g - 0.5) * 2; const A = g < 0.5 ? W[0] : W[1], B = g < 0.5 ? W[1] : W[2];
+        n.style.color = 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * k) + ',' + Math.round(A[1] + (B[1] - A[1]) * k) + ',' + Math.round(A[2] + (B[2] - A[2]) * k) + ')'; // deep blue #4565b8 → #6381c3 → #92a5ca at the boldest letters
+        n.style.fontVariationSettings = "'wght' " + w;
+        n.style.fontWeight = w;
+      });
+    };
+    const k = reduce ? 1 : 0.16;
+    const tick = () => {
+      st.cur.x += (st.target.x - st.cur.x) * k;
+      st.cur.y += (st.target.y - st.cur.y) * k;
+      apply();
+      st.raf = Math.abs(st.target.x - st.cur.x) + Math.abs(st.target.y - st.cur.y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { if (!st.raf) st.raf = requestAnimationFrame(tick); };
+    const reset = () => { st.target = restPt(); if (!st.cur) { st.cur = { x: st.target.x, y: st.target.y }; apply(); } else go(); };
+    window.addEventListener('mousemove', (e) => { const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return; const L = letters(); if (!L.length) return; let lo = Infinity, hi = -Infinity; L.forEach((n) => { const r = n.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); }); const f = Math.min(1, Math.max(0, e.clientX / Math.max(1, window.innerWidth))); st.target = { x: lo - b.left + f * (hi - lo), y: 0 }; if (!st.cur) st.cur = { x: st.target.x, y: 0 }; go(); }, { passive: true });
+    // ── touch + tilt: on phones the wave follows a finger or the phone's tilt ──
+    const aim = (f) => {
+      const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
+      const L = letters(); if (!L.length) return;
+      let lo = Infinity, hi = -Infinity; L.forEach((n) => { const r = n.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); });
+      st.target = { x: lo - b.left + Math.min(1, Math.max(0, f)) * (hi - lo), y: 0 }; if (!st.cur) st.cur = { x: st.target.x, y: 0 }; go();
+    };
+    const T = window.__jzTilt || (window.__jzTilt = { on: false, subs: new Set(), dragUntil: 0 });
+    const onTouch = (e) => { const t = e.touches && e.touches[0]; if (!t) return; T.dragUntil = Date.now() + 1200; aim(t.clientX / Math.max(1, window.innerWidth)); };
+    el.addEventListener('touchstart', onTouch, { passive: true });
+    el.addEventListener('touchmove', onTouch, { passive: true });
+    const coarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (coarse && !reduce && typeof DeviceOrientationEvent !== 'undefined') {
+      const TILT_RANGE = 25; // degrees of left/right tilt that sweep the whole title
+      T.subs.add((deg) => { if (Date.now() < T.dragUntil) return; aim((deg + TILT_RANGE) / (2 * TILT_RANGE)); });
+      const start = () => {
+        if (T.on) return; T.on = true;
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.gamma == null) return;
+          const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+          const deg = a === 90 ? e.beta : (a === -90 || a === 270) ? -e.beta : a === 180 ? -e.gamma : e.gamma;
+          T.subs.forEach((fn) => fn(deg));
+        }, { passive: true });
+        document.querySelectorAll('[data-tilt]').forEach((n) => { n.dataset.tilt = 'on'; });
+      };
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        // iPhone: motion data needs a tap and the user's OK
+        el.dataset.tilt = T.on ? 'on' : 'ask';
+        el.addEventListener('click', () => {
+          if (T.on) return;
+          DeviceOrientationEvent.requestPermission().then((r) => { if (r === 'granted') start(); else document.querySelectorAll('[data-tilt="ask"]').forEach((n) => { n.dataset.tilt = 'off'; }); }).catch(() => {});
+        });
+      } else { el.dataset.tilt = 'on'; start(); }
+    }
+    document.documentElement.addEventListener('mouseleave', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('resize', () => { st.cur = null; reset(); });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(reset);
+  }
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() { const v = { ...this.renderVals0(), ...this.prefsVals() }; if (!this.closeMenu) this.closeMenu = (e) => { const d = e.currentTarget.closest('details'); if (d) d.open = false; }; return { ...v, closeMenu: this.closeMenu }; }
+  prefsVals() {
+    const TH = THEMES[this.__mode], t = STRINGS[this.state.lang] || STRINGS.en, L = this.state.lang, M = this.state.theme;
+    return { t, lr: TH.lr, ph: TH.ph, phh: TH.phh, w0: TH.w0, w1: TH.w1, w2: TH.w2, muted: TH.muted,
+      isEn: L === 'en' ? 'true' : 'false', isEs: L === 'es' ? 'true' : 'false', langEn: L === 'en', langEs: L === 'es',
+      isAuto: M === 'auto' ? 'true' : 'false', isDark: M === 'dark' ? 'true' : 'false', isLight: M === 'light' ? 'true' : 'false',
+      langCode: L.toUpperCase(), prefsLabel: t.language + ' / ' + t.theme, themeGlyph: this.__mode === 'light' ? '○' : '●',
+      setEn: this.setEn, setEs: this.setEs, setAuto: this.setAuto, setDark: this.setDark, setLight: this.setLight };
+  }
+  renderVals0() {
+    if (!this.__prefsInit) {
+      this.__prefsInit = true; if (!this.state) this.state = {};
+      if (this.state.theme === undefined) this.state.theme = readPref('jz-theme', 'auto');
+      if (this.state.lang === undefined) this.state.lang = readPref('jz-lang', 'en');
+      const pick = (key, val) => () => {
+        this.setState({ [key]: val }); writePref(key === 'theme' ? 'jz-theme' : 'jz-lang', val);
+        if (key === 'lang') document.documentElement.lang = val;
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+      };
+      this.setEn = pick('lang', 'en'); this.setEs = pick('lang', 'es');
+      this.setAuto = pick('theme', 'auto'); this.setDark = pick('theme', 'dark'); this.setLight = pick('theme', 'light');
+      if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (this.state.theme === 'auto') { this.setState({}); requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); } });
+      document.addEventListener('click', (e) => { document.querySelectorAll('details.prefs[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.prefs[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus(); }); });
+    }
+    this.__mode = this.state.theme === 'auto' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : this.state.theme;
+    if (!this.waveRef) this.waveRef = (el) => this.attachWave(el);
+    const TH = THEMES[this.__mode], t = STRINGS[this.state.lang] || STRINGS.en;
+    const ink = TH.ink, paper = TH.paper, muted = TH.muted;
+    const projects = [
+      { n: '01', href: 'CineProjectFurnitureBanks.dc.html', title: 'Furniture Banks', year: '[Year]', role: 'Full-stack', discipline: 'Platform', client: '[Client]', text: 'A full-stack platform for managing furniture donation banks — from incoming donations to what’s on the shelf.', features: [{ n: '01', t: 'Authentication' }, { n: '02', t: 'Inventory tracking' }, { n: '03', t: 'Admin dashboard' }] },
+      { n: '02', title: '[ Project name ]', year: '[Year]', role: '[Role]', discipline: '[Discipline]', client: '[Client]', text: '[ Two or three sentences about the project. ]', features: [] },
+      { n: '03', title: '[ Project name ]', year: '[Year]', role: '[Role]', discipline: '[Discipline]', client: '[Client]', text: '[ Two or three sentences about the project. ]', features: [] },
+      { n: '04', title: '[ Project name ]', year: '[Year]', role: '[Role]', discipline: '[Discipline]', client: '[Client]', text: '[ Two or three sentences about the project. ]', features: [] }
+    ];
+    const i = this.state.i, total = projects.length;
+    const cur = { ...projects[i], hasFeatures: projects[i].features.length > 0, hasPage: !!projects[i].href };
+    const bars = projects.map((p, k) => ({ c: k === i ? (THEMES[this.__mode || 'dark'].accent) : 'rgb(var(--lr) / 0.2)', label: 'Project ' + p.n, current: k === i ? 'true' : 'false', pick: () => this.setState({ i: k }) }));
+    return { ink, paper, muted, accent: THEMES[this.__mode || 'dark'].accent, waveRef: this.waveRef, cur, total, bars,
+      prev: () => this.setState({ i: (i + total - 1) % total }), next: () => this.setState({ i: (i + 1) % total }) };
+  }
+}
+</script>
+</body>
+</html>

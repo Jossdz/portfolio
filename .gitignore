@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# local leftovers
+_to_delete/
+
+# desktop font originals — keep only the .woff2 the site serves (ITF Free Font License limits redistribution)
+fonts/**/*.ttf
+
+# design history — lives in the design canvas
+design/explorations/
+design/demos/
+design/canvas.json
+
+# not worth versioning
+reference/screenshots/
