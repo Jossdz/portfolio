@@ -3,17 +3,23 @@
 
 @font-face {
   font-family: 'Chillax';
-  src: url('../fonts/chillax/Chillax-Variable.woff2') format('woff2');
+  src: url('../fonts/chillax/Chillax-Variable.subset.woff2') format('woff2');
   font-weight: 200 700;
   font-display: swap;
 }
 @font-face {
   font-family: 'Synonym';
-  src: url('../fonts/synonym/Synonym-Variable.woff2') format('woff2');
+  src: url('../fonts/synonym/Synonym-Variable.subset.woff2') format('woff2');
   font-weight: 200 700;
   font-display: swap;
 }
-/* IBM Plex Mono (small labels) comes from Google Fonts — not bundled here. */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/plex-mono/IBMPlexMono-500.subset.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+/* All three are subsets (Latin-1 + punctuation): regenerate with scripts/subset-fonts.py. */
 
 :root,
 [data-theme="dark"] {
@@ -59,7 +65,7 @@
   --hero-vignette: 196 209 235;  /* pale blue haze: .6 top/bottom, .35 sides */
   --hero-label: #0E0E0D;     /* small hero labels stay dark in both themes */
 
-  --font-display: 'Chillax', 'Inter Tight', sans-serif;
-  --font-body: 'Synonym', 'Inter Tight', sans-serif;
+  --font-display: 'Chillax', sans-serif;
+  --font-body: 'Synonym', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }

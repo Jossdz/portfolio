@@ -1,6 +1,7 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { PageShell } from "../components/layout/PageShell";
 import { PrefsProvider, THEME_BOOT_SCRIPT } from "../prefs/PrefsProvider";
+import chillax from "../../fonts/chillax/Chillax-Variable.subset.woff2?url";
 import css from "../styles/global.css?url";
 
 export const Route = createRootRoute({
@@ -16,13 +17,9 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=IBM+Plex+Mono:wght@400;500&display=swap",
-      },
       { rel: "stylesheet", href: css },
+      // The LCP element on every page is set in Chillax: fetch it with the HTML, not after the CSS.
+      { rel: "preload", href: chillax, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
   }),
   component: RootDocument,

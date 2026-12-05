@@ -4,7 +4,7 @@
 }
 .line {
   display: block;
-  font-family: "Chillax", "Inter Tight", sans-serif;
+  font-family: "Chillax", sans-serif;
   font-size: clamp(4rem, 11vw, 11rem);
   line-height: 0.86;
   letter-spacing: -0.06em;
