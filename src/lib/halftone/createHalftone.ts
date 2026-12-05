@@ -21,8 +21,8 @@ type Uniforms = Record<
 
 /**
  * Animated halftone on a WebGL canvas covering `stage`. Starts when the page is idle, pauses when
- * off-screen or hidden, sheds noise octaves on slow devices, and skips WebGL entirely on
- * save-data or low-core phones (the CSS gradient behind it is the fallback).
+ * off-screen or hidden, sheds noise octaves on slow devices, and skips WebGL entirely with Data
+ * Saver on (the CSS gradient behind it is the fallback).
  * Returns a cleanup function.
  */
 export function createHalftone(cv: HTMLCanvasElement, stage: HTMLElement): () => void {
@@ -35,11 +35,10 @@ export function createHalftone(cv: HTMLCanvasElement, stage: HTMLElement): () =>
 
   const init = () => {
     if (destroyed) return;
-    if (
-      nav.connection?.saveData ||
-      (mobile && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 4)
-    )
-      return;
+    // Only Data Saver opts out. Phones under-report cores (Safari clamps the value), so a core-count
+    // gate turned the hero off on most of them; the DPR cap, 75% render scale, mediump, 3 octaves,
+    // adaptive octave drop and off-screen pause below are what keep phones smooth.
+    if (nav.connection?.saveData) return;
     const gl = cv.getContext("webgl", {
       antialias: false,
       depth: false,
