@@ -1,11 +1,16 @@
 import { Fragment } from "react";
-import { FREELANCE_TOOLKIT } from "../../content/projects";
+import { PROJECTS } from "../../content/freelance";
+import { usePrefs } from "../../prefs/PrefsProvider";
 
+const TOOLKIT = [...new Set(PROJECTS.flatMap((p) => p.technologies))];
+
+/** Every technology across the published projects. */
 export function FreelanceToolkit() {
+  const { t } = usePrefs();
   return (
     <section className="g12" style={{ rowGap: 24 }}>
       <span className="meta muted" style={{ gridColumn: "1 / 4" }}>
-        Freelance toolkit
+        {t.toolkit}
       </span>
       <p
         style={{
@@ -17,7 +22,7 @@ export function FreelanceToolkit() {
           fontWeight: 200,
         }}
       >
-        {FREELANCE_TOOLKIT.map((tool, i) => (
+        {TOOLKIT.map((tool, i) => (
           <Fragment key={tool}>
             {i > 0 && <span className="muted"> / </span>}
             {tool}

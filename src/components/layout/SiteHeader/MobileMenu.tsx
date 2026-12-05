@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import { MAILTO, SOCIAL } from "../../../content/site";
+import { MAILTO, PROFILE } from "../../../content/profile";
 import { usePrefs } from "../../../prefs/PrefsProvider";
 import { NAV_ITEMS } from "./navItems";
 import { PrefsOptions } from "./PrefsOptions";
@@ -8,7 +8,7 @@ import s from "./MobileMenu.module.css";
 
 /** Full-screen menu for phones, built on <details> so it works before hydration. */
 export function MobileMenu({ hasContact }: { hasContact: boolean }) {
-  const { t } = usePrefs();
+  const { t, lang, tx } = usePrefs();
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => {
     if (ref.current) ref.current.open = false;
@@ -30,6 +30,7 @@ export function MobileMenu({ hasContact }: { hasContact: boolean }) {
             <Link
               key={item.to}
               to={item.to}
+              params={{ lang }}
               className={s.link}
               activeOptions={{ exact: item.exact }}
               onClick={close}
@@ -46,13 +47,13 @@ export function MobileMenu({ hasContact }: { hasContact: boolean }) {
         <div>
           <PrefsOptions variant="segmented" />
           <div className={`meta ${s.foot}`}>
-            <a className="nav" href={MAILTO}>
-              Email ↗
+            <a className="nav" href={tx(MAILTO)}>
+              {t.emailLink}
             </a>
-            <a className="nav" href={SOCIAL.linkedin} target="_blank" rel="noopener">
+            <a className="nav" href={PROFILE.links.linkedin} target="_blank" rel="noopener">
               LinkedIn ↗
             </a>
-            <a className="nav" href={SOCIAL.github} target="_blank" rel="noopener">
+            <a className="nav" href={PROFILE.links.github} target="_blank" rel="noopener">
               GitHub ↗
             </a>
           </div>

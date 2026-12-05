@@ -98,16 +98,8 @@
 }
 
 .body {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 48px;
+  max-width: 780px;
   padding: 0 0 36px;
-}
-.summaryText {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  font-weight: 300;
 }
 .bullets {
   margin: 0;
@@ -120,21 +112,13 @@
 .bullets li {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.55;
-  color: var(--muted);
-}
-.tools {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-left: 1px solid rgb(var(--lr) / 0.16);
-  padding-left: 24px;
+  font-weight: 300;
 }
 
 @media (max-width: 760px) {
-  .summary,
-  .body {
+  .summary {
     grid-template-columns: minmax(0, 1fr);
   }
   .facts {

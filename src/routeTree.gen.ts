@@ -10,102 +10,120 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TalksRouteImport } from './routes/talks'
-import { Route as ExperienceIndexRouteImport } from './routes/experience/index'
-import { Route as ExperienceSlugRouteImport } from './routes/experience/$slug'
-import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as LangRouteRouteImport } from './routes/$lang/route'
+import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangTalksRouteImport } from './routes/$lang/talks'
+import { Route as LangExperienceIndexRouteImport } from './routes/$lang/experience/index'
+import { Route as LangExperienceSlugRouteImport } from './routes/$lang/experience/$slug'
+import { Route as LangFreelanceIndexRouteImport } from './routes/$lang/freelance/index'
+import { Route as LangFreelanceSlugRouteImport } from './routes/$lang/freelance/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TalksRoute = TalksRouteImport.update({
+const LangRouteRoute = LangRouteRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangTalksRoute = LangTalksRouteImport.update({
   id: '/talks',
   path: '/talks',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const ExperienceIndexRoute = ExperienceIndexRouteImport.update({
+const LangExperienceIndexRoute = LangExperienceIndexRouteImport.update({
   id: '/experience/',
   path: '/experience/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const ExperienceSlugRoute = ExperienceSlugRouteImport.update({
+const LangExperienceSlugRoute = LangExperienceSlugRouteImport.update({
   id: '/experience/$slug',
   path: '/experience/$slug',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => rootRouteImport,
+const LangFreelanceIndexRoute = LangFreelanceIndexRouteImport.update({
+  id: '/freelance/',
+  path: '/freelance/',
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
+const LangFreelanceSlugRoute = LangFreelanceSlugRouteImport.update({
+  id: '/freelance/$slug',
+  path: '/freelance/$slug',
+  getParentRoute: () => LangRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/talks': typeof TalksRoute
-  '/experience/$slug': typeof ExperienceSlugRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/experience/': typeof ExperienceIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/talks': typeof LangTalksRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/experience/$slug': typeof LangExperienceSlugRoute
+  '/$lang/freelance/$slug': typeof LangFreelanceSlugRoute
+  '/$lang/experience/': typeof LangExperienceIndexRoute
+  '/$lang/freelance/': typeof LangFreelanceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/talks': typeof TalksRoute
-  '/experience/$slug': typeof ExperienceSlugRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/experience': typeof ExperienceIndexRoute
-  '/projects': typeof ProjectsIndexRoute
+  '/$lang/talks': typeof LangTalksRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/experience/$slug': typeof LangExperienceSlugRoute
+  '/$lang/freelance/$slug': typeof LangFreelanceSlugRoute
+  '/$lang/experience': typeof LangExperienceIndexRoute
+  '/$lang/freelance': typeof LangFreelanceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/talks': typeof TalksRoute
-  '/experience/$slug': typeof ExperienceSlugRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/experience/': typeof ExperienceIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/talks': typeof LangTalksRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/experience/$slug': typeof LangExperienceSlugRoute
+  '/$lang/freelance/$slug': typeof LangFreelanceSlugRoute
+  '/$lang/experience/': typeof LangExperienceIndexRoute
+  '/$lang/freelance/': typeof LangFreelanceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/talks'
-    | '/experience/$slug'
-    | '/projects/$slug'
-    | '/experience/'
-    | '/projects/'
+    | '/$lang'
+    | '/$lang/talks'
+    | '/$lang/'
+    | '/$lang/experience/$slug'
+    | '/$lang/freelance/$slug'
+    | '/$lang/experience/'
+    | '/$lang/freelance/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/talks'
-    | '/experience/$slug'
-    | '/projects/$slug'
-    | '/experience'
-    | '/projects'
+    | '/$lang/talks'
+    | '/$lang'
+    | '/$lang/experience/$slug'
+    | '/$lang/freelance/$slug'
+    | '/$lang/experience'
+    | '/$lang/freelance'
   id:
     | '__root__'
     | '/'
-    | '/talks'
-    | '/experience/$slug'
-    | '/projects/$slug'
-    | '/experience/'
-    | '/projects/'
+    | '/$lang'
+    | '/$lang/talks'
+    | '/$lang/'
+    | '/$lang/experience/$slug'
+    | '/$lang/freelance/$slug'
+    | '/$lang/experience/'
+    | '/$lang/freelance/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  TalksRoute: typeof TalksRoute
-  ExperienceSlugRoute: typeof ExperienceSlugRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
-  ExperienceIndexRoute: typeof ExperienceIndexRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  LangRouteRoute: typeof LangRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -117,51 +135,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/talks': {
-      id: '/talks'
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/talks': {
+      id: '/$lang/talks'
       path: '/talks'
-      fullPath: '/talks'
-      preLoaderRoute: typeof TalksRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/$lang/talks'
+      preLoaderRoute: typeof LangTalksRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/experience/': {
-      id: '/experience/'
+    '/$lang/experience/': {
+      id: '/$lang/experience/'
       path: '/experience'
-      fullPath: '/experience/'
-      preLoaderRoute: typeof ExperienceIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/$lang/experience/'
+      preLoaderRoute: typeof LangExperienceIndexRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/experience/$slug': {
-      id: '/experience/$slug'
+    '/$lang/experience/$slug': {
+      id: '/$lang/experience/$slug'
       path: '/experience/$slug'
-      fullPath: '/experience/$slug'
-      preLoaderRoute: typeof ExperienceSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/$lang/experience/$slug'
+      preLoaderRoute: typeof LangExperienceSlugRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/freelance/': {
+      id: '/$lang/freelance/'
+      path: '/freelance'
+      fullPath: '/$lang/freelance/'
+      preLoaderRoute: typeof LangFreelanceIndexRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/freelance/$slug': {
+      id: '/$lang/freelance/$slug'
+      path: '/freelance/$slug'
+      fullPath: '/$lang/freelance/$slug'
+      preLoaderRoute: typeof LangFreelanceSlugRouteImport
+      parentRoute: typeof LangRouteRoute
     }
   }
 }
 
+interface LangRouteRouteChildren {
+  LangTalksRoute: typeof LangTalksRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangExperienceSlugRoute: typeof LangExperienceSlugRoute
+  LangFreelanceSlugRoute: typeof LangFreelanceSlugRoute
+  LangExperienceIndexRoute: typeof LangExperienceIndexRoute
+  LangFreelanceIndexRoute: typeof LangFreelanceIndexRoute
+}
+
+const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangTalksRoute: LangTalksRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangExperienceSlugRoute: LangExperienceSlugRoute,
+  LangFreelanceSlugRoute: LangFreelanceSlugRoute,
+  LangExperienceIndexRoute: LangExperienceIndexRoute,
+  LangFreelanceIndexRoute: LangFreelanceIndexRoute,
+}
+
+const LangRouteRouteWithChildren = LangRouteRoute._addFileChildren(
+  LangRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  TalksRoute: TalksRoute,
-  ExperienceSlugRoute: ExperienceSlugRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
-  ExperienceIndexRoute: ExperienceIndexRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
+  LangRouteRoute: LangRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

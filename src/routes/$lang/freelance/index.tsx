@@ -1,0 +1,33 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "../../../components/layout/PageShell";
+import { ContactCta } from "../../../components/ui/ContactCta";
+import { PageIntro } from "../../../components/ui/PageIntro";
+import { PROJECT_MAILTO } from "../../../content/profile";
+import { FreelanceIntro } from "../../../features/freelance/FreelanceIntro";
+import { FreelanceToolkit } from "../../../features/freelance/FreelanceToolkit";
+import { ProjectViewer } from "../../../features/freelance/ProjectViewer";
+import { pageTitle } from "../../../lib/pageTitle";
+import { usePrefs } from "../../../prefs/PrefsProvider";
+
+export const Route = createFileRoute("/$lang/freelance/")({
+  head: ({ params }) => pageTitle(params.lang, (t) => t.freelance),
+  component: Freelance,
+});
+
+function Freelance() {
+  const { t } = usePrefs();
+  return (
+    <PageShell>
+      <PageIntro
+        meta={[t.chapter(2, t.freelance), t.freelanceTagline, `2026 → ${t.now}`]}
+        image={t.freelanceImage}
+        lines={[t.freelance]}
+        rest={5}
+      />
+      <FreelanceIntro />
+      <ProjectViewer />
+      <FreelanceToolkit />
+      <ContactCta question={t.buildCta} mail={{ href: PROJECT_MAILTO, label: t.emailProject }} />
+    </PageShell>
+  );
+}

@@ -1,18 +1,26 @@
 import { SectionLabel } from "../../components/ui/SectionLabel";
-import type { Job } from "../../content/jobs";
+import { rolesOf, type Entry } from "../../content/experience";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import { RoleItem } from "./RoleItem";
 import s from "./RoleList.module.css";
 
-export function RoleList({ job }: { job: Job }) {
-  const n = job.roles.length;
+export function RoleList({ entry }: { entry: Entry }) {
+  const { t, tx } = usePrefs();
+  const roles = rolesOf(entry);
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <SectionLabel left="Roles" right={`${n} ${n > 1 ? "roles" : "role"} · newest first`} />
+      <SectionLabel left={t.roles} right={t.rolesCount(roles.length)} />
       <div className={s.rail}>
         <div aria-hidden="true" />
         <div>
-          {job.roles.map((role, i) => (
-            <RoleItem key={role.title} role={role} index={i} count={n} where={job.where} />
+          {roles.map((role, i) => (
+            <RoleItem
+              key={role.start}
+              role={role}
+              index={i}
+              count={roles.length}
+              where={entry.location ? tx(entry.location) : ""}
+            />
           ))}
         </div>
       </div>

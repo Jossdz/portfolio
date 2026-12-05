@@ -5,7 +5,7 @@ import s from "./LogoStage.module.css";
 const MAX_TILT = 28; // degrees across the whole stage
 
 /** Dark stage with a floating 3D logo that tilts toward the cursor. */
-export function LogoStage({ company }: { company: string }) {
+export function LogoStage({ label }: { label: string }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   return (
     <div
@@ -24,11 +24,7 @@ export function LogoStage({ company }: { company: string }) {
         style={{ transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
       >
         <div className={s.float}>
-          <Placeholder
-            label={`3D logo · ${company} · WebP/PNG with alpha`}
-            ratio="1 / 1"
-            className={s.logo}
-          />
+          <Placeholder label={label} ratio="1 / 1" className={s.logo} />
         </div>
       </div>
       <div aria-hidden="true" className={s.shadow} />

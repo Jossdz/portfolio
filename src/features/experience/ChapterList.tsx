@@ -1,26 +1,33 @@
-import type { Job } from "../../content/jobs";
+import type { Entry } from "../../content/experience";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import s from "./ChapterList.module.css";
 
-type Props = { jobs: Job[]; active: number; onPick: (i: number) => void };
+type Props = {
+  entries: Entry[];
+  active: number;
+  onPick: (i: number) => void;
+  rangeOf: (e: Entry) => string;
+};
 
 /** The orbit's rings as a plain list of buttons. */
-export function ChapterList({ jobs, active, onPick }: Props) {
+export function ChapterList({ entries, active, onPick, rangeOf }: Props) {
+  const { t } = usePrefs();
   return (
     <div>
       <div className="meta muted" style={{ paddingBottom: 10 }}>
-        Choose a chapter
+        {t.chooseChapter}
       </div>
       <div className="rule" style={{ display: "flex", flexDirection: "column" }}>
-        {jobs.map((job, i) => (
+        {entries.map((entry, i) => (
           <button
-            key={job.slug}
+            key={entry.id}
             type="button"
             className={`bare ${s.pick}`}
             aria-pressed={i === active}
             onClick={() => onPick(i)}
           >
-            <span className={s.co}>{job.co}</span>
-            <span className="meta">{job.yr}</span>
+            <span className={s.co}>{entry.organization}</span>
+            <span className="meta">{rangeOf(entry)}</span>
           </button>
         ))}
       </div>

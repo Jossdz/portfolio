@@ -1,10 +1,13 @@
-import type { Project } from "../../content/projects";
+import type { Project } from "../../content/freelance";
+import { usePrefs } from "../../prefs/PrefsProvider";
 
+/** Overview with the problem it solved underneath. */
 export function ProjectOverview({ project }: { project: Project }) {
+  const { t, tx } = usePrefs();
   return (
     <section className="g12" style={{ rowGap: 24 }}>
       <span className="meta muted" style={{ gridColumn: "1 / 4" }}>
-        Overview
+        {t.overview}
       </span>
       <div style={{ gridColumn: "4 / 12", display: "flex", flexDirection: "column", gap: 22 }}>
         <p
@@ -16,10 +19,11 @@ export function ProjectOverview({ project }: { project: Project }) {
             fontWeight: 300,
           }}
         >
-          {project.text}
+          {tx(project.overview)}
         </p>
+        <span className="meta muted">{t.problem}</span>
         <p className="muted" style={{ margin: 0, fontSize: 18, lineHeight: 1.6 }}>
-          {project.context}
+          {tx(project.problem)}
         </p>
       </div>
     </section>

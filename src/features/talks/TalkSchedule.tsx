@@ -1,29 +1,29 @@
 import { useState } from "react";
 import { SectionLabel } from "../../components/ui/SectionLabel";
 import { TALKS } from "../../content/talks";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import { TalkRow } from "./TalkRow";
 import s from "./TalkSchedule.module.css";
 
-const NEWEST_FIRST = TALKS.toReversed();
-
-/** Screening-schedule style list of talks; one row open at a time. */
+/** Screening-schedule style list of talks; one row open at a time, the latest open first. */
 export function TalkSchedule() {
-  const [open, setOpen] = useState(0);
+  const { t } = usePrefs();
+  const [open, setOpen] = useState(TALKS[0].id);
   return (
     <section style={{ display: "flex", flexDirection: "column" }}>
-      <SectionLabel left="Programme" right="Open a row for details" />
+      <SectionLabel left={t.programme} right={t.openRow} />
       <div className={`meta muted hide-sm ${s.cols} ${s.labels}`}>
-        <span>Date</span>
-        <span>Talk</span>
-        <span>Venue</span>
+        <span>{t.date}</span>
+        <span>{t.talk}</span>
+        <span>{t.venue}</span>
         <span />
       </div>
-      {NEWEST_FIRST.map((talk, i) => (
+      {TALKS.map((talk) => (
         <TalkRow
-          key={talk.at}
+          key={talk.id}
           talk={talk}
-          open={open === i}
-          onToggle={() => setOpen(open === i ? -1 : i)}
+          open={open === talk.id}
+          onToggle={() => setOpen(open === talk.id ? "" : talk.id)}
         />
       ))}
     </section>

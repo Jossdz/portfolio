@@ -1,8 +1,10 @@
 import { WaveHeading } from "../../components/ui/WaveHeading";
-import type { Job } from "../../content/jobs";
+import { EXPERIENCE, type Entry } from "../../content/experience";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import { LogoStage } from "./LogoStage";
 
-export function JobHero({ job }: { job: Job }) {
+export function JobHero({ entry, range }: { entry: Entry; range: string }) {
+  const { t, tx } = usePrefs();
   return (
     <section style={{ marginTop: -60 }}>
       <div
@@ -14,12 +16,12 @@ export function JobHero({ job }: { job: Job }) {
           marginBottom: 20,
         }}
       >
-        <span>Experience · {job.n}</span>
-        <span style={{ textAlign: "center" }}>{job.where}</span>
-        <span style={{ textAlign: "right" }}>{job.range}</span>
+        <span>{t.experienceN(EXPERIENCE.findIndex((e) => e.id === entry.id) + 1)}</span>
+        <span style={{ textAlign: "center" }}>{entry.location && tx(entry.location)}</span>
+        <span style={{ textAlign: "right" }}>{range}</span>
       </div>
-      <LogoStage company={job.co} />
-      <WaveHeading key={job.slug} lines={[job.co]} rest={job.rest} size="job" />
+      <LogoStage label={t.logoLabel(entry.organization)} />
+      <WaveHeading key={entry.id} lines={[entry.organization]} rest={entry.rest ?? 0} size="job" />
     </section>
   );
 }

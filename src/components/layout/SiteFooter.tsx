@@ -1,6 +1,8 @@
-import { EMAIL, MAILTO, SOCIAL } from "../../content/site";
+import { MAILTO, PROFILE } from "../../content/profile";
+import { usePrefs } from "../../prefs/PrefsProvider";
 
 export function SiteFooter({ showEmail }: { showEmail: boolean }) {
+  const { tx } = usePrefs();
   return (
     <footer
       className="meta rule muted"
@@ -12,20 +14,20 @@ export function SiteFooter({ showEmail }: { showEmail: boolean }) {
         paddingTop: 8,
       }}
     >
-      <span style={{ padding: "14px 0" }}>© 2026 Jose Carlos Correa</span>
+      <span style={{ padding: "14px 0" }}>© 2026 {PROFILE.displayName}</span>
       {showEmail ? (
-        <a className="nav" href={MAILTO}>
-          {EMAIL}
+        <a className="nav" href={tx(MAILTO)}>
+          {PROFILE.email}
         </a>
       ) : (
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
-          <a className="nav" href={SOCIAL.github} target="_blank" rel="noopener">
+          <a className="nav" href={PROFILE.links.github} target="_blank" rel="noopener">
             GitHub ↗
           </a>
-          <a className="nav" href={SOCIAL.linkedin} target="_blank" rel="noopener">
+          <a className="nav" href={PROFILE.links.linkedin} target="_blank" rel="noopener">
             LinkedIn ↗
           </a>
-          <a className="nav" href={SOCIAL.x} target="_blank" rel="noopener">
+          <a className="nav" href={PROFILE.links.x} target="_blank" rel="noopener">
             X ↗
           </a>
         </div>

@@ -1,40 +1,42 @@
-import { MAILTO, SOCIAL } from "../../content/site";
+import { MAILTO, PROFILE } from "../../content/profile";
+import type { L } from "../../content/types";
 import { usePrefs } from "../../prefs/PrefsProvider";
 import { ButtonLink } from "./ButtonLink";
 import { SectionLabel } from "./SectionLabel";
 import s from "./ContactCta.module.css";
 
+type Question = { lead: string; bold: string; tail: string };
+
 /** Closing contact block on section pages: one question with a bold phrase, plus mail and LinkedIn. */
 export function ContactCta({
-  lead,
-  bold,
-  tail = "?",
+  question,
+  mail,
 }: {
-  lead: string;
-  bold: string;
-  tail?: string;
+  question: Question;
+  mail?: { href: L; label: string };
 }) {
-  const { t } = usePrefs();
+  const { t, tx } = usePrefs();
   return (
     <section id="contact" className={s.section}>
-      <SectionLabel left="Contact" right="Open to senior frontend roles" />
+      <SectionLabel left={t.contact} right={t.openTo} />
       <div className={s.row}>
         <p className={s.question}>
-          {lead} <strong>{bold}</strong>
-          {tail}
+          {question.lead} <strong>{question.bold}</strong>
+          {question.tail}
         </p>
-        <ContactButtons label={t.touch} />
+        <ContactButtons href={tx(mail?.href ?? MAILTO)} label={mail?.label ?? t.touch} />
       </div>
     </section>
   );
 }
 
-export function ContactButtons({ label }: { label: string }) {
+export function ContactButtons({ href, label }: { href: string; label: string }) {
+  const { t } = usePrefs();
   return (
     <div className={s.buttons}>
-      <ButtonLink href={MAILTO}>{label}</ButtonLink>
-      <ButtonLink href={SOCIAL.linkedin} variant="ghost">
-        Connect on LinkedIn ↗
+      <ButtonLink href={href}>{label}</ButtonLink>
+      <ButtonLink href={PROFILE.links.linkedin} variant="ghost">
+        {t.connectLinkedIn}
       </ButtonLink>
     </div>
   );

@@ -1,8 +1,17 @@
 // First import on purpose: tokens and utilities must precede component CSS in the single bundle.
 import "../styles/global.css";
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import {
+  HeadContent,
+  Link,
+  Outlet,
+  Scripts,
+  createRootRoute,
+  useParams,
+} from "@tanstack/react-router";
 import { PageShell } from "../components/layout/PageShell";
-import { PrefsProvider, THEME_BOOT_SCRIPT } from "../prefs/PrefsProvider";
+import { PROFILE } from "../content/profile";
+import { isLang } from "../content/types";
+import { PrefsProvider, THEME_BOOT_SCRIPT, usePrefs } from "../prefs/PrefsProvider";
 import chillax from "../../fonts/chillax/Chillax-Variable.subset.woff2?url";
 
 export const Route = createRootRoute({
@@ -10,12 +19,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jossdz — Jose Carlos Correa" },
-      {
-        name: "description",
-        content:
-          "Senior frontend engineer building web systems for millions. React, TypeScript, Node.js.",
-      },
+      { title: `Jossdz — ${PROFILE.displayName}` },
     ],
     links: [
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -28,15 +32,17 @@ export const Route = createRootRoute({
 });
 
 function RootDocument() {
+  const { lang } = useParams({ strict: false });
+  const current = isLang(lang) ? lang : "en";
   return (
     // The boot script sets data-theme before hydration, so React must not fight it.
-    <html lang="en" data-theme="auto" suppressHydrationWarning>
+    <html lang={current} data-theme="auto" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
-        <PrefsProvider>
+        <PrefsProvider lang={current}>
           <Outlet />
         </PrefsProvider>
         <Scripts />
@@ -46,6 +52,7 @@ function RootDocument() {
 }
 
 function NotFound() {
+  const { t, lang } = usePrefs();
   return (
     <PageShell hasContact={false}>
       <section style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -58,10 +65,15 @@ function NotFound() {
             fontWeight: 300,
           }}
         >
-          Lost in orbit.
+          {t.notFound}
         </h1>
-        <Link to="/" className="nav meta" style={{ alignSelf: "flex-start" }}>
-          ← Back home
+        <Link
+          to="/$lang/"
+          params={{ lang }}
+          className="nav meta"
+          style={{ alignSelf: "flex-start" }}
+        >
+          {t.backHome}
         </Link>
       </section>
     </PageShell>

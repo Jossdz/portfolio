@@ -1,45 +1,61 @@
 import { forwardRef } from "react";
-import { ButtonLink } from "../../components/ui/ButtonLink";
-import type { Job } from "../../content/jobs";
+import { ButtonLink, RouteButton } from "../../components/ui/ButtonLink";
+import { rolesOf, type Entry } from "../../content/experience";
+import { formatRange } from "../../lib/dates";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import s from "./ChapterPanel.module.css";
 
-/** Summary of the chosen job, linking to its full story. */
-export const ChapterPanel = forwardRef<HTMLElement, { job: Job }>(function ChapterPanel(
-  { job },
+type Props = { entry: Entry; range: string };
+
+/** Summary of the chosen chapter, linking to its full story, its project list or its external page. */
+export const ChapterPanel = forwardRef<HTMLElement, Props>(function ChapterPanel(
+  { entry, range },
   ref,
 ) {
-  const many = job.roles.length > 1;
+  const { t, tx, lang } = usePrefs();
+  const roles = rolesOf(entry);
+  const action = entry.action;
   return (
     <article ref={ref} aria-live="polite" className={s.panel}>
       <div className={`meta muted ${s.head}`}>
-        <span>Now viewing</span>
+        <span>{t.nowViewing}</span>
         <span>
-          {job.yr} · {job.where}
+          {range}
+          {entry.location && ` · ${tx(entry.location)}`}
         </span>
       </div>
-      <h2 className={s.title}>{job.co}</h2>
-      <p className={s.about}>{job.about}</p>
+      <h2 className={s.title}>{entry.organization}</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <span className="meta muted">
-          {many ? `${job.roles.length} roles · newest first` : "Role"}
-        </span>
+        <span className="meta muted">{t.rolesCount(roles.length)}</span>
         <ol className={s.roles}>
-          {job.roles.map((r) => (
-            <li key={r.title} className={s.role}>
-              {r.title}{" "}
+          {roles.map((r) => (
+            <li key={r.start} className={s.role}>
+              {tx(r.title)}{" "}
               <span className="meta muted" style={{ fontSize: 11 }}>
-                {r.years}
+                {formatRange(r.start, r.end, lang, t.present)}
               </span>
             </li>
           ))}
         </ol>
       </div>
-      <p className="muted" style={{ margin: 0, fontSize: 16, lineHeight: 1.55 }}>
-        {job.desc}
-      </p>
-      <ButtonLink to="/experience/$slug" params={{ slug: job.slug }} className={s.open}>
-        Open the full story →
-      </ButtonLink>
+      <p className={s.about}>{tx(entry.summary)}</p>
+      {entry.detail ? (
+        <RouteButton
+          to="/$lang/experience/$slug/"
+          params={{ lang, slug: entry.id }}
+          className={s.open}
+        >
+          {t.openStory}
+        </RouteButton>
+      ) : action && "href" in action ? (
+        <ButtonLink href={action.href} className={s.open}>
+          {tx(action.label)}
+        </ButtonLink>
+      ) : action ? (
+        <RouteButton to={action.to} params={{ lang }} className={s.open}>
+          {tx(action.label)}
+        </RouteButton>
+      ) : null}
     </article>
   );
 });

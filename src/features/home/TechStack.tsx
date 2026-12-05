@@ -1,14 +1,16 @@
 import { Fragment } from "react";
 import { SectionLabel } from "../../components/ui/SectionLabel";
-import { STACK } from "../../content/site";
+import { TECH_STACK as STACK } from "../../content/profile";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import { StackWord } from "./StackWord";
 import s from "./TechStack.module.css";
 
-/** III — Tech stack: big words, hover one to swap its weight. */
+/** IV — Tech stack: big words, hover one to swap its weight. */
 export function TechStack() {
+  const { t } = usePrefs();
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-      <SectionLabel left="III — Tech stack" right="Hover a word" />
+      <SectionLabel left={t.stackLabel} right={t.stackHint} />
       <p aria-label={STACK.map((x) => x.t).join(", ")} className={s.words}>
         {STACK.map((x, i) => (
           <Fragment key={x.t}>

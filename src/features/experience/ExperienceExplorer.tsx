@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { SectionLabel } from "../../components/ui/SectionLabel";
-import { jobBySlug, ORBIT_ORDER, type Job } from "../../content/jobs";
+import { EXPERIENCE, entryYears, type Entry } from "../../content/experience";
 import { reducedMotion } from "../../lib/media";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import { CareerOrbit } from "./CareerOrbit";
 import { ChapterList } from "./ChapterList";
 import { ChapterPanel } from "./ChapterPanel";
 import s from "./ExperienceExplorer.module.css";
 
-const JOBS_IN_ORBIT = ORBIT_ORDER.map((slug) => jobBySlug(slug)).filter((j): j is Job => !!j);
+const DEFAULT = Math.max(
+  0,
+  EXPERIENCE.findIndex((e) => e.id === "team-liquid"),
+);
 
 /** Orbit + chapter list + panel; picking a ring or row swaps the panel. */
 export function ExperienceExplorer() {
-  const [active, setActive] = useState(1); // Team Liquid
+  const { t } = usePrefs();
+  const [active, setActive] = useState(DEFAULT);
   const panel = useRef<HTMLElement>(null);
   const first = useRef(true);
 
@@ -34,6 +39,8 @@ export function ExperienceExplorer() {
     );
   }, [active]);
 
+  const rangeOf = (e: Entry) => entryYears(e, t.now);
+
   const pick = (i: number) => {
     setActive(i);
     revealPanel(panel.current);
@@ -41,14 +48,18 @@ export function ExperienceExplorer() {
 
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 56 }}>
-      <SectionLabel left="Orbit of a career" right="One turn = 2017 → 2026 · dots are talks" />
+      <SectionLabel left={t.orbitLabel} right={t.orbitHint} />
       <div className={s.layout}>
         <div className={s.wheel}>
-          <CareerOrbit jobs={JOBS_IN_ORBIT} active={active} onPick={pick} />
+          <CareerOrbit entries={EXPERIENCE} active={active} onPick={pick} rangeOf={rangeOf} />
         </div>
         <div className={s.side}>
-          <ChapterList jobs={JOBS_IN_ORBIT} active={active} onPick={pick} />
-          <ChapterPanel ref={panel} job={JOBS_IN_ORBIT[active]} />
+          <ChapterList entries={EXPERIENCE} active={active} onPick={pick} rangeOf={rangeOf} />
+          <ChapterPanel
+            ref={panel}
+            entry={EXPERIENCE[active]}
+            range={rangeOf(EXPERIENCE[active])}
+          />
         </div>
       </div>
     </section>

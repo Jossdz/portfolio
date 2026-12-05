@@ -1,28 +1,31 @@
 import { useState } from "react";
-import { ButtonLink } from "../../components/ui/ButtonLink";
+import { ButtonLink, RouteButton } from "../../components/ui/ButtonLink";
 import { Placeholder } from "../../components/ui/Placeholder";
 import { SectionLabel } from "../../components/ui/SectionLabel";
-import { PROJECTS } from "../../content/projects";
+import { PROJECTS } from "../../content/freelance";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import s from "./ProjectViewer.module.css";
 
 /** Single-frame carousel: one project at a time, arrows plus a bar per project. */
 export function ProjectViewer() {
+  const { t, tx, lang } = usePrefs();
   const [i, setI] = useState(0);
   const total = PROJECTS.length;
   const cur = PROJECTS[i];
+  const n = (k: number) => String(k + 1).padStart(2, "0");
   const go = (k: number) => setI((k + total) % total);
 
   return (
-    <section aria-roledescription="carousel" aria-label="Projects" className={s.viewer}>
-      <SectionLabel left="Selected projects" right="Step through" />
-      <Placeholder label={`${cur.title} · 21:9`} />
+    <section aria-roledescription="carousel" aria-label={t.selectedProjects} className={s.viewer}>
+      <SectionLabel left={t.selectedProjects} right={t.stepThrough} />
+      <Placeholder label={`${tx(cur.title)} · 21:9`} />
       <div className={s.head}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <h2 aria-live="polite" className={s.title}>
-            {cur.title}
+            {tx(cur.title)}
           </h2>
           <span className="meta muted">
-            {cur.year} · {cur.role} · {cur.discipline} · {cur.client}
+            {tx(cur.subtitle)} · {cur.technologies.join(" · ")}
           </span>
         </div>
         <div className={s.controls}>
@@ -30,18 +33,19 @@ export function ProjectViewer() {
             type="button"
             className={`bare meta ${s.arrow}`}
             onClick={() => go(i - 1)}
-            aria-label="Previous project"
+            aria-label={t.prevProject}
           >
             ←
           </button>
           <span className="meta" style={{ minWidth: 72, textAlign: "center" }}>
-            <span style={{ color: "var(--accent)" }}>{cur.n}</span> / {total}
+            <span style={{ color: "var(--accent)" }}>{n(i)}</span> /{" "}
+            {String(total).padStart(2, "0")}
           </span>
           <button
             type="button"
             className={`bare meta ${s.arrow}`}
             onClick={() => go(i + 1)}
-            aria-label="Next project"
+            aria-label={t.nextProjectAria}
           >
             →
           </button>
@@ -50,10 +54,10 @@ export function ProjectViewer() {
       <div className={s.bars} style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
         {PROJECTS.map((p, k) => (
           <button
-            key={p.n}
+            key={p.slug}
             type="button"
             className={`bare ${s.bar}`}
-            aria-label={`Project ${p.n}`}
+            aria-label={t.projectN(n(k))}
             aria-current={k === i}
             onClick={() => setI(k)}
           >
@@ -62,22 +66,23 @@ export function ProjectViewer() {
         ))}
       </div>
       <div className="g12" style={{ rowGap: 24, marginTop: 40 }}>
-        <p className={s.text}>{cur.text}</p>
-        {cur.slug && (
-          <ButtonLink to="/projects/$slug" params={{ slug: cur.slug }} className={s.view}>
-            View project →
+        <p className={s.text}>{tx(cur.overview)}</p>
+        <div className={s.view} style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <RouteButton to="/$lang/freelance/$slug/" params={{ lang, slug: cur.slug }}>
+            {t.viewProject}
+          </RouteButton>
+          <ButtonLink href={cur.liveUrl} variant="ghost">
+            {t.visitSite}
           </ButtonLink>
-        )}
-        {cur.features.length > 0 && (
-          <ol className={`meta ${s.features}`}>
-            {cur.features.map((f, n) => (
-              <li key={f.t} className="rule">
-                <span className="muted">{String(n + 1).padStart(2, "0")}</span>
-                <span>{f.t}</span>
-              </li>
-            ))}
-          </ol>
-        )}
+        </div>
+        <ol className={`meta ${s.features}`}>
+          {cur.ownership.map((o, k) => (
+            <li key={o.en} className="rule">
+              <span className="muted">{n(k)}</span>
+              <span>{tx(o)}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

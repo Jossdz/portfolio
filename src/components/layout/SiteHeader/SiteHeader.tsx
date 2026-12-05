@@ -6,16 +6,22 @@ import { PrefsMenu } from "./PrefsMenu";
 import s from "./SiteHeader.module.css";
 
 export function SiteHeader({ hasContact }: { hasContact: boolean }) {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
   return (
     <header className={`meta ${s.head}`}>
-      <Link to="/" className={s.logo}>
+      <Link to="/$lang/" params={{ lang }} className={s.logo}>
         Jossdz
       </Link>
       <div className={s.right}>
         <nav aria-label="Primary" className={s.primary}>
           {NAV_ITEMS.map((item) => (
-            <Link key={item.to} to={item.to} className="nav" activeOptions={{ exact: item.exact }}>
+            <Link
+              key={item.to}
+              to={item.to}
+              params={{ lang }}
+              className="nav"
+              activeOptions={{ exact: item.exact }}
+            >
               {t[item.label]}
             </Link>
           ))}

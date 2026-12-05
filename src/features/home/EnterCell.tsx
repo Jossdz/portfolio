@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 import { Placeholder } from "../../components/ui/Placeholder";
+import { usePrefs } from "../../prefs/PrefsProvider";
 import s from "./EnterGrid.module.css";
 
 type Props = {
@@ -10,10 +11,14 @@ type Props = {
   image: string;
   big?: boolean;
   area: CSSProperties;
-} & ({ to: "/experience" | "/projects" | "/talks"; href?: never } | { href: string; to?: never });
+} & (
+  | { to: "/$lang/experience/" | "/$lang/freelance/" | "/$lang/talks/"; href?: never }
+  | { href: string; to?: never }
+);
 
 /** One door on the home grid; the image fades in on hover. */
 export function EnterCell({ title, kicker, text, image, big, area, ...link }: Props) {
+  const { lang } = usePrefs();
   const body: ReactNode = (
     <>
       <Placeholder label={image} ratio="auto" className={s.img} />
@@ -30,7 +35,7 @@ export function EnterCell({ title, kicker, text, image, big, area, ...link }: Pr
     </>
   );
   return link.to ? (
-    <Link to={link.to} className={s.cell} style={area}>
+    <Link to={link.to} params={{ lang }} className={s.cell} style={area}>
       {body}
     </Link>
   ) : (
