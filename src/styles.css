@@ -1,0 +1,12 @@
+@import "../tokens/themes.css";
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Synonym", system-ui, sans-serif;
+}
+
+h1 {
+  font-family: "Chillax", system-ui, sans-serif;
+}

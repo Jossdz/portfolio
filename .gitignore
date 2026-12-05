@@ -14,3 +14,12 @@ design/canvas.json
 
 # not worth versioning
 reference/screenshots/
+
+# app
+node_modules/
+dist/
+.output/
+.tanstack/
+.nitro/
+.alchemy/
+.env
