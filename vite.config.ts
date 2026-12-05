@@ -27,15 +27,10 @@ export default defineConfig({
   build: { cssCodeSplit: false },
   // Redact swaps React imports in server deps too, so bundle them all.
   ssr: { noExternal: true },
-  // Order matters: Redact goes after Start and React. Unit tests need none of them, and Start's
-  // plugin calls a Vitest hook the Vite+ bundled Vitest lacks, so tests run plugin-free.
-  plugins: lazyPlugins(() =>
-    process.env.VITEST
-      ? []
-      : [
-          tanstackStart(),
-          react(),
-          redact({ features: { activity: false, fragmentRefs: false, portal: false } }),
-        ],
-  ),
+  // Order matters: Redact goes after Start and React.
+  plugins: lazyPlugins(() => [
+    tanstackStart(),
+    react(),
+    redact({ features: { activity: false, fragmentRefs: false, portal: false } }),
+  ]),
 });
