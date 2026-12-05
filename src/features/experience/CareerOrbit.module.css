@@ -1,0 +1,77 @@
+.orbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  isolation: isolate;
+  overflow: hidden;
+}
+.track {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--lr) / 0.18);
+}
+.year {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+}
+
+@property --rc {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+.ring {
+  --rc: rgb(var(--lr) / 0.26);
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: --rc 0.3s ease;
+}
+.ring[data-on="true"] {
+  --rc: var(--accent);
+}
+.ring[data-on="false"]:hover {
+  --rc: color-mix(in srgb, color-mix(in srgb, var(--accent) 78%, var(--muted)) 62%, transparent);
+}
+
+.center {
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--lr) / 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 6%;
+}
+.co {
+  font-size: clamp(14px, 2vw, 24px);
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  display: grid;
+  place-items: center;
+}
+.pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--ink);
+  transition: transform 0.3s;
+}
+.dot:hover .pip,
+.dot:focus-visible .pip {
+  transform: scale(1.8);
+}

@@ -1,0 +1,51 @@
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  background: #151514;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  overflow: hidden;
+}
+.tilt {
+  width: 38%;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.float {
+  width: 100%;
+  animation: float 5.5s ease-in-out infinite;
+}
+.logo {
+  border-radius: 50%;
+  background: rgb(var(--lr) / 0.05) !important;
+  border: 1px dashed rgb(var(--lr) / 0.35);
+}
+.logo span {
+  white-space: normal;
+  width: 70%;
+  text-align: center;
+}
+.shadow {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  width: 22%;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}

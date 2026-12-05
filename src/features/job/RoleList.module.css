@@ -1,0 +1,144 @@
+.rail {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 32px;
+}
+.role {
+  position: relative;
+  border-bottom: 1px solid rgb(var(--lr) / 0.16);
+}
+.summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: end;
+  gap: 24px;
+  padding: 30px 0 22px;
+  cursor: pointer;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.title {
+  font-family: "Chillax", sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: rgb(var(--lr) / 0.55);
+  transition: color 0.35s;
+}
+.role[open] .title,
+.summary:hover .title {
+  color: var(--accent);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  column-gap: 16px;
+  row-gap: 4px;
+  text-align: right;
+}
+.toggle {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  font-size: 16px;
+}
+.sClose,
+.role[open] .sOpen {
+  display: none;
+}
+.role[open] .sClose {
+  display: inline;
+}
+.role[open] .sClose,
+.summary:hover .sOpen {
+  color: var(--accent);
+}
+
+/* Rail segment + vertical years in the gutter. */
+.seg {
+  position: absolute;
+  left: -56px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgb(var(--lr) / 0.22);
+  transition:
+    background 0.35s,
+    width 0.35s,
+    left 0.35s;
+}
+.role[open] .seg {
+  width: 3px;
+  left: -57px;
+  background: var(--accent);
+}
+.segYr {
+  position: absolute;
+  left: -44px;
+  top: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgb(var(--lr) / 0.5);
+  transition: color 0.35s;
+  white-space: nowrap;
+}
+.role[open] .segYr {
+  color: var(--accent);
+}
+.summary:hover .seg {
+  background: rgb(var(--lr) / 0.45);
+}
+.summary:hover .segYr {
+  color: rgb(var(--lr) / 0.75);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 48px;
+  padding: 0 0 36px;
+}
+.summaryText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bullets li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 1px solid rgb(var(--lr) / 0.16);
+  padding-left: 24px;
+}
+
+@media (max-width: 760px) {
+  .summary,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts {
+    justify-content: start;
+    text-align: left;
+  }
+}

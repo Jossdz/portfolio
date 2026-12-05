@@ -1,0 +1,28 @@
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 10px;
+}
+.pn {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+.t {
+  font:
+    300 32px/1.1 "Chillax",
+    "Inter Tight",
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  transition:
+    font-variation-settings 0.5s,
+    color 0.3s;
+}
+.pn:hover .t {
+  font-variation-settings: "wght" 800;
+  color: var(--accent);
+}

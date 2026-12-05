@@ -1,0 +1,76 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+}
+.title {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  font-weight: 300;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.arrow {
+  border: 1px solid rgb(var(--lr) / 0.35);
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.arrow:hover {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.bars {
+  display: grid;
+  gap: 8px;
+}
+.bar {
+  padding: 12px 0;
+}
+.bar span {
+  display: block;
+  height: 2px;
+  background: rgb(var(--lr) / 0.2);
+}
+.bar[aria-current="true"] span {
+  background: var(--accent);
+}
+.text {
+  grid-column: 7 / 12;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.view {
+  grid-column: 7 / 12;
+  justify-self: start;
+}
+.features {
+  grid-column: 7 / 12;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.features li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}

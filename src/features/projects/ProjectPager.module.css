@@ -1,0 +1,29 @@
+.pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.pnav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 0;
+  text-decoration: none;
+}
+.right {
+  text-align: right;
+  align-items: flex-end;
+}
+.t {
+  font-family: "Chillax", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  transition:
+    color 0.3s,
+    font-variation-settings 0.4s;
+}
+.pnav:hover .t {
+  color: var(--accent);
+  font-variation-settings: "wght" 600;
+}
