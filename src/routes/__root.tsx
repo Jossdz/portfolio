@@ -18,6 +18,7 @@ export const Route = createRootRoute({
       },
     ],
     links: [
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       // The LCP element on every page is set in Chillax: fetch it with the HTML, not after the CSS.
       { rel: "preload", href: chillax, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
