@@ -23,6 +23,8 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
+  // One stylesheet instead of one per route chunk: each extra file was another render-blocking request.
+  build: { cssCodeSplit: false },
   // Redact swaps React imports in server deps too, so bundle them all.
   ssr: { noExternal: true },
   // Order matters: Redact goes after Start and React.

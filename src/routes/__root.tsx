@@ -1,8 +1,9 @@
+// First import on purpose: tokens and utilities must precede component CSS in the single bundle.
+import "../styles/global.css";
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { PageShell } from "../components/layout/PageShell";
 import { PrefsProvider, THEME_BOOT_SCRIPT } from "../prefs/PrefsProvider";
 import chillax from "../../fonts/chillax/Chillax-Variable.subset.woff2?url";
-import css from "../styles/global.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -17,7 +18,6 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: "stylesheet", href: css },
       // The LCP element on every page is set in Chillax: fetch it with the HTML, not after the CSS.
       { rel: "preload", href: chillax, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
