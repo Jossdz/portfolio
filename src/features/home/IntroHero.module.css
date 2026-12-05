@@ -13,6 +13,9 @@
   position: sticky;
   top: 0;
   height: min(100vh, 900px);
+  /* Small viewport height: the visible area with mobile browser bars showing, so the bottom row
+     isn't hidden behind Chrome's toolbar. Must match the overlap in PageShell.module.css. */
+  height: min(100svh, 900px);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -69,7 +72,7 @@
   top: 40px;
 }
 .bottom {
-  bottom: 48px;
+  bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   z-index: 3;
   pointer-events: none;
 }
