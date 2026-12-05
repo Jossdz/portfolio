@@ -1,0 +1,35 @@
+.heading {
+  position: relative;
+  z-index: 2;
+  margin: -0.6em 0 0 -0.04em;
+  font-size: clamp(3.4rem, 12vw, 13rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+.heading :global(.lv) {
+  color: rgb(var(--w0));
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+.word {
+  display: inline-block;
+  margin-right: 0.22em;
+}
+
+.statement {
+  margin-top: -0.95em;
+  font-size: clamp(3.2rem, 10.4vw, 11.4rem);
+  line-height: 1.02;
+}
+.page {
+}
+.job {
+  margin-top: -0.62em;
+  font-size: clamp(3.4rem, 13vw, 14rem);
+}
+.project {
+  font-size: clamp(3.4rem, 11vw, 12rem);
+  line-height: 0.92;
+}

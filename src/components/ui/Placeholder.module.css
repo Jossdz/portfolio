@@ -1,0 +1,32 @@
+.ph {
+  position: relative;
+  background: var(--ph);
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.ph::before,
+.ph::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgb(var(--lr) / 0.45);
+  border-style: solid;
+}
+.ph::before {
+  left: 12px;
+  top: 12px;
+  border-width: 1px 0 0 1px;
+}
+.ph::after {
+  right: 12px;
+  bottom: 12px;
+  border-width: 0 1px 1px 0;
+}
+.lbl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}

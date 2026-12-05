@@ -1,0 +1,31 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "../../components/layout/PageShell";
+import { ContactCta } from "../../components/ui/ContactCta";
+import { PageIntro } from "../../components/ui/PageIntro";
+import { TALKS } from "../../content/talks";
+import { TalkSchedule } from "../../features/talks/TalkSchedule";
+import { TalksIntro } from "../../features/talks/TalksIntro";
+import { pageTitle } from "../../lib/pageTitle";
+import { usePrefs } from "../../prefs/PrefsProvider";
+
+export const Route = createFileRoute("/$lang/talks")({
+  head: ({ params }) => pageTitle(params.lang, (t) => t.talks),
+  component: Talks,
+});
+
+function Talks() {
+  const { t } = usePrefs();
+  return (
+    <PageShell>
+      <PageIntro
+        meta={[t.chapter(3, t.talks), t.talksTagline(TALKS.length), "2018 → 2026"]}
+        image={t.talksImage}
+        lines={[t.talks]}
+        rest={2}
+      />
+      <TalksIntro />
+      <TalkSchedule />
+      <ContactCta question={t.talksCta} />
+    </PageShell>
+  );
+}

@@ -1,4 +1,18 @@
-# Jossdz portfolio — design assets
+# Jossdz portfolio
+
+TanStack Start + TanStack Redact (lighter React runtime), deployed to Cloudflare Workers with Alchemy v2. Bun, Vite+ (`vp fmt`/`vp lint`/`vp check`), TypeScript 7, Husky (`vp staged` on pre-commit).
+
+```sh
+bun install
+bun run dev        # alchemy dev
+vp check           # fmt + lint + type-aware lint
+bunx tsc --noEmit  # TS 7
+bun run deploy     # alchemy deploy (stage defaults to live_$USER)
+```
+
+CI (`.github/workflows/ci.yml`): checks on every PR/push, deploys PRs to `pr-N` stages (destroyed on close) and `main` to `prod`. Needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+## Design assets
 
 Everything used in the portfolio design canvas ("Joss — Portfolio", dark cinematic direction), organised for development.
 

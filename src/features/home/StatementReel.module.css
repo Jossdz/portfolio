@@ -1,0 +1,33 @@
+.reel {
+  display: block;
+  text-align: left;
+}
+.line {
+  display: block;
+  font-family: "Chillax", sans-serif;
+  font-size: clamp(4rem, 11vw, 11rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  font-weight: 200;
+}
+.bold {
+  font-weight: 700;
+  color: var(--accent);
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid rgb(var(--lr) / 0.16);
+  padding-top: 24px;
+}
+.email {
+  text-decoration: none;
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}

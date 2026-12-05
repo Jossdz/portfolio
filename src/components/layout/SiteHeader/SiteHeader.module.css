@@ -1,0 +1,51 @@
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  background: var(--ink);
+  border-bottom: 1px solid rgb(var(--lr) / 0.16);
+}
+/* Ink bleeds to both screen edges behind the header. */
+.head::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  background: var(--ink);
+  z-index: -1;
+  transition: background-color 0.4s;
+}
+.logo {
+  text-decoration: none;
+  font:
+    700 18px/1 "Chillax",
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  padding: 13px 0;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.primary {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .right {
+    display: none;
+  }
+  .head {
+    margin-inline: -4vw;
+    padding-inline: 4vw;
+  }
+}

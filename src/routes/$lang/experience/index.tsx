@@ -1,0 +1,28 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "../../../components/layout/PageShell";
+import { ContactCta } from "../../../components/ui/ContactCta";
+import { PageIntro } from "../../../components/ui/PageIntro";
+import { ExperienceExplorer } from "../../../features/experience/ExperienceExplorer";
+import { pageTitle } from "../../../lib/pageTitle";
+import { usePrefs } from "../../../prefs/PrefsProvider";
+
+export const Route = createFileRoute("/$lang/experience/")({
+  head: ({ params }) => pageTitle(params.lang, (t) => t.experience),
+  component: Experience,
+});
+
+function Experience() {
+  const { t } = usePrefs();
+  return (
+    <PageShell>
+      <PageIntro
+        meta={[t.chapter(1, t.experience), t.expTagline, "2018 → 2026"]}
+        image={t.expImage}
+        lines={[t.experience]}
+        rest={7}
+      />
+      <ExperienceExplorer />
+      <ContactCta question={t.expCta} />
+    </PageShell>
+  );
+}

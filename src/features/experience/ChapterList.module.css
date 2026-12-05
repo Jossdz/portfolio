@@ -1,0 +1,25 @@
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgb(var(--lr) / 0.16);
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.pick[aria-pressed="true"] {
+  color: var(--paper);
+}
+.pick[aria-pressed="false"]:hover {
+  color: color-mix(in srgb, var(--accent) 78%, var(--muted));
+}
+.co {
+  font-size: 17px;
+  line-height: 1.2;
+  font-variation-settings: "wght" 300;
+  transition: font-variation-settings 0.3s;
+}
+.pick[aria-pressed="true"] .co {
+  font-variation-settings: "wght" 600;
+}

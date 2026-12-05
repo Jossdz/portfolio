@@ -1,0 +1,20 @@
+.words {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 5.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.slot {
+  display: inline-grid;
+  justify-items: center;
+  cursor: default;
+}
+.slot > span {
+  grid-area: 1 / 1;
+}
+.flip {
+  transition: color 0.45s ease;
+}
+.slot:hover .flip {
+  color: var(--accent) !important;
+}

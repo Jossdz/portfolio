@@ -1,0 +1,122 @@
+/* Everything global sits in a cascade layer, so component CSS modules (unlayered) always win,
+   whatever order the single CSS bundle ends up in. */
+@import "../../tokens/themes.css" layer(base);
+
+@layer base {
+  /* ── Base ─────────────────────────────────────────────────── */
+  html {
+    background: var(--ink);
+  }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Synonym", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Chillax", ui-sans-serif, system-ui, sans-serif;
+  }
+  a {
+    color: inherit;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  /* An open mobile menu locks the page behind it. */
+  html:has(details[data-mnav][open]) {
+    overflow: hidden;
+  }
+
+  /* ── Shared utilities ─────────────────────────────────────── */
+
+  /* Small mono caps label used everywhere. */
+  .meta {
+    font:
+      500 12px/1.5 "IBM Plex Mono",
+      ui-monospace,
+      monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .rule {
+    border-top: 1px solid rgb(var(--lr) / 0.16);
+  }
+
+  /* Underline-on-hover text link. */
+  .nav {
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .nav:hover,
+  .nav[aria-current="page"] {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Unstyled button reset. */
+  .bare {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+
+  /* 12-column grid; collapses to one column on phones. */
+  .g12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .g12 {
+      grid-template-columns: minmax(0, 1fr) !important;
+      row-gap: 20px !important;
+    }
+    .g12 > * {
+      grid-column: 1 / -1 !important;
+    }
+    .hide-sm {
+      display: none !important;
+    }
+  }
+
+  /* iPhone: wave headings ask for motion permission on tap. */
+  @media (hover: none) and (pointer: coarse) {
+    [data-tilt="ask"] {
+      cursor: pointer;
+    }
+    [data-tilt="ask"]::after {
+      content: "Tap to tilt \21BB";
+      display: block;
+      margin-top: 16px;
+      font:
+        500 11px/1.5 "IBM Plex Mono",
+        ui-monospace,
+        monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variation-settings: normal;
+      color: var(--muted);
+    }
+  }
+}

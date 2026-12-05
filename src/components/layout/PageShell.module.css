@@ -1,0 +1,22 @@
+.root {
+  overflow-x: clip;
+}
+.main {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  padding: 0 4% 40px;
+  transition: background-color 0.4s;
+}
+/* Slides up over the sticky home intro. */
+.overlap {
+  margin-top: calc(-1 * min(100vh, 900px));
+  margin-top: calc(-1 * min(100svh, 900px)); /* matches the intro stage height */
+}
+.column {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 200px;
+}

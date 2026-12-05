@@ -1,0 +1,28 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(var(--lr) / 0.16);
+}
+.t {
+  font-family: "Chillax", sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .item {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .item > :last-child {
+    grid-column: 2;
+  }
+}
