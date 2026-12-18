@@ -11,7 +11,8 @@ export function TechStack() {
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
       <SectionLabel left={t.stackLabel} right={t.stackHint} />
-      <p aria-label={STACK.map((x) => x.t).join(", ")} className={s.words}>
+      <p className={s.words}>
+        <span className={s.srOnly}>{STACK.map((x) => x.t).join(", ")}</span>
         {STACK.map((x, i) => (
           <Fragment key={x.t}>
             <StackWord word={x.t} weight={x.w} bright={i % 3 === 1} />
