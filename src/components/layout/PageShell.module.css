@@ -10,8 +10,8 @@
 }
 /* Slides up over the sticky home intro. */
 .overlap {
-  margin-top: calc(-1 * min(100vh, 900px));
-  margin-top: calc(-1 * min(100svh, 900px)); /* matches the intro stage height */
+  margin-top: calc(-1 * 100vh);
+  margin-top: calc(-1 * 100svh); /* matches the intro stage height */
 }
 .column {
   max-width: 1360px;
