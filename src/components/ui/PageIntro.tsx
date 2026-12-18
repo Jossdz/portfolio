@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { Placeholder } from "./Placeholder";
+import { Frame } from "./Frame";
 import { WaveHeading } from "./WaveHeading";
 
 type Props = {
   /** Three mono labels above the image: left, centre, right. */
   meta: [ReactNode, ReactNode, ReactNode];
+  /** Image path under public/. */
   image: string;
   lines: string[];
   rest: number;
@@ -20,7 +21,7 @@ export function PageIntro({ meta: [a, b, c], image, lines, rest, size = "page" }
         <span style={{ gridColumn: "5 / 9" }}>{b}</span>
         <span style={{ gridColumn: "9 / 13", textAlign: "right" }}>{c}</span>
       </div>
-      <Placeholder label={image} />
+      <Frame src={image} eager />
       <WaveHeading key={lines.join(" ")} lines={lines} rest={rest} size={size} />
     </section>
   );

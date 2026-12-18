@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ButtonLink, RouteButton } from "../../components/ui/ButtonLink";
-import { Placeholder } from "../../components/ui/Placeholder";
+import { Frame } from "../../components/ui/Frame";
 import { SectionLabel } from "../../components/ui/SectionLabel";
 import { PROJECTS } from "../../content/freelance";
 import { usePrefs } from "../../prefs/PrefsProvider";
@@ -18,7 +18,7 @@ export function ProjectViewer() {
   return (
     <section aria-roledescription="carousel" aria-label={t.selectedProjects} className={s.viewer}>
       <SectionLabel left={t.selectedProjects} right={t.stepThrough} />
-      <Placeholder label={`${tx(cur.title)} · 21:9`} />
+      <Frame src={`/images/projects/${cur.slug}.webp`} />
       <div className={s.head}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <h2 aria-live="polite" className={s.title}>

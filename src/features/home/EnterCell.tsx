@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
-import { Placeholder } from "../../components/ui/Placeholder";
+import { Frame } from "../../components/ui/Frame";
 import { usePrefs } from "../../prefs/PrefsProvider";
 import s from "./EnterGrid.module.css";
 
@@ -21,7 +21,7 @@ export function EnterCell({ title, kicker, text, image, big, area, ...link }: Pr
   const { lang } = usePrefs();
   const body: ReactNode = (
     <>
-      <Placeholder label={image} ratio="auto" className={s.img} />
+      <Frame src={image} ratio="auto" className={s.img} />
       <div className={`meta muted ${s.top}`}>
         <span>{kicker}</span>
         <span className={s.go}>→</span>

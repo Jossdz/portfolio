@@ -20,7 +20,7 @@ function Freelance() {
     <PageShell>
       <PageIntro
         meta={[t.chapter(2, t.freelance), t.freelanceTagline, `2026 → ${t.now}`]}
-        image={t.freelanceImage}
+        image="/images/photos/intro-freelance.webp"
         lines={[t.freelance]}
         rest={5}
       />

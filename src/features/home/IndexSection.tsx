@@ -1,4 +1,4 @@
-import { Placeholder } from "../../components/ui/Placeholder";
+import { Frame } from "../../components/ui/Frame";
 import { WaveHeading } from "../../components/ui/WaveHeading";
 import { PROFILE } from "../../content/profile";
 import { usePrefs } from "../../prefs/PrefsProvider";
@@ -29,7 +29,7 @@ export function IndexSection() {
           {t.mentoredLine}
         </span>
       </div>
-      <Placeholder label={t.heroImage} />
+      <Frame src="/images/photos/home-hero.webp" />
       <WaveHeading key={t.headline} as="h2" size="statement" lines={lines} rest={13} />
     </section>
   );

@@ -49,7 +49,7 @@ function ProjectPage() {
           tx(project.subtitle),
           project.technologies[0],
         ]}
-        image={t.keyVisual(title)}
+        image={`/images/projects/${project.slug}.webp`}
         lines={title.split(" ")}
         rest={project.rest}
         size="project"

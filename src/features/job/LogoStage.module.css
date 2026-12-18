@@ -16,14 +16,9 @@
   animation: float 5.5s ease-in-out infinite;
 }
 .logo {
-  border-radius: 50%;
-  background: rgb(var(--lr) / 0.05) !important;
-  border: 1px dashed rgb(var(--lr) / 0.35);
-}
-.logo span {
-  white-space: normal;
-  width: 70%;
-  text-align: center;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
 }
 .shadow {
   position: absolute;

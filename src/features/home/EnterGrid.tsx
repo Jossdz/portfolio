@@ -21,7 +21,7 @@ export function EnterGrid() {
           kicker="2018 → 2026"
           title={t.experience}
           text={t.experienceDoor}
-          image={`${t.experience} · 5×3`}
+          image="/images/photos/enter-experience.webp"
         />
         <Void area={at("6 / 8", "1 / 2")} />
         <EnterCell
@@ -30,7 +30,7 @@ export function EnterGrid() {
           kicker={t.freelanceKicker}
           title={t.freelance}
           text={t.freelanceDoor}
-          image={`${t.freelance} · 3×2`}
+          image="/images/photos/enter-freelance.webp"
         />
         <Void area={at("11 / 13", "1 / 3")} />
         <Void area={at("6 / 8", "2 / 4")} />
@@ -40,7 +40,7 @@ export function EnterGrid() {
           kicker={t.talksKicker(TALKS.length)}
           title={t.talks}
           text={t.talksDoor}
-          image={`${t.talks} · 5×2`}
+          image="/images/photos/enter-talks.webp"
         />
         <Void area={at("1 / 3", "4 / 5")} />
         <EnterCell
@@ -49,7 +49,7 @@ export function EnterGrid() {
           kicker={t.contactKicker}
           title={t.contact}
           text={PROFILE.email}
-          image={`${t.contact} · 3×1`}
+          image="/images/photos/enter-contact.webp"
         />
         <Void area={at("6 / 8", "4 / 5")} />
       </nav>

@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Placeholder } from "../../components/ui/Placeholder";
 import s from "./LogoStage.module.css";
 
 const MAX_TILT = 28; // degrees across the whole stage
 
 /** Dark stage with a floating 3D logo that tilts toward the cursor. */
-export function LogoStage({ label }: { label: string }) {
+export function LogoStage({ src }: { src: string }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   return (
     <div
@@ -24,7 +23,7 @@ export function LogoStage({ label }: { label: string }) {
         style={{ transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
       >
         <div className={s.float}>
-          <Placeholder label={label} ratio="1 / 1" className={s.logo} />
+          <img src={src} alt="" className={s.logo} />
         </div>
       </div>
       <div aria-hidden="true" className={s.shadow} />

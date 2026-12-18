@@ -20,7 +20,7 @@ export function JobHero({ entry, range }: { entry: Entry; range: string }) {
         <span style={{ textAlign: "center" }}>{entry.location && tx(entry.location)}</span>
         <span style={{ textAlign: "right" }}>{range}</span>
       </div>
-      <LogoStage label={t.logoLabel(entry.organization)} />
+      <LogoStage src={`/images/logos/${entry.id}.webp`} />
       <WaveHeading key={entry.id} lines={[entry.organization]} rest={entry.rest ?? 0} size="job" />
     </section>
   );
