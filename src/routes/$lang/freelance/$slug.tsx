@@ -4,6 +4,7 @@ import { ContactCta } from "../../../components/ui/ContactCta";
 import { PageIntro } from "../../../components/ui/PageIntro";
 import { projectBySlug } from "../../../content/freelance";
 import { PROJECT_MAILTO } from "../../../content/profile";
+import { AiWorkflow } from "../../../features/freelance/AiWorkflow";
 import { FeatureList } from "../../../features/freelance/FeatureList";
 import { OwnershipList } from "../../../features/freelance/OwnershipList";
 import { ProjectFacts } from "../../../features/freelance/ProjectFacts";
@@ -57,6 +58,7 @@ function ProjectPage() {
       <ProjectOverview project={project} />
       <OwnershipList items={project.ownership} />
       <FeatureList decisions={project.decisions} />
+      {project.aiWorkflow && <AiWorkflow workflow={project.aiWorkflow} />}
       <ProjectNotes project={project} />
       <ProjectPager project={project} />
       <ContactCta question={t.buildCta} mail={{ href: PROJECT_MAILTO, label: t.emailProject }} />

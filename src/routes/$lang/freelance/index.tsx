@@ -1,9 +1,10 @@
-import { FREELANCE_INTRO } from "../../../content/freelance";
+import { AI_WORKFLOW, FREELANCE_INTRO } from "../../../content/freelance";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "../../../components/layout/PageShell";
 import { ContactCta } from "../../../components/ui/ContactCta";
 import { PageIntro } from "../../../components/ui/PageIntro";
 import { PROJECT_MAILTO } from "../../../content/profile";
+import { AiWorkflow } from "../../../features/freelance/AiWorkflow";
 import { FreelanceIntro } from "../../../features/freelance/FreelanceIntro";
 import { FreelanceToolkit } from "../../../features/freelance/FreelanceToolkit";
 import { ProjectViewer } from "../../../features/freelance/ProjectViewer";
@@ -32,6 +33,7 @@ function Freelance() {
       />
       <FreelanceIntro />
       <ProjectViewer />
+      <AiWorkflow workflow={AI_WORKFLOW} />
       <FreelanceToolkit />
       <ContactCta question={t.buildCta} mail={{ href: PROJECT_MAILTO, label: t.emailProject }} />
     </PageShell>

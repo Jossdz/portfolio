@@ -94,6 +94,7 @@ const en = {
   viewProject: "View project →",
   visitSite: "Visit site ↗",
   toolkit: "Project technologies",
+  aiWorkflow: "How I work with AI",
   emailProject: "Email me about a project",
   buildCta: { lead: "Have a project", bold: "in mind", tail: "?" },
   // Project page
@@ -210,6 +211,7 @@ const es: Strings = {
   viewProject: "Ver proyecto →",
   visitSite: "Visitar sitio ↗",
   toolkit: "Tecnologías de los proyectos",
+  aiWorkflow: "Cómo trabajo con IA",
   emailProject: "Escríbeme sobre un proyecto",
   buildCta: { lead: "¿Tienes un proyecto", bold: "en mente", tail: "?" },
   allFreelance: "← Todos los proyectos",

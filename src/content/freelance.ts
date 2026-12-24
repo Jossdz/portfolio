@@ -14,6 +14,7 @@ export type Project = {
   decisions: Decision[];
   outcome: L;
   technologies: string[];
+  aiWorkflow?: L;
   /** Index of the letter the wave heading rests on. */
   rest: number;
 };
@@ -23,6 +24,12 @@ const ROLE: L = { en: "Independent Product Engineer", es: "Ingeniero de producto
 export const FREELANCE_INTRO: L = {
   en: "I work with clients from the first conversation through launch and maintenance. For Ultramarinos Franco, I built a way to browse beers and order for pickup. For CUT, I rebuilt the university website around the people who publish on it.",
   es: "Trabajo con clientes desde la primera conversación hasta el lanzamiento y el mantenimiento. Para Ultramarinos Franco creé un catálogo de cervezas con pedidos para recoger. Para CUT rediseñé el sitio de la universidad pensando en quienes publican contenido.",
+};
+
+/** Applies to the client projects. Links are Markdown: AiWorkflow renders them, the agent profile prints them. */
+export const AI_WORKFLOW: L = {
+  en: "I built Ultramarinos Franco and CUT with Claude Code, with me as the human in the loop (HITL). For some of the work, I orchestrated agents with [Matt Pocock’s skills](https://github.com/mattpocock/skills) and the [Solo](https://soloterm.com) harness.",
+  es: "Desarrollé Ultramarinos Franco y CUT con Claude Code, conmigo como humano en el proceso (HITL, human in the loop). En parte del trabajo orquesté agentes con las [skills de Matt Pocock](https://github.com/mattpocock/skills) y el harness [Solo](https://soloterm.com).",
 };
 
 /**
@@ -106,6 +113,7 @@ export const PROJECTS: Project[] = [
       es: "Los clientes pueden consultar precios y disponibilidad, hacer pedidos para recoger y pagar en línea. El personal gestiona el catálogo y el inventario desde un panel de administración.",
     },
     technologies: ["TanStack Start", "Convex", "Cloudflare Workers", "Alchemy", "Mercado Pago"],
+    aiWorkflow: AI_WORKFLOW,
     rest: 4,
   },
   {
@@ -162,6 +170,7 @@ export const PROJECTS: Project[] = [
       es: "El personal de la universidad puede publicar contenido por su cuenta. Para cambios de código, el equipo puede compartir una vista previa antes de desplegar a producción.",
     },
     technologies: ["Astro", "Cloudflare Workers", "EmDash CMS"],
+    aiWorkflow: AI_WORKFLOW,
     rest: 2,
   },
 ];

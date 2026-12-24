@@ -1,5 +1,5 @@
 import { DETAIL_ENTRIES, EXPERIENCE, rolesOf, type Entry } from "../content/experience";
-import { FREELANCE_INTRO, PROJECTS, type Project } from "../content/freelance";
+import { AI_WORKFLOW, FREELANCE_INTRO, PROJECTS, type Project } from "../content/freelance";
 import { PROFILE, TECH_STACK } from "../content/profile";
 import { COMMUNITY, TALKS } from "../content/talks";
 import { LANGS, type L, type Lang } from "../content/types";
@@ -96,6 +96,7 @@ export function profileMarkdown(lang: Lang) {
     ...EXPERIENCE.map((e) => entryMarkdown(e, lang)),
     `## ${t.freelance}`,
     FREELANCE_INTRO[lang],
+    `${t.aiWorkflow}: ${AI_WORKFLOW[lang]}`,
     ...PROJECTS.map((p) => projectMarkdown(p, lang)),
     `## ${t.talks}`,
     `### ${COMMUNITY.name} (${COMMUNITY.role[lang]})`,
