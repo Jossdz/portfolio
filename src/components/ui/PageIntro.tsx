@@ -21,7 +21,7 @@ export function PageIntro({ meta: [a, b, c], image, lines, rest, size = "page" }
         <span style={{ gridColumn: "5 / 9" }}>{b}</span>
         <span style={{ gridColumn: "9 / 13", textAlign: "right" }}>{c}</span>
       </div>
-      <Frame src={image} eager />
+      <Frame src={image} eager fadeBottom />
       <WaveHeading key={lines.join(" ")} lines={lines} rest={rest} size={size} />
     </section>
   );

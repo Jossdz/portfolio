@@ -21,7 +21,7 @@ export function EnterCell({ title, kicker, text, image, big, area, ...link }: Pr
   const { lang } = usePrefs();
   const body: ReactNode = (
     <>
-      <Frame src={image} ratio="auto" className={s.img} />
+      <Frame src={image} ratio="auto" fadeBottom className={s.img} />
       <div className={`meta muted ${s.top}`}>
         <span>{kicker}</span>
         <span className={s.go}>→</span>

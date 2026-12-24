@@ -29,7 +29,7 @@ export function IndexSection() {
           {t.mentoredLine}
         </span>
       </div>
-      <Frame src="/images/photos/home-hero.webp" />
+      <Frame src="/images/photos/home-hero.webp" fadeBottom />
       <WaveHeading key={t.headline} as="h2" size="statement" lines={lines} rest={13} />
     </section>
   );

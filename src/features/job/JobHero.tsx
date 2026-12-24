@@ -38,6 +38,7 @@ export function JobHero({ entry, range }: { entry: Entry; range: string }) {
         alt={entry.photoAlt && tx(entry.photoAlt)}
         ratio="16 / 8"
         eager
+        fadeBottom
       />
       <WaveHeading key={entry.id} lines={[entry.organization]} rest={entry.rest ?? 0} size="job" />
     </section>
