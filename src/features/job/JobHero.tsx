@@ -33,7 +33,12 @@ export function JobHero({ entry, range }: { entry: Entry; range: string }) {
         </span>
         <span style={{ textAlign: "right" }}>{range}</span>
       </div>
-      <Frame src={entry.photo ?? "/images/photos/enter-experience.webp"} ratio="16 / 8" eager />
+      <Frame
+        src={entry.photo ?? "/images/photos/enter-experience.webp"}
+        alt={entry.photoAlt && tx(entry.photoAlt)}
+        ratio="16 / 8"
+        eager
+      />
       <WaveHeading key={entry.id} lines={[entry.organization]} rest={entry.rest ?? 0} size="job" />
     </section>
   );

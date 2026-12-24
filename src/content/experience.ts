@@ -1,7 +1,13 @@
 import { yearRange } from "../lib/dates";
 import type { L, YearMonth } from "./types";
 
-export type Role = { title: L; start: YearMonth; end: YearMonth | null; highlights: L[] };
+export type Role = {
+  title: L;
+  start: YearMonth;
+  end: YearMonth | null;
+  highlights: L[];
+  link?: { label: L; href: string };
+};
 
 export type CaseStudy = {
   anchor: string;
@@ -32,6 +38,7 @@ export type Entry = {
   launches?: { name: string; url: string }[];
   /** Image filling the detail-page hero. */
   photo?: string;
+  photoAlt?: L;
   /** Index of the letter the detail-page wave heading rests on. */
   rest?: number;
 };
@@ -220,16 +227,43 @@ export const EXPERIENCE: Entry[] = [
   {
     id: "platzi",
     organization: "Platzi",
-    title: { en: "Gatsby Course Instructor", es: "Instructor del curso de Gatsby" },
-    start: "2019",
+    photo: "/images/photos/platzi-gatsby-course.webp",
+    photoAlt: {
+      en: "Platzi’s Gatsby course page featuring José Carlos Correa as instructor.",
+      es: "Portada del curso de Gatsby en Platzi, impartido por José Carlos Correa.",
+    },
+    location: MEXICO_CITY,
     summary: {
-      en: "Designed and taught a project-based Gatsby course covering GraphQL, styled-components, Stripe Checkout, and Netlify. The course earned a 4.5/5 rating across 219 reviews.",
-      es: "Diseñé e impartí un curso de Gatsby basado en proyectos que cubre GraphQL, styled-components, Stripe Checkout y Netlify. El curso tiene una calificación de 4.5/5 en 219 reseñas.",
+      en: "Pitched a project-based Gatsby course, wrote the syllabus, built the sample storefront, and recorded the lessons at Platzi.",
+      es: "Propuse un curso práctico de Gatsby, escribí el temario, construí la tienda de ejemplo y grabé las clases en Platzi.",
     },
-    action: {
-      label: { en: "View the course ↗", es: "Ver el curso ↗" },
-      href: "https://platzi.com/cursos/gatsby/por-que-gatsby-seguridad-y-velocidad/",
-    },
+    detail: true,
+    rest: 3,
+    roles: [
+      {
+        title: { en: "Gatsby Course Instructor", es: "Instructor del curso de Gatsby" },
+        start: "2019",
+        end: "2019",
+        link: {
+          label: { en: "See the Platzi Swag storefront", es: "Ver la tienda de Platzi Swag" },
+          href: "https://platziswag-gatsby.netlify.app/#productos",
+        },
+        highlights: [
+          {
+            en: "Taught static site generation and built a storefront with React, GraphQL, and styled-components.",
+            es: "Enseñé generación de sitios estáticos y construí una tienda con React, GraphQL y styled-components.",
+          },
+          {
+            en: "Taught payments with Stripe Checkout and production deployment with Netlify.",
+            es: "Enseñé a integrar pagos con Stripe Checkout y a desplegar a producción con Netlify.",
+          },
+          {
+            en: "The course received a 4.5/5 rating across 219 reviews.",
+            es: "El curso recibió una calificación de 4.5/5 en 219 reseñas.",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "tech-stand-up",

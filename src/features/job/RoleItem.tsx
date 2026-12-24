@@ -35,8 +35,13 @@ export function RoleItem({ role, index, count, where }: Props) {
         <span className={`meta ${s.facts}`}>
           <span className="muted">{t.years}</span>
           <span>{dates}</span>
-          <span className="muted">{t.time}</span>
-          <span>{t.duration(monthsBetween(role.start, role.end))}</span>
+          {/* A single bare year ("2019") says nothing about how long it lasted. */}
+          {(role.start !== role.end || role.start.includes("-")) && (
+            <>
+              <span className="muted">{t.time}</span>
+              <span>{t.duration(monthsBetween(role.start, role.end))}</span>
+            </>
+          )}
           <span className="muted">{t.where}</span>
           <span>{where}</span>
           <span className={s.toggle}>
@@ -53,6 +58,21 @@ export function RoleItem({ role, index, count, where }: Props) {
               <span>{tx(h)}</span>
             </li>
           ))}
+          {role.link && (
+            <li>
+              <span aria-hidden="true">—</span>
+              <span>
+                <a
+                  href={role.link.href}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ textDecoration: "underline" }}
+                >
+                  {tx(role.link.label)} ↗
+                </a>
+              </span>
+            </li>
+          )}
         </ul>
       </div>
     </details>
