@@ -16,3 +16,4 @@ export const PAGE_PATHS = [
 ];
 
 export const pageUrl = (lang: Lang, path = "") => `${SITE_URL}/${lang}/${path}`;
+export const profileUrl = (lang: Lang) => pageUrl(lang, "profile.md");

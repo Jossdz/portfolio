@@ -1,7 +1,7 @@
 import { PROFILE } from "../content/profile";
 import { LANGS, isLang, type Lang } from "../content/types";
 import { STRINGS, type Strings } from "../i18n/strings";
-import { SITE_URL, pageUrl } from "./site";
+import { SITE_URL, pageUrl, profileUrl } from "./site";
 
 type Page = {
   title: string;
@@ -41,6 +41,8 @@ export function pageHead(lang: string, pick: (t: Strings, locale: Lang) => Page)
             { rel: "canonical", href: pageUrl(locale, path) },
             ...LANGS.map((l) => ({ rel: "alternate", hrefLang: l, href: pageUrl(l, path) })),
             { rel: "alternate", hrefLang: "x-default", href: pageUrl("en", path) },
+            // The whole profile as Markdown, for agents that would rather not parse the page.
+            { rel: "alternate", type: "text/markdown", href: profileUrl(locale) },
           ],
   };
 }
