@@ -13,7 +13,7 @@ export function SiteHeader({ hasContact }: { hasContact: boolean }) {
         Jossdz
       </Link>
       <div className={s.right}>
-        <nav aria-label="Primary" className={s.primary}>
+        <nav aria-label={t.primaryNav} className={s.primary}>
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
