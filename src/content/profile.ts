@@ -76,11 +76,11 @@ export type SelectedWork = {
 
 export const SELECTED_WORK: SelectedWork[] = [
   {
-    id: "team-liquid-storybook",
-    title: { en: "Introducing Storybook at Team Liquid", es: "Storybook en Team Liquid" },
+    id: "team-liquid-localization",
+    title: { en: "One language across three apps", es: "Un idioma para tres aplicaciones" },
     summary: {
-      en: "Proposed and delivered an initial Storybook workflow for a production React platform and documented how teammates could contribute.",
-      es: "Propuse y entregué un primer flujo de trabajo con Storybook para una plataforma React en producción y documenté cómo podía contribuir el equipo.",
+      en: "Designed language switching so Team Liquid fans could keep their preference across Webflow, React, and Next.js.",
+      es: "Diseñé el cambio de idioma para que los fans de Team Liquid conservaran su preferencia entre Webflow, React y Next.js.",
     },
     link: { to: "/$lang/experience/$slug/", slug: "team-liquid", hash: "storybook" },
   },

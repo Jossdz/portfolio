@@ -34,7 +34,7 @@ export type Entry = {
   /** Has its own page at /$lang/experience/$id. */
   detail?: boolean;
   action?: EntryAction;
-  caseStudy?: CaseStudy;
+  caseStudies?: CaseStudy[];
   launches?: { name: string; url: string }[];
   /** Image filling the detail-page hero. */
   photo?: string;
@@ -125,26 +125,51 @@ export const EXPERIENCE: Entry[] = [
         ],
       },
     ],
-    caseStudy: {
-      anchor: "storybook",
-      title: { en: "Introducing Storybook at Team Liquid", es: "Storybook en Team Liquid" },
-      context: {
-        en: "Team Liquid was modernizing its frontend architecture and standardizing how the team built React components.",
-        es: "Team Liquid estaba modernizando su arquitectura frontend y estandarizando cómo el equipo construía componentes de React.",
+    caseStudies: [
+      {
+        anchor: "localization",
+        title: { en: "One language across three apps", es: "Un idioma para tres aplicaciones" },
+        context: {
+          en: "Team Liquid fans moved between Webflow, React/Vite, and Next.js under one product. Each app needed to respect the same language choice.",
+          es: "Los fans de Team Liquid navegaban entre Webflow, React/Vite y Next.js como parte de un mismo producto. Las tres aplicaciones debían respetar el idioma elegido.",
+        },
+        ownership: {
+          en: "I designed the shared language-switching workflow for guests and signed-in fans across all three apps.",
+          es: "Diseñé el cambio de idioma entre las tres aplicaciones para visitantes y usuarios con sesión iniciada.",
+        },
+        decision: {
+          en: "With the apps behind a reverse proxy, the main React app managed the saved preference and the other sites synchronized with it.",
+          es: "Con las aplicaciones detrás de un proxy inverso, la aplicación principal en React guardaba la preferencia y los otros sitios se sincronizaban con ella.",
+        },
+        outcome: {
+          en: "Fans could pick a language once and keep it as they navigated between apps. I also launched Indonesian and Brazilian Portuguese localizations.",
+          es: "Los fans podían elegir su idioma una vez y conservarlo al navegar entre aplicaciones. También lancé las versiones en indonesio y portugués de Brasil.",
+        },
       },
-      ownership: {
-        en: "I researched and proposed an initial Storybook workflow, implemented it, and wrote contribution guidelines for teammates.",
-        es: "Investigué y propuse un primer flujo de trabajo con Storybook, lo implementé y escribí guías de contribución para el equipo.",
+      {
+        anchor: "storybook",
+        title: {
+          en: "Reviewing Quest components in Storybook",
+          es: "Revisión de componentes de Quests en Storybook",
+        },
+        context: {
+          en: "At Team Liquid, component reviews happened on finished pages, where variants, layout, and placement had to be reviewed together.",
+          es: "En Team Liquid revisábamos los componentes en páginas terminadas, junto con sus variantes, su distribución y su ubicación.",
+        },
+        ownership: {
+          en: "I proposed and built the first Storybook workflow and wrote contribution guidelines. During the Quests redesign, I prototyped ways to draw two concave corners across Quest card variants.",
+          es: "Propuse e implementé el primer flujo de trabajo con Storybook y escribí las guías de contribución. En el rediseño de Quests, probé cómo dibujar dos esquinas cóncavas en las distintas tarjetas.",
+        },
+        decision: {
+          en: "CSS masks caused rendering issues in Safari, so the team implemented the borders in SVG. I used TypeScript and Storybook to build and compare variants in isolation.",
+          es: "Las máscaras CSS causaban problemas de renderizado en Safari, así que el equipo implementó los bordes con SVG. Usé TypeScript y Storybook para desarrollar y comparar las variantes de forma aislada.",
+        },
+        outcome: {
+          en: "Teammates could compare variants, share components, and review accessibility checks before integrating components into pages.",
+          es: "El equipo podía comparar variantes, compartir componentes y revisar pruebas de accesibilidad antes de integrarlos en las páginas.",
+        },
       },
-      decision: {
-        en: "I paired the initial implementation with contribution guidelines so teammates had a documented way to extend the workflow.",
-        es: "Acompañé la primera implementación con guías de contribución para que el equipo tuviera una forma documentada de ampliar el flujo.",
-      },
-      outcome: {
-        en: "The rollout established a Storybook workflow and documented how teammates could contribute.",
-        es: "El lanzamiento estableció un flujo de trabajo con Storybook y dejó documentado cómo podía contribuir el equipo.",
-      },
-    },
+    ],
     launches: [
       { name: "Team Liquid", url: "https://tl.gg/" },
       { name: "Liquid Vault", url: "https://tl.gg/vault" },

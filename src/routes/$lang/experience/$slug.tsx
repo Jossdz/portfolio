@@ -40,7 +40,9 @@ function JobPage() {
         </p>
       </section>
       <RoleList entry={entry} />
-      {entry.caseStudy && <CaseStudy study={entry.caseStudy} />}
+      {entry.caseStudies?.map((study) => (
+        <CaseStudy key={study.anchor} study={study} />
+      ))}
       {entry.launches && <Launches items={entry.launches} />}
       <JobPager entry={entry} />
     </PageShell>
