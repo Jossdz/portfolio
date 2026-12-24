@@ -11,7 +11,8 @@ import { StatementReel } from "../../features/home/StatementReel";
 import { TechStack } from "../../features/home/TechStack";
 
 export const Route = createFileRoute("/$lang/")({
-  head: ({ params }) => pageHead(params.lang, (_, lang) => ({ title: PROFILE.shortTitle[lang] })),
+  head: ({ params }) =>
+    pageHead(params.lang, (_, lang) => ({ title: PROFILE.shortTitle[lang], path: "" })),
   component: Home,
 });
 

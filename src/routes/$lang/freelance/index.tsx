@@ -15,6 +15,7 @@ export const Route = createFileRoute("/$lang/freelance/")({
     pageHead(params.lang, (t, lang) => ({
       title: t.freelance,
       description: FREELANCE_INTRO[lang],
+      path: "freelance/",
     })),
   component: Freelance,
 });

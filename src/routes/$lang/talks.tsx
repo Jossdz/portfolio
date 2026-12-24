@@ -10,7 +10,11 @@ import { usePrefs } from "../../prefs/PrefsProvider";
 
 export const Route = createFileRoute("/$lang/talks")({
   head: ({ params }) =>
-    pageHead(params.lang, (t, lang) => ({ title: t.talks, description: TALKS_INTRO[lang] })),
+    pageHead(params.lang, (t, lang) => ({
+      title: t.talks,
+      description: TALKS_INTRO[lang],
+      path: "talks/",
+    })),
   component: Talks,
 });
 

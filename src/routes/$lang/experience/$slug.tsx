@@ -19,6 +19,7 @@ export const Route = createFileRoute("/$lang/experience/$slug")({
     pageHead(params.lang, (t, lang) => ({
       title: loaderData?.organization ?? t.experience,
       description: loaderData?.summary[lang],
+      path: loaderData && `experience/${loaderData.id}/`,
     })),
   component: JobPage,
 });
