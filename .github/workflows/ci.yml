@@ -23,7 +23,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bunx vp check
-      - run: bunx tsc --noEmit
       - run: bunx vp build
 
   deploy:
