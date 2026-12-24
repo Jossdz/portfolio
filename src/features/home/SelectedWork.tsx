@@ -12,7 +12,7 @@ export function SelectedWork() {
       id="selected-work"
       style={{ display: "flex", flexDirection: "column", gap: 8, scrollMarginTop: 80 }}
     >
-      <SectionLabel left={t.workLabel} right={t.workHint} />
+      <SectionLabel left={t.workLabel} />
       <ol className={s.list}>
         {SELECTED_WORK.map((w, i) => (
           <li key={w.id}>

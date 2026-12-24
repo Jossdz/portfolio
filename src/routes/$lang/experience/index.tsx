@@ -17,7 +17,7 @@ function Experience() {
   return (
     <PageShell>
       <PageIntro
-        meta={[t.chapter(1, t.experience), t.expTagline, "2018 → 2026"]}
+        meta={[t.expTagline, null, "2018 → 2026"]}
         image="/images/photos/intro-experience.webp"
         lines={[t.experience]}
         rest={7}

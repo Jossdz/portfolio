@@ -50,16 +50,16 @@ export const EXPERIENCE: Entry[] = [
   {
     id: "independent",
     organization: "Independent",
-    title: { en: "Independent Product Engineer", es: "Product Engineer independiente" },
+    title: { en: "Independent Product Engineer", es: "Ingeniero de producto independiente" },
     start: "2026",
     end: null,
     location: MEXICO_CITY,
     summary: {
-      en: "Build and launch client-facing web products with end-to-end responsibility for implementation and deployment.",
-      es: "Construyo y lanzo productos web para clientes, con responsabilidad de principio a fin sobre la implementación y el despliegue.",
+      en: "I work directly with clients to research, design, build, and maintain web products. Recent work includes pickup orders for Ultramarinos Franco and a self-service publishing workflow for CUT University.",
+      es: "Trabajo directamente con clientes para investigar, diseñar, desarrollar y mantener productos web. Mis proyectos recientes incluyen pedidos para recoger en Ultramarinos Franco y un sistema de publicación para la Universidad CUT.",
     },
     action: {
-      label: { en: "Explore freelance projects →", es: "Ver proyectos freelance →" },
+      label: { en: "See client projects →", es: "Ver proyectos para clientes →" },
       to: "/$lang/freelance/",
     },
   },
@@ -72,8 +72,8 @@ export const EXPERIENCE: Entry[] = [
       es: "Remoto desde la Ciudad de México, México",
     },
     summary: {
-      en: "Progressed from Frontend Developer to Frontend Engineer while helping build and modernize fan-facing web and mobile experiences.",
-      es: "Pasé de Frontend Developer a Frontend Engineer mientras ayudaba a construir y modernizar experiencias web y móviles para los fans.",
+      en: "Over five years, my work grew from building React and React Native interfaces to modernizing a frontend monorepo and taking campaign requests from stakeholders through launch.",
+      es: "En cinco años pasé de desarrollar interfaces en React y React Native a modernizar el monorepo frontend y llevar campañas desde la solicitud hasta el lanzamiento.",
     },
     detail: true,
     rest: 5,
@@ -96,8 +96,8 @@ export const EXPERIENCE: Entry[] = [
             es: "Propuse y entregué el primer flujo de trabajo con Storybook, incluyendo la investigación, la implementación y las guías de contribución.",
           },
           {
-            en: "Owned delivery and stakeholder communication for Webflow marketing and campaign pages from request through launch.",
-            es: "Fui responsable de la entrega y la comunicación con stakeholders de las páginas de marketing y campañas en Webflow, desde la solicitud hasta el lanzamiento.",
+            en: "Worked directly with stakeholders and a designer to take about six Webflow initiatives from intake to deployment, including Liquid Vault and Race to World First.",
+            es: "Trabajé directamente con las áreas solicitantes y con diseño para llevar unas seis iniciativas de Webflow de la solicitud al despliegue, entre ellas Liquid Vault y Race to World First.",
           },
         ],
       },
@@ -119,8 +119,8 @@ export const EXPERIENCE: Entry[] = [
             es: "Contribuí funcionalidades en producción a la app de React Native y adapté patrones de componentes web compartidos para móvil.",
           },
           {
-            en: "Helped migrate React class components to hooks-based components and standardize frontend patterns.",
-            es: "Ayudé a migrar componentes de clase de React a componentes con hooks y a estandarizar los patrones del frontend.",
+            en: "Helped define the team’s React migration guidelines and carried out most of the work moving class components to function components with Hooks.",
+            es: "Ayudé a definir las pautas de migración en React e hice la mayor parte del trabajo de convertir componentes de clase a componentes de función con Hooks.",
           },
         ],
       },
@@ -185,20 +185,23 @@ export const EXPERIENCE: Entry[] = [
     organization: "Ironhack",
     location: { en: "Mexico City, Mexico / remote", es: "Ciudad de México, México / remoto" },
     summary: {
-      en: "Mentored 230+ developers and developed frontend curriculum and professional engineering training.",
-      es: "Fui mentor de más de 230 desarrolladores y desarrollé currículum de frontend y formación profesional en ingeniería.",
+      en: "Mentored 230+ developers across teaching roles, contributed to a React curriculum used in about six countries, and designed a React Native and TypeScript program for FEMSA.",
+      es: "Fui mentor de más de 230 desarrolladores, contribuí a un plan de estudios de React utilizado en unos seis países y diseñé un programa de React Native y TypeScript para FEMSA.",
     },
     detail: true,
     rest: 4,
     roles: [
       {
-        title: { en: "SME & Lead Teacher — B2B Program", es: "SME y Lead Teacher — Programa B2B" },
-        start: "2023-07",
-        end: "2023-08",
+        title: {
+          en: "TypeScript / Mobile SME & Lead Teacher",
+          es: "Especialista en TypeScript y móvil e instructor principal",
+        },
+        start: "2023",
+        end: "2023",
         highlights: [
           {
-            en: "Designed and delivered a React Native and TypeScript program for 20+ developers.",
-            es: "Diseñé e impartí un programa de React Native y TypeScript para más de 20 desarrolladores.",
+            en: "Met with FEMSA to define its training needs, owned the syllabus, and taught React Native and TypeScript in person to 20+ developers.",
+            es: "Me reuní con FEMSA para entender sus necesidades, diseñé el temario e impartí formación presencial en React Native y TypeScript a más de 20 desarrolladores.",
           },
           {
             en: "Led nine live sessions across two end-to-end projects covering architecture, SOLID principles, testing, and production tooling.",
@@ -212,8 +215,8 @@ export const EXPERIENCE: Entry[] = [
         end: "2021-09",
         highlights: [
           {
-            en: "Created React, Redux, hooks, and TypeScript lectures, labs, and exercises used across programs in approximately six countries.",
-            es: "Creé clases, labs y ejercicios de React, Redux, hooks y TypeScript usados en programas de aproximadamente seis países.",
+            en: "Worked with instructors across campuses to update the React curriculum for Hooks and add Redux lessons, labs, and exercises.",
+            es: "Colaboré con docentes de distintos campus para actualizar el plan de React con Hooks y añadir lecciones, prácticas y ejercicios de Redux.",
           },
           {
             en: "Standardized materials for full-time and part-time cohorts.",
@@ -227,8 +230,8 @@ export const EXPERIENCE: Entry[] = [
         end: "2021-02",
         highlights: [
           {
-            en: "Guided cohorts through full-stack MERN projects and mentored 230+ developers.",
-            es: "Guié a varios grupos en proyectos full-stack con MERN y fui mentor de más de 230 desarrolladores.",
+            en: "Guided career changers through three full-stack MERN projects per student, from planning through implementation and maintenance.",
+            es: "Acompañé a personas que cambiaban de carrera en tres proyectos full-stack con MERN por estudiante, desde la planificación hasta el desarrollo y el mantenimiento.",
           },
           {
             en: "Collaborated with a global teaching team to improve curriculum.",
@@ -242,8 +245,8 @@ export const EXPERIENCE: Entry[] = [
         end: "2019-02",
         highlights: [
           {
-            en: "Mentored students through full-stack labs and projects and led technical admissions interviews.",
-            es: "Acompañé a estudiantes en labs y proyectos full-stack y dirigí entrevistas técnicas de admisión.",
+            en: "Supported career changers in full-stack labs, led technical admissions interviews, and automated recurring teaching tasks.",
+            es: "Acompañé a personas que cambiaban de carrera en prácticas full-stack, dirigí entrevistas técnicas de admisión y automaticé tareas docentes repetitivas.",
           },
         ],
       },
@@ -293,12 +296,12 @@ export const EXPERIENCE: Entry[] = [
   {
     id: "tech-stand-up",
     organization: "Tech Stand Up",
-    title: { en: "Podcast Co-creator", es: "Cocreador del podcast" },
+    title: { en: "Podcast Co-creator and Co-host", es: "Cocreador y copresentador del podcast" },
     start: "2020-03",
     end: "2020-05",
     summary: {
-      en: "Co-created a Spanish-language technology podcast and released five episodes covering web development, remote work, and esports.",
-      es: "Cocreé un podcast de tecnología en español y publicamos cinco episodios sobre desarrollo web, trabajo remoto y esports.",
+      en: "Co-created and co-hosted five Spanish-language podcast episodes on web development, deployment, Deno, remote work, and esports.",
+      es: "Cocreé y copresenté cinco episodios en español sobre desarrollo web, despliegues, Deno, trabajo remoto y esports.",
     },
     action: {
       label: { en: "Listen to the podcast ↗", es: "Escuchar el podcast ↗" },
@@ -311,8 +314,8 @@ export const EXPERIENCE: Entry[] = [
     title: { en: "Instructor", es: "Instructor" },
     start: "2018-02",
     summary: {
-      en: "Developed curriculum for in-person web technology workshops and delivered a React workshop.",
-      es: "Desarrollé el currículum de talleres presenciales de tecnologías web e impartí un taller de React.",
+      en: "Designed the syllabus and starter project for an introductory React workshop, then taught it twice in person.",
+      es: "Diseñé el temario y el proyecto base de un taller introductorio de React y lo impartí dos veces de forma presencial.",
     },
   },
 ];

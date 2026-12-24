@@ -19,7 +19,7 @@ function Talks() {
   return (
     <PageShell>
       <PageIntro
-        meta={[t.chapter(3, t.talks), t.talksTagline(TALKS.length), "2018 → 2026"]}
+        meta={[t.talksTagline(TALKS.length), null, "2018 → 2026"]}
         image="/images/photos/intro-talks.webp"
         lines={[t.talks]}
         rest={2}

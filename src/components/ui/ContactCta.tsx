@@ -18,7 +18,7 @@ export function ContactCta({
   const { t, tx } = usePrefs();
   return (
     <section id="contact" className={s.section}>
-      <SectionLabel left={t.contact} right={t.openTo} />
+      <SectionLabel left={t.contact} />
       <div className={s.row}>
         <p className={s.question}>
           {question.lead} <strong>{question.bold}</strong>

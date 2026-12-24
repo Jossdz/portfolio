@@ -12,8 +12,8 @@ export function EnterGrid() {
   const { t } = usePrefs();
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-      <SectionLabel left={t.enterLabel} right={t.enterHint} />
-      <nav aria-label={t.enterHint} className={s.grid}>
+      <SectionLabel left={t.enterLabel} />
+      <nav aria-label={t.enterLabel} className={s.grid}>
         <EnterCell
           to="/$lang/experience/"
           big

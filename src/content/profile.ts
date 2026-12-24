@@ -7,16 +7,16 @@ export const PROFILE = {
   shortTitle: { en: "Senior Fullstack Engineer", es: "Ingeniero fullstack sénior" },
   location: { en: "Mexico City", es: "Ciudad de México" },
   summary: {
-    en: "I’m a senior frontend engineer with 8+ years across web engineering, independent product delivery, and technical education. At Team Liquid, I helped modernize a React and TypeScript platform and introduced its initial Storybook workflow. Today I build and launch products for clients, from customer-facing interfaces to the systems and tools that keep them running.",
-    es: "Soy senior frontend engineer con más de 8 años entre ingeniería web, entrega independiente de productos y educación técnica. En Team Liquid ayudé a modernizar una plataforma en React y TypeScript e introduje su primer flujo de trabajo con Storybook. Hoy construyo y lanzo productos para clientes, desde las interfaces que usan sus clientes hasta los sistemas y herramientas que las mantienen funcionando.",
+    en: "I’m José, a fullstack engineer based in Mexico City. At Team Liquid, I helped modernize the React codebase, designed language switching across three apps, and introduced Storybook. Now I design, build, and launch web products for clients, from a retailer’s pickup orders to a university’s publishing workflow.",
+    es: "Soy José, ingeniero fullstack en la Ciudad de México. En Team Liquid ayudé a modernizar el código de React, diseñé el cambio de idioma entre tres aplicaciones e incorporé Storybook. Hoy diseño, desarrollo y lanzo productos web para clientes, desde pedidos para recoger en tienda hasta un sistema de publicación para una universidad.",
   },
   description: {
     en: "Senior fullstack engineer and web development expert in Mexico City. I design and build web products and mentor developers.",
     es: "Ingeniero fullstack sénior y especialista en desarrollo web en la Ciudad de México. Diseño y desarrollo productos web y soy mentor de desarrolladores.",
   },
   community: {
-    en: "I’ve mentored 230+ developers at Ironhack and founded and organized Remix meetups in Mexico City.",
-    es: "He sido mentor de más de 230 desarrolladores en Ironhack y fundé y organicé meetups de Remix en la Ciudad de México.",
+    en: "I’ve mentored 230+ developers at Ironhack and co-founded Remix Community CDMX.",
+    es: "He sido mentor de más de 230 desarrolladores en Ironhack y cofundé Remix Community CDMX.",
   },
   email: "carloscorrea.dev@gmail.com",
   links: {
@@ -39,31 +39,30 @@ export const PROJECT_MAILTO: L = {
 
 /** Home tech-stack words; `w` is the resting weight, hover swaps to 900 − w. */
 export const TECH_STACK = [
-  { t: "TypeScript", w: 200 },
   { t: "React", w: 700 },
-  { t: "Remix", w: 300 },
-  { t: "Next.js", w: 600 },
-  { t: "Sass", w: 200 },
-  { t: "Tailwind CSS", w: 700 },
-  { t: "Node.js", w: 250 },
-  { t: "Express", w: 550 },
-  { t: "GraphQL", w: 400 },
-  { t: "Docker", w: 650 },
+  { t: "TypeScript", w: 250 },
+  { t: "Storybook", w: 550 },
+  { t: "React Native", w: 300 },
+  { t: "Remix", w: 650 },
+  { t: "TanStack Start", w: 400 },
+  { t: "Astro", w: 600 },
+  { t: "Convex", w: 250 },
+  { t: "Cloudflare Workers", w: 700 },
 ];
 
 /** Home contact reel: first part light, second part bold. */
 export const STATEMENTS: [L, L][] = [
   [
-    { en: "Own the", es: "Hazte cargo del" },
-    { en: "frontend.", es: "frontend." },
+    { en: "Let’s work", es: "Trabajemos" },
+    { en: "together.", es: "juntos." },
   ],
   [
-    { en: "Elevate the", es: "Eleva al" },
-    { en: "team.", es: "equipo." },
+    { en: "Tell me what", es: "Cuéntame qué" },
+    { en: "you’re building.", es: "estás creando." },
   ],
   [
-    { en: "Built to", es: "Hecho para" },
-    { en: "last.", es: "durar." },
+    { en: "Invite me to", es: "Invítame a dar" },
+    { en: "speak.", es: "una charla." },
   ],
 ];
 
@@ -82,23 +81,23 @@ export const SELECTED_WORK: SelectedWork[] = [
       en: "Designed language switching so Team Liquid fans could keep their preference across Webflow, React, and Next.js.",
       es: "Diseñé el cambio de idioma para que los fans de Team Liquid conservaran su preferencia entre Webflow, React y Next.js.",
     },
-    link: { to: "/$lang/experience/$slug/", slug: "team-liquid", hash: "storybook" },
+    link: { to: "/$lang/experience/$slug/", slug: "team-liquid", hash: "localization" },
   },
   {
     id: "ultramarinos-franco",
     title: { en: "Ultramarinos Franco", es: "Ultramarinos Franco" },
     summary: {
-      en: "Built a filterable catalog and reservation platform with admin tooling, inventory safeguards, and Mercado Pago integration.",
-      es: "Construí un catálogo filtrable y una plataforma de reservas con herramientas de administración, protección de inventario e integración con Mercado Pago.",
+      en: "Designed and launched a beer catalog with pickup orders, stock controls, and Mercado Pago.",
+      es: "Diseñé y lancé un catálogo de cervezas con pedidos para recoger, control de inventario y Mercado Pago.",
     },
     link: { to: "/$lang/freelance/$slug/", slug: "ultramarinos-franco" },
   },
   {
     id: "cut",
-    title: { en: "CUT University Website", es: "Sitio web de la Universidad CUT" },
+    title: { en: "CUT University", es: "Universidad CUT" },
     summary: {
-      en: "Built a university website that staff can update themselves without code deployments.",
-      es: "Construí el sitio web de una universidad que el personal puede actualizar por su cuenta, sin despliegues de código.",
+      en: "Rebuilt the university website so staff could edit and publish content themselves.",
+      es: "Rediseñé el sitio de la universidad para que su personal pudiera editar y publicar contenido por su cuenta.",
     },
     link: { to: "/$lang/freelance/$slug/", slug: "cut" },
   },
