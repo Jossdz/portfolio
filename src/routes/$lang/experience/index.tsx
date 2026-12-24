@@ -3,11 +3,12 @@ import { PageShell } from "../../../components/layout/PageShell";
 import { ContactCta } from "../../../components/ui/ContactCta";
 import { PageIntro } from "../../../components/ui/PageIntro";
 import { ExperienceExplorer } from "../../../features/experience/ExperienceExplorer";
-import { pageTitle } from "../../../lib/pageTitle";
+import { pageHead } from "../../../lib/pageHead";
 import { usePrefs } from "../../../prefs/PrefsProvider";
 
 export const Route = createFileRoute("/$lang/experience/")({
-  head: ({ params }) => pageTitle(params.lang, (t) => t.experience),
+  head: ({ params }) =>
+    pageHead(params.lang, (t) => ({ title: t.experience, description: t.experienceDoor })),
   component: Experience,
 });
 

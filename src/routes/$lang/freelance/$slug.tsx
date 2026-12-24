@@ -10,7 +10,7 @@ import { ProjectFacts } from "../../../features/freelance/ProjectFacts";
 import { ProjectNotes } from "../../../features/freelance/ProjectNotes";
 import { ProjectOverview } from "../../../features/freelance/ProjectOverview";
 import { ProjectPager } from "../../../features/freelance/ProjectPager";
-import { isLang } from "../../../content/types";
+import { pageHead } from "../../../lib/pageHead";
 import { usePrefs } from "../../../prefs/PrefsProvider";
 
 export const Route = createFileRoute("/$lang/freelance/$slug")({
@@ -19,13 +19,11 @@ export const Route = createFileRoute("/$lang/freelance/$slug")({
     if (!project) throw notFound();
     return project;
   },
-  head: ({ loaderData, params }) => ({
-    meta: [
-      {
-        title: `${loaderData?.title[isLang(params.lang) ? params.lang : "en"] ?? "Freelance"} — Jossdz`,
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    pageHead(params.lang, (t, lang) => ({
+      title: loaderData?.title[lang] ?? t.freelance,
+      description: loaderData?.overview[lang],
+    })),
   component: ProjectPage,
 });
 

@@ -4,15 +4,15 @@ export const PROFILE = {
   displayName: "José Carlos Correa",
   fullName: "José Carlos Correa Mandujano",
   handle: "jossdz",
-  headline: {
-    en: "Senior Frontend Engineer | React & TypeScript | End-to-End Product Delivery",
-    es: "Senior Frontend Engineer | React y TypeScript | Entrega de producto de principio a fin",
-  },
-  shortTitle: { en: "Senior Frontend Engineer", es: "Senior Frontend Engineer" },
+  shortTitle: { en: "Senior Fullstack Engineer", es: "Ingeniero fullstack sénior" },
   location: { en: "Mexico City", es: "Ciudad de México" },
   summary: {
     en: "I’m a senior frontend engineer with 8+ years across web engineering, independent product delivery, and technical education. At Team Liquid, I helped modernize a React and TypeScript platform and introduced its initial Storybook workflow. Today I build and launch products for clients, from customer-facing interfaces to the systems and tools that keep them running.",
     es: "Soy senior frontend engineer con más de 8 años entre ingeniería web, entrega independiente de productos y educación técnica. En Team Liquid ayudé a modernizar una plataforma en React y TypeScript e introduje su primer flujo de trabajo con Storybook. Hoy construyo y lanzo productos para clientes, desde las interfaces que usan sus clientes hasta los sistemas y herramientas que las mantienen funcionando.",
+  },
+  description: {
+    en: "Senior fullstack engineer and web development expert in Mexico City. I design and build web products and mentor developers.",
+    es: "Ingeniero fullstack sénior y especialista en desarrollo web en la Ciudad de México. Diseño y desarrollo productos web y soy mentor de desarrolladores.",
   },
   community: {
     en: "I’ve mentored 230+ developers at Ironhack and founded and organized Remix meetups in Mexico City.",

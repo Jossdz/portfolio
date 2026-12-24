@@ -6,6 +6,7 @@ import { JobHero } from "../../../features/job/JobHero";
 import { JobPager } from "../../../features/job/JobPager";
 import { Launches } from "../../../features/job/Launches";
 import { RoleList } from "../../../features/job/RoleList";
+import { pageHead } from "../../../lib/pageHead";
 import { usePrefs } from "../../../prefs/PrefsProvider";
 
 export const Route = createFileRoute("/$lang/experience/$slug")({
@@ -14,9 +15,11 @@ export const Route = createFileRoute("/$lang/experience/$slug")({
     if (!entry?.detail) throw notFound();
     return entry;
   },
-  head: ({ loaderData }) => ({
-    meta: [{ title: `${loaderData?.organization ?? "Experience"} — Jossdz` }],
-  }),
+  head: ({ loaderData, params }) =>
+    pageHead(params.lang, (t, lang) => ({
+      title: loaderData?.organization ?? t.experience,
+      description: loaderData?.summary[lang],
+    })),
   component: JobPage,
 });
 
