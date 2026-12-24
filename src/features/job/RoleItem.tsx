@@ -10,9 +10,9 @@ type Props = { role: Role; index: number; count: number; where: string };
  * A rail segment on the left lights up with the role's dates when open.
  */
 export function RoleItem({ role, index, count, where }: Props) {
-  const { t, tx, lang } = usePrefs();
+  const { t, tx } = usePrefs();
   const newest = index === 0;
-  const dates = formatRange(role.start, role.end, lang, t.present);
+  const dates = formatRange(role.start, role.end, t.present);
   return (
     <details className={s.role} name="roles" open={newest}>
       <summary className={s.summary}>
@@ -20,7 +20,7 @@ export function RoleItem({ role, index, count, where }: Props) {
         <span aria-hidden="true" className={`meta ${s.segYr}`}>
           {dates}
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <span className={s.roleLabel}>
           <span className="meta muted">{t.roleOf(count - index, count)}</span>
           <span
             className={s.title}

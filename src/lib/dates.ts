@@ -17,10 +17,16 @@ export function formatYM(ym: YearMonth, lang: Lang) {
   return m ? `${MONTHS[lang][m - 1]} ${y}` : String(y);
 }
 
-/** "Feb 2021 – Mar 2026", "2026 – Present", or a single date when start = end. */
-export function formatRange(start: YearMonth, end: YearMonth | null, lang: Lang, present: string) {
-  if (end === start) return formatYM(start, lang);
-  return `${formatYM(start, lang)} – ${end === null ? present : formatYM(end, lang)}`;
+const formatNumericYM = (ym: YearMonth) => {
+  const [year, month] = ym.split("-");
+  return month ? `${month}/${year}` : year;
+};
+
+/** "02/2021 – 03/2026", "2026 – Present", or a single date when start = end. */
+export function formatRange(start: YearMonth, end: YearMonth | null, present: string) {
+  const first = formatNumericYM(start);
+  if (end === start) return first;
+  return `${first} – ${end === null ? present : formatNumericYM(end)}`;
 }
 
 /** Years only: "2021–2026", "2026–Now", "2019". */
