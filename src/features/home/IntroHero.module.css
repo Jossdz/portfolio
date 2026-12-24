@@ -6,6 +6,8 @@
   --hint: 1;
   --ox: 50%;
   --oy: 56%;
+  --fx: 50%;
+  --fy: 52%;
   position: relative;
   height: 2600px;
 }
@@ -98,7 +100,7 @@
   inset: 0;
   z-index: 2;
   background: var(--ink);
-  clip-path: circle(var(--flood) at 50% 52%);
+  clip-path: circle(var(--flood) at var(--fx) var(--fy));
   pointer-events: none;
 }
 .drip {
