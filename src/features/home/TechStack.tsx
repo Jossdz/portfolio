@@ -10,15 +10,17 @@ export function TechStack() {
   const { t } = usePrefs();
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-      <SectionLabel left={t.stackLabel} right={t.stackHint} />
+      <SectionLabel left={t.stackLabel} />
       <p className={s.words}>
         <span className={s.srOnly}>{STACK.map((x) => x.t).join(", ")}</span>
         {STACK.map((x, i) => (
           <Fragment key={x.t}>
             <StackWord word={x.t} weight={x.w} bright={i % 3 === 1} />
-            <span aria-hidden="true" className="muted" style={{ fontWeight: 200 }}>
-              {" / "}
-            </span>
+            {i < STACK.length - 1 && (
+              <span aria-hidden="true" className="muted" style={{ fontWeight: 200 }}>
+                {" / "}
+              </span>
+            )}
           </Fragment>
         ))}
       </p>

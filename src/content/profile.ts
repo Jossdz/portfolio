@@ -5,7 +5,7 @@ export const PROFILE = {
   fullName: "José Carlos Correa Mandujano",
   handle: "jossdz",
   /** Date the facts in src/content last changed; shown to search engines and agents. */
-  updated: "2026-12-23",
+  updated: "2026-12-24",
   shortTitle: { en: "Senior Fullstack Engineer", es: "Ingeniero fullstack sénior" },
   location: { en: "Mexico City", es: "Ciudad de México" },
   summary: {
@@ -43,9 +43,12 @@ export const PROJECT_MAILTO: L = {
 export const TECH_STACK = [
   { t: "React", w: 700 },
   { t: "TypeScript", w: 250 },
-  { t: "Storybook", w: 550 },
-  { t: "React Native", w: 300 },
-  { t: "Remix", w: 650 },
+  { t: "Claude Code", w: 600 },
+  { t: "Storybook", w: 300 },
+  { t: "React Native", w: 550 },
+  { t: "HITL", w: 700 },
+  { t: "Remix", w: 250 },
+  { t: "Codex", w: 650 },
   { t: "TanStack Start", w: 400 },
   { t: "Astro", w: 600 },
   { t: "Convex", w: 250 },
