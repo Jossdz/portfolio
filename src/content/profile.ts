@@ -4,6 +4,8 @@ export const PROFILE = {
   displayName: "José Carlos Correa",
   fullName: "José Carlos Correa Mandujano",
   handle: "jossdz",
+  /** Date the facts in src/content last changed; shown to search engines and agents. */
+  updated: "2026-12-23",
   shortTitle: { en: "Senior Fullstack Engineer", es: "Ingeniero fullstack sénior" },
   location: { en: "Mexico City", es: "Ciudad de México" },
   summary: {
