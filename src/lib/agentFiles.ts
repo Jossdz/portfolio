@@ -115,7 +115,7 @@ export const llmsTxt = () => `# ${PROFILE.displayName}
 
 > ${PROFILE.description.en} ${PROFILE.community.en}
 
-The profile files hold everything on this site: roles, dates, case studies, client projects, talks, and contact details.
+The profile files hold everything on this site: roles, dates, case studies, projects, talks, and contact details.
 
 ## Profile
 
@@ -130,7 +130,7 @@ ${bullets([
   ...DETAIL_ENTRIES.map(
     (e) => `[${e.organization}](${pageUrl("en", `experience/${e.id}/`)}): ${e.summary.en}`,
   ),
-  `[Projects](${pageUrl("en", "freelance/")}): Client work`,
+  `[Projects](${pageUrl("en", "freelance/")}): Client and personal work`,
   ...PROJECTS.map(
     (p) => `[${p.title.en}](${pageUrl("en", `freelance/${p.slug}/`)}): ${p.subtitle.en}`,
   ),
