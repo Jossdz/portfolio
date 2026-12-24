@@ -286,8 +286,8 @@ export const EXPERIENCE: Entry[] = [
             es: "Enseñé a integrar pagos con Stripe Checkout y a desplegar a producción con Netlify.",
           },
           {
-            en: "The course received a 4.5/5 rating across 219 reviews.",
-            es: "El curso recibió una calificación de 4.5/5 en 219 reseñas.",
+            en: "The course is no longer available on Platzi; it had a 4.5/5 rating across 219 reviews when last checked.",
+            es: "El curso ya no está disponible en Platzi; tenía una calificación de 4.5/5 en 219 reseñas en la última consulta.",
           },
         ],
       },
