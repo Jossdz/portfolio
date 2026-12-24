@@ -40,6 +40,7 @@ export function WaveHeading({ lines, rest, as: Tag = "h1", size = "page" }: Prop
                     </span>
                   );
                 })}
+                {/* Collapses visually; keeps words apart for crawlers that read raw text. */}{" "}
               </span>
             ))}
           </span>
