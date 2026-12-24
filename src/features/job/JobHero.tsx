@@ -7,7 +7,7 @@ import { usePrefs } from "../../prefs/PrefsProvider";
 export function JobHero({ entry, range }: { entry: Entry; range: string }) {
   const { t, tx, lang } = usePrefs();
   return (
-    <section style={{ marginTop: -60 }}>
+    <section style={{ marginTop: "calc(min(140px, var(--hero-top)) - var(--section-gap))" }}>
       <div
         className="meta muted"
         style={{

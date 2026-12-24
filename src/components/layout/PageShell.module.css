@@ -14,9 +14,18 @@
   margin-top: calc(-1 * 100svh); /* matches the intro stage height */
 }
 .column {
+  --section-gap: 200px;
+  --hero-top: 176px; /* navbar to hero; heroes may use less, never more */
   max-width: 1360px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 200px;
+  gap: var(--section-gap);
+}
+
+@media (max-width: 760px) {
+  .column {
+    --section-gap: 80px;
+    --hero-top: 32px;
+  }
 }

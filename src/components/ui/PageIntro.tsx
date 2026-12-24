@@ -15,10 +15,10 @@ type Props = {
 /** Section pages open with a label row, a wide image, and a wave title overlapping its bottom edge. */
 export function PageIntro({ meta: [a, b, c], image, lines, rest, size = "page" }: Props) {
   return (
-    <section style={{ paddingTop: 96, marginTop: -120 }}>
+    <section style={{ marginTop: "calc(var(--hero-top) - var(--section-gap))" }}>
       <div className="meta g12 muted" style={{ marginBottom: 20 }}>
         <span style={{ gridColumn: "1 / 5" }}>{a}</span>
-        <span style={{ gridColumn: "5 / 9" }}>{b}</span>
+        {b && <span style={{ gridColumn: "5 / 9" }}>{b}</span>}
         <span style={{ gridColumn: "9 / 13", textAlign: "right" }}>{c}</span>
       </div>
       <Frame src={image} eager fadeBottom />

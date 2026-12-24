@@ -7,7 +7,7 @@ import { usePrefs } from "../../prefs/PrefsProvider";
 export function IndexSection() {
   const { t, tx } = usePrefs();
   return (
-    <section style={{ paddingTop: 96, marginTop: -200 }}>
+    <section style={{ marginTop: "calc(min(96px, var(--hero-top)) - var(--section-gap))" }}>
       <div className="meta g12 muted" style={{ rowGap: 6, marginBottom: 20 }}>
         <span style={{ gridColumn: "1 / 4", color: "var(--accent)" }}>{t.indexLabel}</span>
         <span style={{ gridColumn: "4 / 7" }}>
