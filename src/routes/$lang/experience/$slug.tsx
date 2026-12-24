@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "../../../components/layout/PageShell";
 import { entryById, entryYears } from "../../../content/experience";
 import { CaseStudy } from "../../../features/job/CaseStudy";
@@ -22,18 +22,9 @@ export const Route = createFileRoute("/$lang/experience/$slug")({
 
 function JobPage() {
   const entry = Route.useLoaderData();
-  const { t, tx, lang } = usePrefs();
+  const { t, tx } = usePrefs();
   return (
     <PageShell hasContact={false}>
-      <Link
-        to="/$lang/experience/"
-        params={{ lang }}
-        activeOptions={{ exact: true }}
-        className="nav meta muted"
-        style={{ alignSelf: "flex-start", marginTop: -24 }}
-      >
-        {t.backToOrbit}
-      </Link>
       <JobHero entry={entry} range={entryYears(entry, t.now)} />
       <section className="g12">
         <p
