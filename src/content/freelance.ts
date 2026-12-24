@@ -90,12 +90,22 @@ export const PROJECTS: Project[] = [
           es: "Comparé Supabase y Convex y elegí Convex por sus datos en tiempo real y los recursos disponibles para la escala prevista. Desarrollé el frontend con TanStack Start y lo desplegué en Cloudflare Workers.",
         },
       },
+      {
+        title: {
+          en: "Manage Cloudflare deployments in code",
+          es: "Gestionar los despliegues en Cloudflare desde el código",
+        },
+        description: {
+          en: "I used Alchemy, an infrastructure-as-code tool built on Effect, to control how the app deploys to Cloudflare Workers and automatically publish a preview for each pull request.",
+          es: "Usé Alchemy, una herramienta de infraestructura como código basada en Effect, para controlar cómo se despliega la aplicación en Cloudflare Workers y publicar automáticamente una vista previa por cada pull request.",
+        },
+      },
     ],
     outcome: {
       en: "Customers can check prices and availability, order for pickup, and pay online. Staff can manage the catalog and inventory from an admin interface.",
       es: "Los clientes pueden consultar precios y disponibilidad, hacer pedidos para recoger y pagar en línea. El personal gestiona el catálogo y el inventario desde un panel de administración.",
     },
-    technologies: ["TanStack Start", "Convex", "Cloudflare Workers", "Mercado Pago"],
+    technologies: ["TanStack Start", "Convex", "Cloudflare Workers", "Alchemy", "Mercado Pago"],
     rest: 4,
   },
   {
