@@ -10,9 +10,9 @@ type Props = { role: Role; index: number; count: number; where: string };
  * A rail segment on the left lights up with the role's dates when open.
  */
 export function RoleItem({ role, index, count, where }: Props) {
-  const { t, tx, lang } = usePrefs();
+  const { t, tx } = usePrefs();
   const newest = index === 0;
-  const dates = formatRange(role.start, role.end, lang, t.present);
+  const dates = formatRange(role.start, role.end, t.present);
   return (
     <details className={s.role} name="roles" open={newest}>
       <summary className={s.summary}>
@@ -20,7 +20,7 @@ export function RoleItem({ role, index, count, where }: Props) {
         <span aria-hidden="true" className={`meta ${s.segYr}`}>
           {dates}
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <span className={s.roleLabel}>
           <span className="meta muted">{t.roleOf(count - index, count)}</span>
           <span
             className={s.title}
@@ -35,8 +35,13 @@ export function RoleItem({ role, index, count, where }: Props) {
         <span className={`meta ${s.facts}`}>
           <span className="muted">{t.years}</span>
           <span>{dates}</span>
-          <span className="muted">{t.time}</span>
-          <span>{t.duration(monthsBetween(role.start, role.end))}</span>
+          {/* A single bare year ("2019") says nothing about how long it lasted. */}
+          {(role.start !== role.end || role.start.includes("-")) && (
+            <>
+              <span className="muted">{t.time}</span>
+              <span>{t.duration(monthsBetween(role.start, role.end))}</span>
+            </>
+          )}
           <span className="muted">{t.where}</span>
           <span>{where}</span>
           <span className={s.toggle}>
@@ -53,6 +58,21 @@ export function RoleItem({ role, index, count, where }: Props) {
               <span>{tx(h)}</span>
             </li>
           ))}
+          {role.link && (
+            <li>
+              <span aria-hidden="true">—</span>
+              <span>
+                <a
+                  href={role.link.href}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ textDecoration: "underline" }}
+                >
+                  {tx(role.link.label)} ↗
+                </a>
+              </span>
+            </li>
+          )}
         </ul>
       </div>
     </details>

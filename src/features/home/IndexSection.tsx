@@ -1,4 +1,4 @@
-import { Placeholder } from "../../components/ui/Placeholder";
+import { Frame } from "../../components/ui/Frame";
 import { WaveHeading } from "../../components/ui/WaveHeading";
 import { PROFILE } from "../../content/profile";
 import { usePrefs } from "../../prefs/PrefsProvider";
@@ -6,11 +6,8 @@ import { usePrefs } from "../../prefs/PrefsProvider";
 /** I — Index: four facts over a wide image, with the statement overlapping its bottom edge. */
 export function IndexSection() {
   const { t, tx } = usePrefs();
-  // Break the headline into three lines: first word / next two / rest.
-  const w = t.headline.split(" ");
-  const lines = [w[0], w.slice(1, 3).join(" "), w.slice(3).join(" ")];
   return (
-    <section style={{ paddingTop: 96, marginTop: -200 }}>
+    <section style={{ marginTop: "calc(min(96px, var(--hero-top)) - var(--section-gap))" }}>
       <div className="meta g12 muted" style={{ rowGap: 6, marginBottom: 20 }}>
         <span style={{ gridColumn: "1 / 4", color: "var(--accent)" }}>{t.indexLabel}</span>
         <span style={{ gridColumn: "4 / 7" }}>
@@ -19,9 +16,9 @@ export function IndexSection() {
           {tx(PROFILE.shortTitle)}
         </span>
         <span style={{ gridColumn: "7 / 10" }}>
-          {t.stackLine}
+          {t.expertiseLine}
           <br />
-          {t.deliveryLine}
+          {t.educationLine}
         </span>
         <span style={{ gridColumn: "10 / 13", textAlign: "right" }}>
           {t.yearsLine}
@@ -29,8 +26,14 @@ export function IndexSection() {
           {t.mentoredLine}
         </span>
       </div>
-      <Placeholder label={t.heroImage} />
-      <WaveHeading key={t.headline} as="h2" size="statement" lines={lines} rest={13} />
+      <Frame src="/images/photos/home-hero.webp" fadeBottom />
+      <WaveHeading
+        key={t.headline.join(" ")}
+        as="h2"
+        size="statement"
+        lines={t.headline}
+        rest={13}
+      />
     </section>
   );
 }

@@ -14,7 +14,7 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
   ] as const;
   return (
     <section id={study.anchor} className={s.section}>
-      <SectionLabel left={t.caseStudy} right="01" />
+      <SectionLabel left={t.caseStudy} />
       <h2 className={s.title}>{tx(study.title)}</h2>
       <dl className={s.parts}>
         {parts.map(([label, text]) => (

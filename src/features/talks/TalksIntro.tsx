@@ -1,3 +1,4 @@
+import { Frame } from "../../components/ui/Frame";
 import { SectionLabel } from "../../components/ui/SectionLabel";
 import { COMMUNITY, TALKS_INTRO } from "../../content/talks";
 import { usePrefs } from "../../prefs/PrefsProvider";
@@ -22,6 +23,7 @@ export function TalksIntro() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <SectionLabel left={t.community} right={tx(COMMUNITY.role)} />
+        <Frame src="/images/photos/talks-remix-community.webp" />
         <div className="g12" style={{ rowGap: 16 }}>
           <h2
             style={{

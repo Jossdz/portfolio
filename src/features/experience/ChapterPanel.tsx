@@ -32,7 +32,7 @@ export const ChapterPanel = forwardRef<HTMLElement, Props>(function ChapterPanel
             <li key={r.start} className={s.role}>
               {tx(r.title)}{" "}
               <span className="meta muted" style={{ fontSize: 11 }}>
-                {formatRange(r.start, r.end, lang, t.present)}
+                {formatRange(r.start, r.end, t.present)}
               </span>
             </li>
           ))}

@@ -10,16 +10,19 @@ export type Talk = {
 };
 
 export const TALKS_INTRO: L = {
-  en: "Conference talks, workshops, and presentations on frontend engineering, web development, and learning to code.",
-  es: "Charlas en conferencias, talleres y presentaciones sobre ingeniería frontend, desarrollo web y aprender a programar.",
+  en: "I’ve spoken at conferences, meetups, and bootcamps since 2018. Here are the slides from sessions on React, Remix, building web apps, and getting started in programming.",
+  es: "Desde 2018 he dado charlas en conferencias, meetups y bootcamps. Aquí están las diapositivas de sesiones sobre React, Remix, desarrollo web y primeros pasos en programación.",
 };
 
 export const COMMUNITY = {
   name: "Remix Community CDMX",
-  role: { en: "Founder, Organizer & Speaker", es: "Fundador, organizador y ponente" } satisfies L,
+  role: {
+    en: "Co-founder, organizer, and speaker",
+    es: "Cofundador, organizador y ponente",
+  } satisfies L,
   summary: {
-    en: "Founded and organized recurring Remix meetups in Mexico City. Secured Wizeline as a venue partner and Sanity.io as a sponsor, and presented on Remix, React Router, and server-side rendering.",
-    es: "Fundé y organicé meetups recurrentes de Remix en la Ciudad de México. Conseguí a Wizeline como sede y a Sanity.io como patrocinador, y di charlas sobre Remix, React Router y renderizado del lado del servidor.",
+    en: "We started Remix Community CDMX with online meetups in 2022. I later organized and hosted an in-person meetup at Wizeline with sponsorship from Sanity. My talks covered Remix, React Router, and server rendering.",
+    es: "Iniciamos Remix Community CDMX con meetups en línea en 2022. Más adelante organicé y presenté un encuentro presencial en Wizeline con el patrocinio de Sanity. Di charlas sobre Remix, React Router y renderizado en el servidor.",
   } satisfies L,
 };
 
@@ -42,8 +45,8 @@ export const TALKS: Talk[] = [
     venue: "Wizeline CDMX",
     date: "2022-05",
     summary: {
-      en: "How Remix helps developers build better user experiences.",
-      es: "Cómo Remix ayuda a construir mejores experiencias de usuario.",
+      en: "A talk on the user experience of web apps built with Remix.",
+      es: "Una charla sobre la experiencia de usuario en aplicaciones web hechas con Remix.",
     },
     slidesUrl: "https://remix-gm8fezpok-joss.vercel.app/",
   },
@@ -53,8 +56,8 @@ export const TALKS: Talk[] = [
     venue: "Remix Mexico",
     date: "2022-04",
     summary: {
-      en: "Pairing a headless CMS with Remix for full-stack development.",
-      es: "Un CMS headless junto a Remix para desarrollo full-stack.",
+      en: "Using Sanity as a headless CMS for a Remix application.",
+      es: "Cómo usar Sanity como CMS headless en una aplicación de Remix.",
     },
     slidesUrl: "https://sanity-mix.vercel.app/",
   },

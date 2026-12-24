@@ -45,6 +45,8 @@ export function createHalftone(cv: HTMLCanvasElement, stage: HTMLElement): () =>
       stencil: false,
       alpha: false,
       powerPreference: "high-performance",
+      // No real GPU (software rendering, e.g. SwiftShader in headless Lighthouse) = no context, CSS fallback.
+      failIfMajorPerformanceCaveat: true,
     });
     if (!gl) return;
 

@@ -45,4 +45,4 @@ reference/        Original intro-animation file, screenshots
 
 ## Still placeholders in the design
 
-Project images and years, Furniture Banks details (client, live link, feature lines, stack, outcome, screenshots), role summaries and tools, 3D company logos, a new contact statement, and Spanish copy beyond the nav and page titles.
+Project images and years, Furniture Banks details (client, live link, feature lines, stack, outcome, screenshots), role summaries and tools, a new contact statement, and Spanish copy beyond the nav and page titles.

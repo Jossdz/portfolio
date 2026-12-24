@@ -8,7 +8,10 @@ export const Route = createFileRoute("/$lang")({
   },
   head: ({ params }) => ({
     meta: [
-      { name: "description", content: PROFILE.headline[isLang(params.lang) ? params.lang : "en"] },
+      {
+        name: "description",
+        content: PROFILE.description[isLang(params.lang) ? params.lang : "en"],
+      },
     ],
   }),
   component: Outlet,

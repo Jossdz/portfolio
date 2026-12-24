@@ -13,7 +13,7 @@ export function StatementReel() {
   const [light, bold] = STATEMENTS[i];
   return (
     <section id="contact" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-      <SectionLabel left={t.homeContactLabel} right={t.openTo} />
+      <SectionLabel left={t.contact} />
       <button
         type="button"
         className={`bare ${s.reel}`}

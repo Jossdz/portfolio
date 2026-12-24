@@ -42,7 +42,7 @@
   transition: font-variation-settings 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .big {
-  font-size: 72px;
+  font-size: clamp(44px, 5vw, 72px); /* same as the other cards on phones */
 }
 .go {
   transition: transform 0.4s;

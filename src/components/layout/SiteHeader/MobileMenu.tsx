@@ -16,7 +16,7 @@ export function MobileMenu({ hasContact }: { hasContact: boolean }) {
 
   return (
     <details ref={ref} className={s.mnav} data-mnav>
-      <summary className={`meta ${s.summary}`} aria-label="Menu">
+      <summary className={`meta ${s.summary}`} aria-label={t.menu}>
         <span className={s.open}>{t.menu}</span>
         <span className={s.close}>{t.close}</span>
         <span className={s.burger} aria-hidden="true">
@@ -25,7 +25,7 @@ export function MobileMenu({ hasContact }: { hasContact: boolean }) {
         </span>
       </summary>
       <div className={s.panel}>
-        <nav aria-label="Mobile" className={s.links}>
+        <nav aria-label={t.primaryNav} className={s.links}>
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}

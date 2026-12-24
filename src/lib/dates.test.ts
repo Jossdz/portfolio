@@ -9,9 +9,11 @@ describe("dates", () => {
   });
 
   test("ranges: present, single date, span", () => {
-    expect(formatRange("2026", null, "en", "Present")).toBe("2026 – Present");
-    expect(formatRange("2018-02", "2018-02", "es", "Actualidad")).toBe("feb 2018");
-    expect(formatRange("2021-02", "2026-03", "en", "Present")).toBe("Feb 2021 – Mar 2026");
+    expect(formatRange("2026", null, "Present")).toBe("2026 – Present");
+    expect(formatRange("2018-02", "2018-02", "Actualidad")).toBe("02/2018");
+    expect(formatRange("2021-02", "2026-03", "Present")).toBe("02/2021 – 03/2026");
+    expect(formatRange("2023", "2026-03", "Present")).toBe("2023 – 03/2026");
+    expect(formatRange("2021-02", null, "Actualidad")).toBe("02/2021 – Actualidad");
     expect(yearRange("2021-02", "2026-03", "Now")).toBe("2021–2026");
     expect(yearRange("2019", "2019", "Now")).toBe("2019");
   });

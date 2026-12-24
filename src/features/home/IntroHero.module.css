@@ -6,16 +6,18 @@
   --hint: 1;
   --ox: 50%;
   --oy: 56%;
+  --fx: 50%;
+  --fy: 52%;
   position: relative;
   height: 2600px;
 }
 .stage {
   position: sticky;
   top: 0;
-  height: min(100vh, 900px);
+  height: 100vh;
   /* Small viewport height: the visible area with mobile browser bars showing, so the bottom row
      isn't hidden behind Chrome's toolbar. Must match the overlap in PageShell.module.css. */
-  height: min(100svh, 900px);
+  height: 100svh;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -98,7 +100,7 @@
   inset: 0;
   z-index: 2;
   background: var(--ink);
-  clip-path: circle(var(--flood) at 50% 52%);
+  clip-path: circle(var(--flood) at var(--fx) var(--fy));
   pointer-events: none;
 }
 .drip {
