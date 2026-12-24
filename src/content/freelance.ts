@@ -207,6 +207,10 @@ export const PROJECTS: Project[] = [
         en: "Bilingual publishing, Lighthouse auditing, and production deployment",
         es: "Publicación bilingüe, auditoría de Lighthouse y despliegue a producción",
       },
+      {
+        en: "Cloudflare infrastructure, DNS migration, and domain setup",
+        es: "Infraestructura en Cloudflare, migración de DNS y configuración del dominio",
+      },
     ],
     decisions: [
       {
@@ -254,6 +258,16 @@ export const PROJECTS: Project[] = [
         description: {
           en: "Alchemy defines the Cloudflare Workers deployment. GitHub Actions gives each pull request its own preview after checks pass and automatically tears it down when the request closes. Preview hosts send a noindex header, and pushes to main deploy to production.",
           es: "Alchemy define el despliegue en Cloudflare Workers. GitHub Actions crea una vista previa para cada pull request que supera las comprobaciones y la elimina al cerrarlo. Los entornos de vista previa envían el encabezado noindex y los cambios en main se despliegan a producción.",
+        },
+      },
+      {
+        title: {
+          en: "Move the domain and keep its setup in code",
+          es: "Migrar el dominio y definir su configuración en código",
+        },
+        description: {
+          en: "I moved jossdz.com from Netlify to Cloudflare. I kept the old site running until the new nameservers and HTTPS certificate were active, then switched the domain to the Worker. Alchemy attaches the domain to the production stage only and redirects www to it, so previews can never claim the real address.",
+          es: "Migré jossdz.com de Netlify a Cloudflare. Mantuve el sitio anterior en funcionamiento hasta que se activaron los nuevos servidores de nombres y el certificado HTTPS, y entonces apunté el dominio al Worker. Alchemy asigna el dominio únicamente al entorno de producción y redirige www hacia él, así las vistas previas nunca pueden ocupar la dirección real.",
         },
       },
     ],
