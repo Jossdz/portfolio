@@ -12,6 +12,13 @@ bun run deploy     # alchemy deploy (stage defaults to live_$USER)
 
 CI (`.github/workflows/ci.yml`): checks on every PR/push, deploys PRs to `pr-N` stages (destroyed on close) and `main` to `prod`. Needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
+### Domain
+
+`jossdz.com` is registered at GoDaddy and uses Cloudflare's nameservers. `alchemy.run.ts` attaches it to the `prod` stage only and redirects `www` to it; Cloudflare manages the DNS records and certificate for both. Every other stage stays on workers.dev, and `src/server.ts` sends `noindex` on any host except `jossdz.com`.
+
+- `CLOUDFLARE_API_TOKEN` needs these permissions on the `jossdz.com` zone, on top of its Workers ones: Zone Read, DNS Edit, Workers Routes Edit, Single Redirect Edit.
+- Alchemy doesn't replace existing DNS records. Delete any `A`, `AAAA` or `CNAME` record on a hostname before attaching it.
+
 ## Design assets
 
 Everything used in the portfolio design canvas ("Joss — Portfolio", dark cinematic direction), organised for development.

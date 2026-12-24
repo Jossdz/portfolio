@@ -17,6 +17,11 @@ export function pageHead(lang: string, pick: (t: Strings, locale: Lang) => Page)
   const title = `${page.title} | ${PROFILE.displayName}`;
   const description = page.description ?? PROFILE.description[locale];
   const { path } = page;
+  const socialImage = `${SITE_URL}/images/og.jpg?v=2`;
+  const socialImageAlt =
+    locale === "es"
+      ? "Logotipo negro de Jossdz sobre un fondo azul de semitonos"
+      : "Black Jossdz wordmark on a blue halftone background";
   return {
     meta: [
       { title },
@@ -27,11 +32,13 @@ export function pageHead(lang: string, pick: (t: Strings, locale: Lang) => Page)
       { property: "og:type", content: path === "" ? "profile" : "website" },
       { property: "og:site_name", content: PROFILE.displayName },
       { property: "og:locale", content: locale === "es" ? "es_MX" : "en_US" },
-      { property: "og:image", content: `${SITE_URL}/images/og.jpg` },
+      { property: "og:image", content: socialImage },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: `${PROFILE.displayName}, ${PROFILE.shortTitle.en}` },
+      { property: "og:image:alt", content: socialImageAlt },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: socialImage },
+      { name: "twitter:image:alt", content: socialImageAlt },
       ...(path === undefined ? [] : [{ property: "og:url", content: pageUrl(locale, path) }]),
     ],
     links:
