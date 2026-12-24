@@ -1,7 +1,7 @@
+import { Frame } from "../../components/ui/Frame";
 import { WaveHeading } from "../../components/ui/WaveHeading";
 import { EXPERIENCE, type Entry } from "../../content/experience";
 import { usePrefs } from "../../prefs/PrefsProvider";
-import { LogoStage } from "./LogoStage";
 
 export function JobHero({ entry, range }: { entry: Entry; range: string }) {
   const { t, tx } = usePrefs();
@@ -20,7 +20,7 @@ export function JobHero({ entry, range }: { entry: Entry; range: string }) {
         <span style={{ textAlign: "center" }}>{entry.location && tx(entry.location)}</span>
         <span style={{ textAlign: "right" }}>{range}</span>
       </div>
-      <LogoStage src={`/images/logos/${entry.id}.webp`} />
+      <Frame src={entry.photo ?? "/images/photos/enter-experience.webp"} ratio="16 / 8" eager />
       <WaveHeading key={entry.id} lines={[entry.organization]} rest={entry.rest ?? 0} size="job" />
     </section>
   );

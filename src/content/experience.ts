@@ -30,6 +30,8 @@ export type Entry = {
   action?: EntryAction;
   caseStudy?: CaseStudy;
   launches?: { name: string; url: string }[];
+  /** Image filling the detail-page hero. */
+  photo?: string;
   /** Index of the letter the detail-page wave heading rests on. */
   rest?: number;
 };
@@ -56,6 +58,7 @@ export const EXPERIENCE: Entry[] = [
   },
   {
     id: "team-liquid",
+    photo: "/images/photos/job-team-liquid.webp",
     organization: "Team Liquid",
     location: {
       en: "Remote from Mexico City, Mexico",
@@ -146,6 +149,7 @@ export const EXPERIENCE: Entry[] = [
   },
   {
     id: "ironhack",
+    photo: "/images/photos/job-ironhack.webp",
     organization: "Ironhack",
     location: { en: "Mexico City, Mexico / remote", es: "Ciudad de México, México / remoto" },
     summary: {
